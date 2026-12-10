@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Infinitum Systems // Personal Server Infrastructure</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="description" content="Chat, mail, calendars, notes, and files on your own always-on server. Private by default, shared with your circle, or published to the web on your terms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="/">
+          <span class="brand-sigil">&infin;</span>
+          <span>Infinitum Systems</span>
+          <span class="brand-sub">// SYS</span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="#capabilities">Apps</a>
+          <a class="hide-sm" href="#sovereignty">Vault</a>
+          <a class="hide-sm" href="#pricing">Plans</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a href="https://portal.infinitum.systems/portal">Portal</a>
+          <a class="nav-cta" href="https://join.infinitum.systems/join">Deploy</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-section">
+    <canvas id="hero-gl" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hud-pill" id="status-pill" data-status-url="https://join.infinitum.systems/api/public-status">
+            <span class="pulse"></span>
+            <span id="status-pill-text">STATUS // READY FOR DEPLOYMENT</span>
+          </span>
+          <h1>Your digital life, <span class="glow">under your control.</span></h1>
+          <p>Chat, mail, calendars, notes, and files on your own server. Private by default, shared with your circle, or open to the web whenever you choose.</p>
+          <div class="cta-row">
+            <a class="btn btn-amber" href="https://join.infinitum.systems/join?plan=annual_72">Deploy Your Server ($96/yr)</a>
+            <a class="btn btn-cyan" href="#pricing">Inspect Plans</a>
+          </div>
+          <div class="hero-telemetry">
+            <div class="tele-cell">
+              <div class="tele-k">Provisioning</div>
+              <div class="tele-v cyan">~60 SEC LIVE</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-k">Identity Anchor</div>
+              <div class="tele-v amber">BITCOIN L1</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-k">Portability</div>
+              <div class="tele-v">100% EXPORT</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topo-stage">
+          <div class="topo-bar">
+            <div class="topo-phase" id="topo-phase">
+              <span class="topo-dot"></span>
+              <span id="topo-phase-text">01 // Separate Platforms</span>
+            </div>
+            <div class="topo-controls">
+              <div class="topo-track" aria-hidden="true"><div class="topo-fill" id="topo-fill"></div></div>
+              <button class="topo-btn" id="topo-replay" type="button">Replay</button>
+            </div>
+          </div>
+          <div class="topo-viewport">
+            <canvas id="core-gl" aria-label="Animated transition from siloed platforms to your unified personal server"></canvas>
+            <div class="topo-labels" id="topo-labels" aria-hidden="true"></div>
+          </div>
+          <div class="topo-caption">
+            <p class="topo-cap-text" id="topo-cap-text">Separate platforms lock your chat, mail, notes, and files in disconnected apps.</p>
+            <div class="topo-cap-meta">
+              <span id="topo-hint">STATIC SILOS</span>
+              <span>STATE: <strong id="topo-badge" class="warn">4 SILOED APPS</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="capabilities">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow"><span class="idx">01 //</span>PERSONAL COMPUTING STACK</div>
+        <h2>Private by default. Shareable on your terms.</h2>
+        <p>Every server comes ready with everyday tools that run directly for you. Keep your work to yourself, share privately with friends and groups, or publish straight to the open web.</p>
+      </div>
+      <div class="apps-grid">
+        <div class="app-card">
+          <div class="app-code">MOD_01 // COMMS</div>
+          <h3>Chat &amp; Communities</h3>
+          <p>Direct messages and invite-only group spaces for friends, family, or communities, with threaded discussions and shared channels. You set the rules.</p>
+        </div>
+        <div class="app-card">
+          <div class="app-code">MOD_02 // MAIL &amp; TIME</div>
+          <h3>Mail &amp; Shared Calendars</h3>
+          <p>Direct peer-to-peer mail and calendars with reminders. Keep your schedule to yourself or share calendars and events with the people you trust.</p>
+        </div>
+        <div class="app-card">
+          <div class="app-code">MOD_03 // NOTES &amp; WEB</div>
+          <h3>Notes, Wikis &amp; Publishing</h3>
+          <p>Organize private notes, documents, and personal wikis on your own server, and publish any page to the open internet whenever you choose.</p>
+        </div>
+        <div class="app-card">
+          <div class="app-code">MOD_04 // MEDIA &amp; APPS</div>
+          <h3>Media Library &amp; Personal Apps</h3>
+          <p>Dedicated cloud media storage for photos and attachments is ready from day one, alongside extensible personal apps that run cleanly on your machine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sovereignty" class="alt cipher-section">
+    <canvas id="cipher-gl" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow"><span class="idx">02 //</span>CRYPTOGRAPHIC SOVEREIGNTY</div>
+        <h2>We operate the rack. You hold the keys.</h2>
+        <p>Get datacenter uptime and zero-maintenance convenience without surrendering custody of your identity, your writing, or your exit path.</p>
+      </div>
+      <div class="cipher-grid">
+        <div class="story-stack">
+          <div class="story-card">
+            <h3>Permanent Cryptographic Identity</h3>
+            <p>Your personal server comes with a permanent cryptographic identity anchored on Bitcoin. Provisioning runs automatically with no crypto wallet setup or terminal commands.</p>
+          </div>
+          <div class="story-card amber">
+            <h3>Take Delivery Anytime</h3>
+            <p>Your entire server packs into one portable archive, including conversations, documents, installed apps, and keys. If you ever want to leave managed hosting, download your full backup and 12-word recovery key anytime. You can run it on home hardware or any cloud server.</p>
+          </div>
+          <div class="story-card">
+            <h3>Always Online &amp; Automatically Backed Up</h3>
+            <p>Your server stays online 24/7 at its own private HTTPS address. Updates, encrypted off-site backups, and routine maintenance happen automatically.</p>
+          </div>
+        </div>
+
+        <div class="terminal">
+          <div class="term-bar">
+            <div class="term-dots"><span></span><span></span><span></span></div>
+            <span>PORTAL // SOVEREIGNTY_EXPORT.SH</span>
+          </div>
+          <div class="term-body">
+            <div><span class="t-prompt">$</span> infinitum export --verify --portable</div>
+            <div class="t-dim"># snapshotting live personal server state...</div>
+            <div><span class="t-ok">[OK]</span> identity.anchor   <span class="t-cyan">bitcoin-taproot (verified)</span></div>
+            <div><span class="t-ok">[OK]</span> vault.recovery    <span class="t-cyan">12-word BIP-39 phrase ready</span></div>
+            <div><span class="t-ok">[OK]</span> data.messages     <span class="t-dim">private chats &amp; group history</span></div>
+            <div><span class="t-ok">[OK]</span> data.documents    <span class="t-dim">notebooks, text &amp; collections</span></div>
+            <div><span class="t-ok">[OK]</span> apps.installed    <span class="t-dim">full runtime state preserved</span></div>
+            <div>&nbsp;</div>
+            <div><span class="t-prompt">&gt;</span> archive: <span class="t-cyan">personal-server-snapshot.tar.zst</span></div>
+            <div><span class="t-prompt">&gt;</span> custody: <span class="t-ok">100% USER-OWNED // ZERO LOCK-IN</span></div>
+            <div><span class="t-prompt">&gt;</span> target:  <span class="t-dim">home box | personal VPS | infinitum cloud</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deploy">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="eyebrow"><span class="idx">03 //</span>DEPLOYMENT SEQUENCE</div>
+        <h2>Online in 60 seconds. Zero setup required.</h2>
+        <p>Your personal server comes online right after checkout. Open it on your phone or browser without touching a terminal.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">STEP // 01</div>
+          <h3>Choose your hosting</h3>
+          <p>Pick your display name and pay via Stripe with a standard credit or debit card. Choose annual or quarterly hosting.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP // 02</div>
+          <h3>Automatic launch</h3>
+          <p>Your personal server launches with its own private HTTPS address, permanent identity, and cloud media library ready to use.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP // 03</div>
+          <h3>Scan QR &amp; take command</h3>
+          <p>Scan one QR code on iOS or Android, or launch directly in any browser with a single click. Manage restarts, credentials, and backups in your passwordless portal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="alt">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="eyebrow"><span class="idx">04 //</span>MANAGED HOSTING</div>
+        <h2>You own the server. You&rsquo;re only paying for hosting.</h2>
+        <p>Permanent cryptographic identity registration is included. Stay hosted with us as long as you like, or cancel renewal and take delivery of your personal server anytime. All payments are non-refundable.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card featured">
+          <div>
+            <span class="price-tag">Recommended // Save $15</span>
+            <h3 class="price-name">Annual Hosting</h3>
+            <div class="price-amount">$96 <span>/ year</span></div>
+            <p class="price-sub">$8/mo billed annually. Permanent identity registration is included free.</p>
+            <ul class="price-list">
+              <li>Dedicated always-on personal server</li>
+              <li>Permanent cryptographic identity anchored on Bitcoin</li>
+              <li>Chat, group spaces, mail, calendars, notes &amp; web publishing</li>
+              <li>Dedicated HTTPS address &amp; 1-tap mobile QR + web login</li>
+              <li>Included cloud media library &amp; nightly encrypted backups</li>
+              <li>Take delivery anytime (full archive + 12-word recovery key)</li>
+            </ul>
+          </div>
+          <a class="btn btn-amber btn-block" href="https://join.infinitum.systems/join?plan=annual_72">Buy Annual Hosting</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <span class="price-tag cyan">Flexible // Quarterly</span>
+            <h3 class="price-name">Quarterly Hosting</h3>
+            <div class="price-amount">$24 <span>/ quarter</span></div>
+            <p class="price-sub">$39 due today ($15 one-time identity setup + first 3 months). Renews at $24/quarter.</p>
+            <ul class="price-list">
+              <li>Dedicated always-on personal server</li>
+              <li>Permanent cryptographic identity anchored on Bitcoin</li>
+              <li>Chat, group spaces, mail, calendars, notes &amp; web publishing</li>
+              <li>Dedicated HTTPS address &amp; 1-tap mobile QR + web login</li>
+              <li>Included cloud media library &amp; nightly encrypted backups</li>
+              <li>Take delivery anytime (full archive + 12-word recovery key)</li>
+            </ul>
+          </div>
+          <a class="btn btn-cyan btn-block" href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup">Buy Quarterly Hosting</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head center">
+        <div class="eyebrow"><span class="idx">05 //</span>PROTOCOL FAQ</div>
+        <h2>Clear answers, no jargon.</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>What is a personal server?</h3>
+          <p>It is your own always-on computer on the network. Your chat, mail, calendars, notes, and files live together on one machine that belongs to you, private by default and shareable with friends or the open web whenever you choose.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I really export everything and self-host later?</h3>
+          <p>Yes. From your Member Portal, you can download a portable archive of your server and reveal your 12-word recovery key anytime. Boot that archive on home hardware or your own cloud machine with your identity and history intact.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I need technical expertise or a crypto wallet?</h3>
+          <p>Not at all. Checkout uses a standard credit or debit card, and connecting takes a single QR scan on your phone or one click in your browser. All cryptographic identity anchoring, updates, and backups happen automatically.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens if I cancel or stop renewing hosting?</h3>
+          <p>All hosting payments are final and non-refundable. You can cancel future renewals anytime from your Member Portal. Your server stays online through the end of your paid period, plus a 7-day grace window. You can take delivery of your portable archive and 12-word recovery key at any point. If your subscription lapses, we hold your encrypted archive for 90 days so you can download it or reactivate in about 30 seconds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-row">
+        <div>&copy; <span id="copy-year">2026</span> Infinitum Systems // <code>infinitum.systems</code></div>
+        <div class="foot-links">
+          <a href="https://join.infinitum.systems/join">Deploy</a>
+          <a href="https://portal.infinitum.systems/portal">Member Portal</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
