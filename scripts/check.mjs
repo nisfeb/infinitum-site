@@ -57,13 +57,15 @@ assert(
   'Missing public status endpoint URL',
 );
 assert(html.includes('id="downloads"'), 'Missing #downloads section');
+// Groundwire iOS App Store listing (bundleId: io.nisfeb.talon), verified live via
+// https://itunes.apple.com/lookup?id=6789777641 (canonical short URL avoids slug jargon).
 assert(
   html.includes('https://apps.apple.com/app/id6789777641'),
   'Missing Apple App Store download link',
 );
 assert(
-  html.includes('data-download-platform="android"') && html.includes('Google Play'),
-  'Missing Google Play / Android download badge',
+  html.includes('data-download-platform="android"') && html.includes('Android APK'),
+  'Missing Android APK download badge',
 );
 assert(
   html.includes('https://github.com/nisfeb/talon/releases/latest'),

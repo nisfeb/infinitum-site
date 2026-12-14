@@ -332,10 +332,7 @@ code, .mono { font-family: var(--mono); }
   color: #f8fafc;
 }
 .store-icon-cyan { color: var(--cyan); }
-.gp-blue { fill: #38bdf8; }
-.gp-green { fill: #34d399; }
-.gp-yellow { fill: #fbbf24; }
-.gp-red { fill: #f87171; }
+.store-icon-emerald { color: var(--emerald); }
 .store-badge-text {
   display: flex;
   flex-direction: column;
@@ -790,8 +787,9 @@ section.alt {
 .platform-pill {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  padding: 11px 12px;
+  padding: 12px 14px;
   border-radius: 7px;
   background: rgba(11, 16, 26, 0.92);
   border: 1px solid rgba(148, 163, 184, 0.26);
@@ -814,23 +812,11 @@ section.alt {
   height: 18px;
   color: var(--cyan);
 }
-.platform-pill-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.2;
-}
 .platform-pill-name {
   font-family: var(--sans);
   font-size: 0.9rem;
   font-weight: 600;
   color: #f8fafc;
-}
-.platform-pill-fmt {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  color: var(--muted);
-  margin-top: 2px;
 }
 
 /* Pricing */

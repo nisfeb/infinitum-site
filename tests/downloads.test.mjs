@@ -18,16 +18,18 @@ function extractSlice(source, startMarker, endMarker) {
   return source.slice(start, end);
 }
 
-test('hero displays App Store, Google Play, and Desktop download badges above the fold', () => {
+test('hero displays App Store, Android APK, and Desktop download badges above the fold', () => {
   const heroCopy = extractSlice(html, '<div class="hero-copy">', '<div class="topo-stage">');
 
-  assert.match(heroCopy, /class="hero-platforms"/);
+  assert.match(heroCopy, /<div class="hero-platforms" role="group" aria-label="[^"]+">/);
   assert.match(heroCopy, /data-download-platform="ios"/);
   assert.match(heroCopy, /https:\/\/apps\.apple\.com\/app\/id6789777641/);
   assert.match(heroCopy, /App Store/);
 
   assert.match(heroCopy, /data-download-platform="android"/);
-  assert.match(heroCopy, /Google Play/);
+  assert.match(heroCopy, /Android APK/);
+  assert.doesNotMatch(heroCopy, /<span class="store-badge-main">Google Play<\/span>/);
+  assert.doesNotMatch(heroCopy, /class="gp-/);
   assert.match(heroCopy, /https:\/\/github\.com\/nisfeb\/talon\/releases\/latest/);
 
   assert.match(heroCopy, /data-download-platform="desktop"/);
@@ -35,7 +37,7 @@ test('hero displays App Store, Google Play, and Desktop download badges above th
   assert.match(heroCopy, /href="#downloads"/);
 });
 
-test('downloads panel covers mobile stores and all three desktop OSes plus Lattice', () => {
+test('downloads panel covers mobile apps and all three desktop OSes plus Lattice', () => {
   const downloads = extractSlice(html, '<div class="downloads-panel" id="downloads">', '</section>');
 
   for (const platform of ['ios', 'android', 'macos', 'windows', 'linux', 'lattice-desktop']) {
@@ -47,13 +49,13 @@ test('downloads panel covers mobile stores and all three desktop OSes plus Latti
   }
 
   assert.match(downloads, /App Store/);
-  assert.match(downloads, /Google Play/);
+  assert.match(downloads, /Android APK/);
+  assert.doesNotMatch(downloads, /<span class="store-badge-main">Google Play<\/span>/);
+  assert.doesNotMatch(downloads, /class="gp-/);
   assert.match(downloads, /macOS/);
-  assert.match(downloads, /\.dmg/);
   assert.match(downloads, /Windows/);
-  assert.match(downloads, /\.msi/);
   assert.match(downloads, /Linux/);
-  assert.match(downloads, /\.AppImage \/ \.deb/);
+  assert.doesNotMatch(downloads, /platform-pill-fmt/);
   assert.match(downloads, /https:\/\/github\.com\/nisfeb\/lattice\/releases\/latest/);
 });
 

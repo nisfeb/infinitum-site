@@ -14,10 +14,17 @@ Public static marketing website for [infinitum.systems](https://infinitum.system
 
 ```bash
 npm run check
+npm test
 npm run dev
 ```
 
 Open `http://127.0.0.1:8080`.
+
+## Download Links
+
+- **iOS (App Store):** `https://apps.apple.com/app/id6789777641` — live App Store listing for Groundwire (`bundleId: io.nisfeb.talon`), verified via `https://itunes.apple.com/lookup?id=6789777641`.
+- **Android APK & Desktop (macOS, Windows, Linux):** `https://github.com/nisfeb/talon/releases/latest` — release assets embed version numbers in filenames (`.apk`, `.dmg`, `.msi`, `.deb`, plus `.AppImage`), so the static site links to the latest GitHub Release page rather than version-pinned asset URLs.
+- **Lattice desktop app:** `https://github.com/nisfeb/lattice/releases/latest`.
 
 ## Deployment
 
