@@ -32,9 +32,17 @@ test('above-the-fold hero showcases desktop Talon/Groundwire chat+video, mobile 
     assert.ok(heroRegion.includes(`data-showcase-panel="${view}"`), `Missing showcase panel for ${view}`);
   }
   for (const preview of ['docs', 'calendar', 'photos']) {
+    const btnMatch = heroRegion.match(
+      new RegExp(`<button\\b[^>]*data-showcase-target="${preview}"[^>]*>([\\s\\S]*?)<\\/button>`),
+    );
+    assert.ok(btnMatch, `Missing always-visible preview card button for ${preview}`);
     assert.ok(
-      heroRegion.includes(`data-showcase-target="${preview}"`),
-      `Missing always-visible preview card for ${preview}`,
+      /\baria-label="[^"]+"/.test(btnMatch[0]),
+      `Preview card button for ${preview} should include an accessible aria-label`,
+    );
+    assert.ok(
+      !/<div\b/i.test(btnMatch[1]),
+      `Preview card button for ${preview} must only contain phrasing content (no <div> children)`,
     );
   }
 
@@ -170,7 +178,7 @@ test('product showcase tabs, keyboard navigation, and preview cards switch panel
     },
   };
   const copyYear = createMockElement('span');
-  const joinLink = createMockElement('a', { href: 'https://join.infinitum.systems/join?plan=annual' });
+  const joinLink = createMockElement('a', { href: 'https://join.infinitum.systems/join?plan=annual_72' });
 
   const sandbox = {
     URL,
@@ -211,7 +219,7 @@ test('product showcase tabs, keyboard navigation, and preview cards switch panel
   // Attribution forwarding preserved
   assert.equal(
     joinLink.href,
-    'https://join.infinitum.systems/join?plan=annual&ref=launch&utm_source=hero',
+    'https://join.infinitum.systems/join?plan=annual_72&ref=launch&utm_source=hero',
   );
 
   // Clicking preview card for "calendar" activates calendar tab, panel, and preview highlight

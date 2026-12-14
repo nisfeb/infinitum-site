@@ -1131,13 +1131,16 @@ code, .mono { font-family: var(--mono); }
   color: var(--muted);
 }
 .pv-pill.cyan { background: var(--cyan-soft); color: var(--cyan); }
+.pv-doc { display: block; }
 .pv-doc-title {
+  display: block;
   font-size: 0.82rem;
   font-weight: 600;
   color: #e2e8f0;
   margin-bottom: 6px;
 }
 .pv-line {
+  display: block;
   height: 5px;
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.22);
@@ -1147,6 +1150,7 @@ code, .mono { font-family: var(--mono); }
 .pv-line.short { width: 58%; margin-bottom: 0; }
 .pv-cal { display: grid; gap: 5px; }
 .pv-ev {
+  display: block;
   font-size: 0.74rem;
   color: #e2e8f0;
   padding: 3px 8px;

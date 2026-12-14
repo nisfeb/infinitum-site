@@ -76,13 +76,32 @@ assert(html.includes('id="core-gl"'), 'Missing #core-gl canvas');
 assert(html.includes('id="cipher-gl"'), 'Missing #cipher-gl canvas');
 assert(html.includes('id="status-pill"'), 'Missing #status-pill element');
 assert(
-  html.includes('https://join.infinitum.systems/join?plan=annual'),
-  'Missing annual checkout link',
+  html.includes('href="https://join.infinitum.systems/join?plan=annual_72"'),
+  'Missing exact annual_72 checkout link',
 );
 assert(
-  html.includes('https://join.infinitum.systems/join?plan=quarterly'),
-  'Missing quarterly checkout link',
+  html.includes('href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup"'),
+  'Missing exact quarterly_18_plus_setup checkout link',
 );
+const allowedCheckoutPlans = new Set(['annual_72', 'quarterly_18_plus_setup']);
+for (const [name, pageHtml] of [
+  ['index.html', html],
+  ['privacy.html', privacyHtml],
+  ['terms.html', termsHtml],
+]) {
+  for (const m of pageHtml.matchAll(/href="https:\/\/join\.infinitum\.systems\/join\?plan=([^"&]+)"/g)) {
+    assert(
+      allowedCheckoutPlans.has(m[1]),
+      `Unexpected checkout plan ID "${m[1]}" in public/${name} (expected one of: ${[...allowedCheckoutPlans].join(', ')})`,
+    );
+  }
+  for (const m of pageHtml.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/gi)) {
+    assert(
+      !/<div\b/i.test(m[1]),
+      `Invalid <div> child inside <button> element in public/${name}`,
+    );
+  }
+}
 assert(
   html.includes('https://portal.infinitum.systems/portal'),
   'Missing portal link',
