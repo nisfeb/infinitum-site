@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,20 @@ function assert(cond, msg) {
   if (!cond) failures.push(msg);
 }
 
-const requiredFiles = ['index.html', 'privacy.html', 'terms.html', 'styles.css', 'app.js', 'favicon.svg'];
+const requiredFiles = [
+  'index.html',
+  'privacy.html',
+  'terms.html',
+  'styles.css',
+  'app.js',
+  'favicon.svg',
+  'assets/photo-lake.svg',
+  'assets/photo-ridge.svg',
+  'assets/photo-coast.svg',
+  'assets/photo-pines.svg',
+  'assets/photo-dusk.svg',
+  'assets/photo-autumn.svg',
+];
 for (const f of requiredFiles) {
   assert(existsSync(join(pub, f)), `Missing required file: public/${f}`);
 }
@@ -43,9 +56,21 @@ for (const [name, pageHtml] of [
   assert(!pageHtml.includes('&mdash;') && !pageHtml.includes('—'), `Em-dash found in public/${name}`);
 }
 
+// 2b. Validate SVG assets are CSP-clean
+const assetsDir = join(pub, 'assets');
+if (existsSync(assetsDir)) {
+  for (const file of readdirSync(assetsDir).filter((f) => f.endsWith('.svg'))) {
+    const svg = readFileSync(join(assetsDir, file), 'utf8');
+    assert(!/<script/i.test(svg), `Script tag found in public/assets/${file}`);
+    assert(!/\son[a-z]+\s*=/i.test(svg), `Inline event handler found in public/assets/${file}`);
+    assert(!/\sstyle\s*=/i.test(svg), `Inline style attribute found in public/assets/${file}`);
+  }
+}
+
 // 3. Verify key copy & structural invariants
 assert(html.includes('Your digital life,'), 'Missing hero heading text');
 assert(html.includes('under your control.'), 'Missing hero highlight text');
+assert(html.includes('id="product-showcase"'), 'Missing hero product showcase container');
 assert(html.includes('id="hero-gl"'), 'Missing #hero-gl canvas');
 assert(html.includes('id="core-gl"'), 'Missing #core-gl canvas');
 assert(html.includes('id="cipher-gl"'), 'Missing #cipher-gl canvas');
@@ -70,20 +95,46 @@ assert(html.includes('href="/privacy.html"'), 'Missing Privacy link');
 assert(html.includes('href="/terms.html"'), 'Missing Terms link');
 assert(html.includes('mailto:support@infinitum.systems'), 'Missing Support email link');
 
+// 4. Verify WebGL topology animation is below the fold (after #capabilities)
+const capabilitiesIdx = html.indexOf('id="capabilities"');
+const architectureIdx = html.indexOf('id="architecture"');
+const coreGlIdx = html.indexOf('id="core-gl"');
+const heroGlIdx = html.indexOf('id="hero-gl"');
+const showcaseIdx = html.indexOf('id="product-showcase"');
+assert(showcaseIdx > -1 && showcaseIdx < capabilitiesIdx, 'Product showcase must appear above #capabilities');
+assert(architectureIdx > capabilitiesIdx, '#architecture section must appear below #capabilities');
+assert(coreGlIdx > architectureIdx, '#core-gl topology animation must be placed below the fold in #architecture');
+assert(heroGlIdx > architectureIdx, '#hero-gl WebGL backdrop must be placed below the fold in #architecture');
+
 // 5. Verify internal #anchor links resolve to IDs in index.html
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 for (const m of html.matchAll(/href="#([^"]+)"/g)) {
   assert(ids.has(m[1]), `Broken anchor link: #${m[1]}`);
 }
-
-// 6. Verify local asset references exist in public/
-for (const m of html.matchAll(/(?:href|src)="\/([^"#?]+)"/g)) {
-  assert(existsSync(join(pub, m[1])), `Referenced local asset missing: public/${m[1]}`);
+for (const [name, pageHtml] of [
+  ['privacy.html', privacyHtml],
+  ['terms.html', termsHtml],
+]) {
+  for (const m of pageHtml.matchAll(/href="\/#([^"]+)"/g)) {
+    assert(ids.has(m[1]), `Broken cross-page anchor in public/${name}: /#${m[1]}`);
+  }
 }
 
-// 7. Basic CSS sanity
+// 6. Verify local asset references exist in public/
+for (const [name, pageHtml] of [
+  ['index.html', html],
+  ['privacy.html', privacyHtml],
+  ['terms.html', termsHtml],
+]) {
+  for (const m of pageHtml.matchAll(/(?:href|src)="\/([^"#?]+)"/g)) {
+    assert(existsSync(join(pub, m[1])), `Referenced local asset missing from public/${name}: public/${m[1]}`);
+  }
+}
+
+// 7. Basic CSS & JS sanity
 assert(css.length > 500, 'public/styles.css appears unexpectedly small');
 assert(js.includes('hydrateStatusPill'), 'public/app.js missing status pill hydration');
+assert(js.includes('initProductShowcase'), 'public/app.js missing product showcase controller');
 
 if (failures.length > 0) {
   console.error('Site validation failed:');
@@ -91,4 +142,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log('Site validation passed (HTML, CSS, JS syntax, CSP hygiene, links, and assets OK).');
+console.log('Site validation passed (HTML, CSS, JS syntax, CSP hygiene, hero layout, links, and assets OK).');
