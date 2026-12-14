@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Privacy Policy // Infinitum Systems</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="description" content="How Infinitum Systems handles account data, managed personal server infrastructure, backups, and user sovereignty." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="/">
+          <span class="brand-sigil">&infin;</span>
+          <span>Infinitum Systems</span>
+          <span class="brand-sub">// SYS</span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="/#capabilities">Apps</a>
+          <a class="hide-sm" href="/#pricing">Plans</a>
+          <a class="hide-sm" href="/#faq">FAQ</a>
+          <a href="https://portal.infinitum.systems/portal">Portal</a>
+          <a class="nav-cta" href="https://join.infinitum.systems/join?plan=annual">Deploy</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal-page">
+    <div class="container">
+      <div class="legal-card">
+        <div class="eyebrow"><span class="idx">DOC //</span>PRIVACY POLICY</div>
+        <h1>Privacy Policy</h1>
+        <p class="legal-meta">Effective Date: December 10, 2026 // Infinitum Systems (infinitum.systems)</p>
+
+        <h2>1. What We Collect</h2>
+        <p>We collect only the minimum information required to operate managed hosting for your personal server:</p>
+        <ul>
+          <li><strong>Account details:</strong> your email address (used for passwordless portal sign-in, receipts, and service alerts) and chosen display name.</li>
+          <li><strong>Billing identifiers:</strong> Stripe customer and subscription IDs. Payment card details are processed exclusively by Stripe and never touch Infinitum servers.</li>
+          <li><strong>Operational telemetry:</strong> container health checks, memory/storage usage, backup timestamps, and basic HTTP routing logs needed to keep servers online and prevent abuse.</li>
+        </ul>
+
+        <h2>2. What We Do Not Do</h2>
+        <ul>
+          <li>No advertising networks, behavioral tracking pixels, or third-party analytics scripts on <code>infinitum.systems</code>.</li>
+          <li>No selling, renting, or sharing customer data with data brokers.</li>
+          <li>No scanning your notes, messages, or media for ad targeting or AI training.</li>
+        </ul>
+
+        <h2>3. Honest Managed-Hosting Trust Boundary</h2>
+        <p>Infinitum Systems provides managed server hosting on dedicated Linux infrastructure, similar to a managed VPS. We operate the container runtime, automated updates, TLS routing, and encrypted off-site backups. Because we manage the running machine, this is not zero-knowledge hosting from the operator. We access individual containers only when required for automated maintenance or explicit support requests. If you want full physical or host-level custody at any time, you can export your complete server archive (<code>.tar.zst</code>) and 12-word Bitcoin recovery key from the Member Portal and self-host elsewhere.</p>
+
+        <h2>4. Infrastructure Subprocessors</h2>
+        <ul>
+          <li><strong>Stripe:</strong> subscription billing, receipts, and fraud prevention.</li>
+          <li><strong>OVHcloud:</strong> dedicated bare-metal Linux servers hosting customer containers.</li>
+          <li><strong>Cloudflare:</strong> DNS, R2 object storage for isolated per-server media and encrypted off-site backups, and transactional email delivery.</li>
+        </ul>
+
+        <h2>5. Data Retention &amp; Deletion</h2>
+        <p>While your subscription is active, encrypted nightly backups are maintained in off-site storage. If a subscription lapses beyond the 7-day grace window, your server is hibernated and its encrypted archive is retained for 90 days so you can export or reactivate it. After 90 days of hibernation, archives are permanently purged. You may request earlier deletion of hosted data by contacting support.</p>
+
+        <h2>6. Contact</h2>
+        <p>Questions about privacy or data deletion? Email <a href="mailto:support@infinitum.systems">support@infinitum.systems</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-row">
+        <div>&copy; <span id="copy-year">2026</span> Infinitum Systems // <code>infinitum.systems</code></div>
+        <div class="foot-links">
+          <a href="/">Home</a>
+          <a href="https://join.infinitum.systems/join">Deploy</a>
+          <a href="https://portal.infinitum.systems/portal">Member Portal</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="mailto:support@infinitum.systems">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -5,6 +5,33 @@
   }
 
   /* =========================================================================
+     0a. ZERO-COOKIE ATTRIBUTION FORWARDING (?ref / ?utm_*) -> join links
+     ========================================================================= */
+  function propagateAttribution() {
+    const incoming = new URLSearchParams(window.location.search);
+    const keys = ['ref', 'utm_source', 'utm_medium', 'utm_campaign'];
+    const found = [];
+    for (const k of keys) {
+      const v = (incoming.get(k) || '').trim().slice(0, 64).replace(/[^a-zA-Z0-9._:/-]/g, '');
+      if (v) found.push([k, v]);
+    }
+    if (found.length === 0) return;
+    const links = document.querySelectorAll('a[href^="https://join.infinitum.systems/"]');
+    for (const link of links) {
+      try {
+        const u = new URL(link.href);
+        for (const [k, v] of found) {
+          if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+        }
+        link.href = u.toString();
+      } catch {
+        // Ignore malformed links
+      }
+    }
+  }
+  propagateAttribution();
+
+  /* =========================================================================
      0. LIVE AVAILABILITY PILL HYDRATION (graceful static fallback)
      ========================================================================= */
   async function hydrateStatusPill() {

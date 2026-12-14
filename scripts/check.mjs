@@ -12,12 +12,14 @@ function assert(cond, msg) {
   if (!cond) failures.push(msg);
 }
 
-const requiredFiles = ['index.html', 'styles.css', 'app.js', 'favicon.svg'];
+const requiredFiles = ['index.html', 'privacy.html', 'terms.html', 'styles.css', 'app.js', 'favicon.svg'];
 for (const f of requiredFiles) {
   assert(existsSync(join(pub, f)), `Missing required file: public/${f}`);
 }
 
 const html = readFileSync(join(pub, 'index.html'), 'utf8');
+const privacyHtml = readFileSync(join(pub, 'privacy.html'), 'utf8');
+const termsHtml = readFileSync(join(pub, 'terms.html'), 'utf8');
 const css = readFileSync(join(pub, 'styles.css'), 'utf8');
 const js = readFileSync(join(pub, 'app.js'), 'utf8');
 
@@ -28,10 +30,18 @@ try {
   failures.push(`JS syntax error in public/app.js: ${err.stderr?.toString() || err.message}`);
 }
 
-// 2. Enforce strict CSP compatibility: no inline scripts or inline style attributes
-assert(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), 'Inline <script> tag found in public/index.html');
-assert(!/\son[a-z]+\s*=/i.test(html), 'Inline event handler attribute found in public/index.html');
-assert(!/\sstyle\s*=/i.test(html), 'Inline style attribute found in public/index.html');
+// 2. Enforce strict CSP compatibility & copy hygiene across all HTML pages
+for (const [name, pageHtml] of [
+  ['index.html', html],
+  ['privacy.html', privacyHtml],
+  ['terms.html', termsHtml],
+]) {
+  assert(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(pageHtml), `Inline <script> tag found in public/${name}`);
+  assert(!/\son[a-z]+\s*=/i.test(pageHtml), `Inline event handler attribute found in public/${name}`);
+  assert(!/\sstyle\s*=/i.test(pageHtml), `Inline style attribute found in public/${name}`);
+  assert(!/\burbit\b/i.test(pageHtml), `Forbidden term "urbit" found in public/${name}`);
+  assert(!pageHtml.includes('&mdash;') && !pageHtml.includes('—'), `Em-dash found in public/${name}`);
+}
 
 // 3. Verify key copy & structural invariants
 assert(html.includes('Your digital life,'), 'Missing hero heading text');
@@ -41,11 +51,11 @@ assert(html.includes('id="core-gl"'), 'Missing #core-gl canvas');
 assert(html.includes('id="cipher-gl"'), 'Missing #cipher-gl canvas');
 assert(html.includes('id="status-pill"'), 'Missing #status-pill element');
 assert(
-  html.includes('https://join.infinitum.systems/join?plan=annual_72'),
+  html.includes('https://join.infinitum.systems/join?plan=annual'),
   'Missing annual checkout link',
 );
 assert(
-  html.includes('https://join.infinitum.systems/join?plan=quarterly_18_plus_setup'),
+  html.includes('https://join.infinitum.systems/join?plan=quarterly'),
   'Missing quarterly checkout link',
 );
 assert(
@@ -56,10 +66,9 @@ assert(
   html.includes('https://join.infinitum.systems/api/public-status'),
   'Missing public status endpoint URL',
 );
-
-// 4. Copy hygiene (no internal jargon or em-dashes)
-assert(!/\burbit\b/i.test(html), 'Forbidden term "urbit" found in public/index.html');
-assert(!html.includes('&mdash;') && !html.includes('—'), 'Em-dash found in public/index.html');
+assert(html.includes('href="/privacy.html"'), 'Missing Privacy link');
+assert(html.includes('href="/terms.html"'), 'Missing Terms link');
+assert(html.includes('mailto:support@infinitum.systems'), 'Missing Support email link');
 
 // 5. Verify internal #anchor links resolve to IDs in index.html
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
