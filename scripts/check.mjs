@@ -56,6 +56,37 @@ assert(
   html.includes('https://join.infinitum.systems/api/public-status'),
   'Missing public status endpoint URL',
 );
+assert(html.includes('id="downloads"'), 'Missing #downloads section');
+assert(
+  html.includes('https://apps.apple.com/app/id6789777641'),
+  'Missing Apple App Store download link',
+);
+assert(
+  html.includes('data-download-platform="android"') && html.includes('Google Play'),
+  'Missing Google Play / Android download badge',
+);
+assert(
+  html.includes('https://github.com/nisfeb/talon/releases/latest'),
+  'Missing Groundwire desktop/Android releases download link',
+);
+assert(
+  html.includes('https://github.com/nisfeb/lattice/releases/latest'),
+  'Missing Lattice desktop releases download link',
+);
+
+// Verify all external download links open safely in a new tab
+for (const m of html.matchAll(/<a\b[^>]*data-download-platform="[^"]+"[^>]*>/g)) {
+  const tag = m[0];
+  const hrefMatch = tag.match(/\bhref="([^"]+)"/);
+  assert(hrefMatch, `Download link missing href: ${tag}`);
+  if (hrefMatch && hrefMatch[1].startsWith('https://')) {
+    assert(tag.includes('target="_blank"'), `External download link missing target="_blank": ${hrefMatch[1]}`);
+    assert(
+      /\brel="[^"]*\bnoopener\b[^"]*\bnoreferrer\b[^"]*"/.test(tag),
+      `External download link missing rel="noopener noreferrer": ${hrefMatch[1]}`,
+    );
+  }
+}
 
 // 4. Copy hygiene (no internal jargon or em-dashes)
 assert(!/\burbit\b/i.test(html), 'Forbidden term "urbit" found in public/index.html');
