@@ -24,3 +24,6 @@ jobs:
 
       - name: Validate static site
         run: node scripts/check.mjs
+
+      - name: Run tests
+        run: npm test

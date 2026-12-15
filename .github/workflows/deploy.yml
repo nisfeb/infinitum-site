@@ -28,6 +28,9 @@ jobs:
       - name: Validate static site
         run: node scripts/check.mjs
 
+      - name: Run tests
+        run: npm test
+
       - name: Deploy public/ via SSH rsync
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
