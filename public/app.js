@@ -5,6 +5,33 @@
   }
 
   /* =========================================================================
+     0a. ZERO-COOKIE ATTRIBUTION FORWARDING (?ref / ?utm_*) -> join links
+     ========================================================================= */
+  function propagateAttribution() {
+    const incoming = new URLSearchParams(window.location.search);
+    const keys = ['ref', 'utm_source', 'utm_medium', 'utm_campaign'];
+    const found = [];
+    for (const k of keys) {
+      const v = (incoming.get(k) || '').trim().slice(0, 64).replace(/[^a-zA-Z0-9._:/-]/g, '');
+      if (v) found.push([k, v]);
+    }
+    if (found.length === 0) return;
+    const links = document.querySelectorAll('a[href^="https://join.infinitum.systems/"]');
+    for (const link of links) {
+      try {
+        const u = new URL(link.href);
+        for (const [k, v] of found) {
+          if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+        }
+        link.href = u.toString();
+      } catch {
+        // Ignore malformed links
+      }
+    }
+  }
+  propagateAttribution();
+
+  /* =========================================================================
      0. LIVE AVAILABILITY PILL HYDRATION (graceful static fallback)
      ========================================================================= */
   async function hydrateStatusPill() {
@@ -42,6 +69,88 @@
     }
   }
   void hydrateStatusPill();
+
+  /* =========================================================================
+     0b. HERO PRODUCT SHOWCASE SWITCHER (Chat+Video / Docs / Calendar / Photos)
+     ========================================================================= */
+  function initProductShowcase() {
+    const root = document.getElementById('product-showcase');
+    if (!root) return;
+    const tabs = Array.from(root.querySelectorAll('[data-showcase-tab]'));
+    const panels = Array.from(root.querySelectorAll('[data-showcase-panel]'));
+    const previewCards = Array.from(root.querySelectorAll('[data-showcase-target]'));
+    if (tabs.length === 0 || panels.length === 0) return;
+
+    function activate(view, moveFocus) {
+      for (const tab of tabs) {
+        const isMatch = tab.getAttribute('data-showcase-tab') === view;
+        tab.classList.toggle('active', isMatch);
+        tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        tab.setAttribute('tabindex', isMatch ? '0' : '-1');
+        if (isMatch && moveFocus) {
+          tab.focus();
+        }
+      }
+      for (const panel of panels) {
+        const isMatch = panel.getAttribute('data-showcase-panel') === view;
+        panel.classList.toggle('active', isMatch);
+        if (isMatch) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      }
+      for (const card of previewCards) {
+        const isMatch = card.getAttribute('data-showcase-target') === view;
+        card.classList.toggle('active', isMatch);
+      }
+    }
+
+    for (let i = 0; i < tabs.length; i++) {
+      const tab = tabs[i];
+      tab.addEventListener('click', () => {
+        const view = tab.getAttribute('data-showcase-tab');
+        if (view) activate(view, false);
+      });
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const nextView = tabs[nextIdx].getAttribute('data-showcase-tab');
+          if (nextView) activate(nextView, true);
+        }
+      });
+    }
+
+    for (const card of previewCards) {
+      card.addEventListener('click', () => {
+        const view = card.getAttribute('data-showcase-target');
+        if (view) activate(view, false);
+      });
+    }
+  }
+  initProductShowcase();
+
+  function trackVisibility(canvasId) {
+    const state = { visible: true };
+    const el = document.getElementById(canvasId);
+    if (!el || typeof IntersectionObserver === 'undefined') return state;
+    state.visible = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          state.visible = entry.isIntersecting;
+        }
+      },
+      { rootMargin: '240px 0px' },
+    );
+    observer.observe(el);
+    return state;
+  }
 
   const prefersReduced =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -771,15 +880,18 @@
   const rHero = initHeroShader();
   const rCore = initCore3D();
   const rCipher = initCipherShader();
+  const visHero = trackVisibility('hero-gl');
+  const visCore = trackVisibility('core-gl');
+  const visCipher = trackVisibility('cipher-gl');
 
   const start = performance.now();
   function frame(now) {
     const t = prefersReduced ? 1.2 : (now - start) * 0.001;
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
-    if (rHero) rHero(t);
-    if (rCore) rCore(t);
-    if (rCipher) rCipher(t);
+    if (rHero && (prefersReduced || visHero.visible)) rHero(t);
+    if (rCore && (prefersReduced || visCore.visible)) rCore(t);
+    if (rCipher && (prefersReduced || visCipher.visible)) rCipher(t);
     if (!prefersReduced) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
