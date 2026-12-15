@@ -14,24 +14,25 @@ function stripTags(str) {
   return str.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-test('above-the-fold hero showcases desktop Talon/Groundwire chat+video, mobile chat, and docs/calendar/photos previews', () => {
+test('above-the-fold hero showcases real screenshots for Talon, Calendar, Lattice, and Mail', () => {
   const capStart = indexHtml.indexOf('<section id="capabilities">');
   assert.ok(capStart > 0, 'Expected #capabilities section');
   const heroRegion = indexHtml.slice(0, capStart);
 
   assert.ok(heroRegion.includes('id="product-showcase"'), 'Hero should include #product-showcase');
-  assert.ok(heroRegion.includes('Talon // Groundwire'), 'Hero desktop mockup should show Talon // Groundwire');
-  assert.ok(heroRegion.includes('class="video-call-bar"'), 'Hero desktop chat should show live video call bar');
-  assert.ok(heroRegion.includes('class="video-grid"'), 'Hero desktop chat should show video call participant tiles');
-  assert.ok(heroRegion.includes('class="phone-frame"'), 'Hero should include overlapping mobile phone mockup');
-  assert.ok(heroRegion.includes('Mobile Chat'), 'Hero mobile frame should show mobile chat');
+  assert.ok(heroRegion.includes('src="/assets/talon-desktop.png"'), 'Hero should show real Talon desktop screenshot');
+  assert.ok(heroRegion.includes('src="/assets/talon-mobile.png"'), 'Hero should show real Talon mobile screenshot');
+  assert.ok(heroRegion.includes('src="/assets/calendar-desktop.png"'), 'Hero should show real Calendar screenshot');
+  assert.ok(heroRegion.includes('src="/assets/lattice-desktop.png"'), 'Hero should show real Lattice screenshot');
+  assert.ok(heroRegion.includes('src="/assets/mail-desktop.png"'), 'Hero should show real Mail screenshot');
+  assert.ok(heroRegion.includes('class="phone-frame"'), 'Hero should include overlapping mobile phone frame');
 
-  // Interactive tabs and always-visible preview strip for docs, calendar, photos
-  for (const view of ['chat', 'docs', 'calendar', 'photos']) {
+  // Interactive tabs and always-visible preview strip for Calendar, Lattice, and Mail
+  for (const view of ['talon', 'calendar', 'lattice', 'mail']) {
     assert.ok(heroRegion.includes(`data-showcase-tab="${view}"`), `Missing showcase tab for ${view}`);
     assert.ok(heroRegion.includes(`data-showcase-panel="${view}"`), `Missing showcase panel for ${view}`);
   }
-  for (const preview of ['docs', 'calendar', 'photos']) {
+  for (const preview of ['calendar', 'lattice', 'mail']) {
     const btnMatch = heroRegion.match(
       new RegExp(`<button\\b[^>]*data-showcase-target="${preview}"[^>]*>([\\s\\S]*?)<\\/button>`),
     );
@@ -82,18 +83,20 @@ test('intro copy is tight, jargon-free, and concise', () => {
   assert.ok(!indexHtml.includes('&mdash;') && !indexHtml.includes('—'), 'Must not contain em-dashes');
 });
 
-test('all referenced local SVG assets exist and are valid CSP-clean SVGs', () => {
+test('all referenced local PNG screenshot assets exist and are valid PNG files', () => {
   const refs = [...indexHtml.matchAll(/(?:href|src)="\/([^"#?]+)"/g)].map((m) => m[1]);
-  const svgRefs = [...new Set(refs.filter((r) => r.endsWith('.svg')))];
-  assert.ok(svgRefs.length >= 6, `Expected at least 6 local SVG asset references, found ${svgRefs.length}`);
+  const pngRefs = [...new Set(refs.filter((r) => r.endsWith('.png')))];
+  assert.ok(pngRefs.length >= 5, `Expected at least 5 real PNG screenshot assets, found ${pngRefs.length}`);
 
-  for (const rel of svgRefs) {
+  const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  for (const rel of pngRefs) {
     const abs = join(pub, rel);
     assert.ok(existsSync(abs), `Missing referenced asset: public/${rel}`);
-    const content = readFileSync(abs, 'utf8');
-    assert.ok(content.includes('<svg') && content.includes('viewBox='), `Invalid SVG structure: public/${rel}`);
-    assert.ok(!/<script/i.test(content), `Inline script forbidden in public/${rel}`);
-    assert.ok(!/\sstyle\s*=/i.test(content), `Inline style forbidden in public/${rel}`);
+    const content = readFileSync(abs);
+    assert.ok(
+      content.length > 1024 && content.subarray(0, 8).equals(pngMagic),
+      `Invalid PNG screenshot asset: public/${rel}`,
+    );
   }
 });
 
@@ -145,7 +148,7 @@ function createMockElement(tag, attrs = {}) {
 }
 
 test('product showcase tabs, keyboard navigation, and preview cards switch panels accurately', () => {
-  const views = ['chat', 'docs', 'calendar', 'photos'];
+  const views = ['talon', 'calendar', 'lattice', 'mail'];
   const tabs = views.map((v, idx) =>
     createMockElement('button', {
       class: idx === 0 ? 'showcase-tab active' : 'showcase-tab',
@@ -162,7 +165,7 @@ test('product showcase tabs, keyboard navigation, and preview cards switch panel
     if (idx !== 0) attrs.hidden = '';
     return createMockElement('div', attrs);
   });
-  const previewCards = ['docs', 'calendar', 'photos'].map((v) =>
+  const previewCards = ['calendar', 'lattice', 'mail'].map((v) =>
     createMockElement('button', {
       class: 'preview-card',
       'data-showcase-target': v,
