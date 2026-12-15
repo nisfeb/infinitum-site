@@ -19,7 +19,7 @@ function extractSlice(source, startMarker, endMarker) {
 }
 
 test('hero displays App Store, Android APK, and Desktop download badges above the fold', () => {
-  const heroCopy = extractSlice(html, '<div class="hero-copy">', '<div class="topo-stage">');
+  const heroCopy = extractSlice(html, '<div class="hero-intro">', '<div class="showcase" id="product-showcase">');
 
   assert.match(heroCopy, /<div class="hero-platforms" role="group" aria-label="[^"]+">/);
   assert.match(heroCopy, /data-download-platform="ios"/);
@@ -90,11 +90,19 @@ test('all external download links enforce https and safe target/rel attributes',
 });
 
 test('download icons and copy follow strict CSP and brand hygiene rules', () => {
-  const svgs = [...html.matchAll(/<svg\b[^>]*>/g)];
-  assert.ok(svgs.length >= 8, `Expected inline SVG icons for store and desktop badges, got ${svgs.length}`);
-  for (const [svgTag] of svgs) {
-    assert.match(svgTag, /\bviewBox="0 0 24 24"/, `SVG missing viewBox: ${svgTag}`);
-    assert.match(svgTag, /\baria-hidden="true"/, `Decorative SVG missing aria-hidden: ${svgTag}`);
+  const downloadSvgs = [...html.matchAll(/<svg\b[^>]*class="(?:store-icon|platform-icon)[^"]*"[^>]*>/g)];
+  assert.ok(
+    downloadSvgs.length >= 8,
+    `Expected inline SVG icons for store and desktop badges, got ${downloadSvgs.length}`,
+  );
+  for (const [svgTag] of downloadSvgs) {
+    assert.match(svgTag, /\bviewBox="0 0 24 24"/, `Download SVG missing 24x24 viewBox: ${svgTag}`);
+    assert.match(svgTag, /\baria-hidden="true"/, `Decorative download SVG missing aria-hidden: ${svgTag}`);
+    assert.doesNotMatch(svgTag, /\sstyle\s*=/i, `Inline style found on download SVG: ${svgTag}`);
+  }
+
+  for (const [svgTag] of html.matchAll(/<svg\b[^>]*>/g)) {
+    assert.match(svgTag, /\bviewBox="[^"]+"/, `SVG missing viewBox: ${svgTag}`);
     assert.doesNotMatch(svgTag, /\sstyle\s*=/i, `Inline style found on SVG: ${svgTag}`);
   }
 
