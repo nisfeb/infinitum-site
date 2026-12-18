@@ -182,6 +182,9 @@ test('CSS defines bouncy mockup animations, zero-shift stacking, pause support, 
     stylesCss.includes('#product-showcase.is-paused .showcase-panel.active'),
     'CSS must disable entrance animations when paused so newly selected panels never freeze at opacity 0',
   );
+  assert.ok(stylesCss.includes('.showcase-stage {\n  position: relative;\n  scroll-margin-top: 76px;\n}'), 'Showcase stage should set scroll-margin-top so sticky header does not cover title bar');
+  assert.ok(stylesCss.includes('@media (max-width: 374px)'), 'Mobile nav should hide Portal link below 374px to avoid overflow on 320-360px phones');
+  assert.ok(stylesCss.includes('body.legal-body::after'), 'Legal pages should disable background wave animation');
   assert.ok(stylesCss.includes('@media (prefers-reduced-motion: reduce)'), 'Missing reduced-motion media query');
 });
 
@@ -413,10 +416,17 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
   const copyYear = createMockElement('span');
   const joinLink = createMockElement('a', { href: 'https://join.infinitum.systems/join?plan=annual_72' });
 
+  const scrollCalls = [];
+  const stageEl = createMockElement('div', { class: 'showcase-stage' });
+  stageEl.getBoundingClientRect = () => ({ top: -200, bottom: 50, left: 0, right: 390, width: 390, height: 250 });
+  stageEl.scrollIntoView = (opts) => scrollCalls.push(opts);
+  const bodyEl = createMockElement('body');
+
   const showcaseRoot = createMockElement(
     'div',
     { id: 'product-showcase', class: 'showcase' },
     {
+      '.showcase-stage': [stageEl],
       '[data-showcase-tab]': tabs,
       '[data-showcase-panel]': panels,
       '[data-showcase-target]': previewCards,
@@ -446,6 +456,7 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
 
   const docListeners = new Map();
   const docObj = {
+    body: bodyEl,
     hidden: false,
     addEventListener: (type, fn) => {
       if (!docListeners.has(type)) docListeners.set(type, []);
@@ -527,6 +538,8 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     clock,
     rafQueue,
     flushRaf,
+    bodyEl,
+    scrollCalls,
     showcaseRoot,
     tabs,
     panels,
@@ -736,22 +749,28 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   h.clock.advance(400);
   assert.equal(h.btcLive.classList.contains('is-visible'), true);
 
-  // 6. Pause toggle button pauses all animations & timers and restores resting states, then resumes
+  // 6. Pause toggle button pauses all animations (showcase, background wave, WebGL) & timers and restores resting states, then resumes
   h.tabs[0].click();
+  h.flushRaf();
   h.pauseBtn.click();
   assert.equal(h.showcaseRoot.classList.contains('is-paused'), true);
+  assert.equal(h.bodyEl.classList.contains('animations-paused'), true);
   assert.equal(h.pauseBtn.hasAttribute('aria-pressed'), false);
   assert.equal(h.pauseBtn.getAttribute('aria-label'), 'Play animations');
   assert.equal(h.pauseLabel.textContent, 'Play');
   assert.equal(h.clock.timers.size, 0);
   assert.equal(h.clock.intervals.size, 0);
   assert.equal(h.chatIncoming.classList.contains('is-visible'), true);
+  h.flushRaf();
+  assert.equal(h.rafQueue.length, 0, 'WebGL rAF should pause when user clicks Pause animations');
 
   h.pauseBtn.click();
   assert.equal(h.showcaseRoot.classList.contains('is-paused'), false);
+  assert.equal(h.bodyEl.classList.contains('animations-paused'), false);
   assert.equal(h.pauseBtn.getAttribute('aria-label'), 'Pause animations');
   assert.equal(h.pauseLabel.textContent, 'Pause');
   assert.equal(h.clock.intervals.size, 2);
+  assert.ok(h.rafQueue.length > 0, 'WebGL rAF should resume when user clicks Play animations');
 
   // 7. Switching prefers-reduced-motion on stops loops and WebGL rAF; switching back off restarts both
   assert.ok(h.flushRaf() > 0, 'Initial WebGL rAF frame should run');
@@ -768,10 +787,12 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   h.flushRaf();
   assert.ok(h.rafQueue.length > 0, 'WebGL rAF should keep running after reduced motion turns off');
 
-  // 7b. Preview card updates aria-pressed state when activated
+  // 7b. Preview card updates aria-pressed state and scrolls off-screen stage into view
   h.previewCards[3].click();
   assert.equal(h.previewCards[3].getAttribute('aria-pressed'), 'true');
   assert.equal(h.previewCards[0].getAttribute('aria-pressed'), 'false');
+  assert.equal(h.scrollCalls.length, 1, 'Off-screen showcase stage should scroll into view on preview card tap');
+  assert.equal(h.scrollCalls[0].block, 'start');
 
   // 8. Works cleanly without IntersectionObserver present in environment
   const fallback = createShowcaseHarness({ reducedMotion: false, withIntersectionObserver: false });

@@ -52,7 +52,7 @@
               <a class="store-badge-official" href="https://apps.apple.com/app/id6789777641" target="_blank" rel="noopener noreferrer" data-download-platform="ios">
                 <img class="store-badge-art" src="/assets/badge-app-store.svg" alt="Download Groundwire on the App Store" width="120" height="40" />
               </a>
-              <a class="store-badge" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="android" data-store-badge-slot="google-play" title="Direct signed Android APK via GitHub Releases while Google Play review completes" aria-label="Download Groundwire Android APK from GitHub Releases (Google Play listing in review)">
+              <a class="store-badge" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="android" data-store-badge-slot="google-play" title="Direct signed Android APK via GitHub Releases while Google Play review completes" aria-label="Direct Download Android APK from GitHub Releases (Google Play listing in review)">
                 <svg class="store-icon store-icon-emerald" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
                   <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 10L6.4 7M16 10L17.6 7"/>
                   <path fill="currentColor" fill-rule="evenodd" d="M3.5 17.5a8.5 8.5 0 0 1 17 0v.5H3.5v-.5zM8.6 13.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM15.4 13.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
@@ -62,7 +62,7 @@
                   <span class="store-badge-main">Android APK</span>
                 </span>
               </a>
-              <a class="store-badge store-badge-desktop" href="#downloads" data-download-platform="desktop" aria-label="Download Groundwire desktop apps for macOS, Windows, and Linux">
+              <a class="store-badge store-badge-desktop" href="#downloads" data-download-platform="desktop">
                 <svg class="store-icon store-icon-cyan" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
                   <rect x="2.5" y="3.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
                   <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.5 20.5h7M12 16.5v4"/>
@@ -534,7 +534,7 @@
                     </div>
                     <div class="ai-credits">
                       <span class="ai-credit-dot" aria-hidden="true"></span>
-                      <span>Optional &middot; Routed via OpenRouter</span>
+                      <span>Optional &middot; Pay-as-you-go via OpenRouter</span>
                     </div>
                   </div>
 
@@ -645,7 +645,7 @@
 
           <!-- ALWAYS-VISIBLE INTERACTIVE PREVIEW STRIP (CALENDAR, LATTICE, AI, BITCOIN) -->
           <div class="preview-strip" role="group" aria-label="Additional app previews">
-            <button class="preview-card" type="button" data-showcase-target="calendar" aria-controls="panel-calendar" aria-pressed="false" aria-label="Open Calendar preview">
+            <button class="preview-card" type="button" data-showcase-target="calendar" aria-controls="panel-calendar" aria-pressed="false" aria-label="Calendar Live Sync preview">
               <span class="pv-head">
                 <span class="pv-label">Calendar</span>
                 <span class="pv-pill cyan">Live Sync</span>
@@ -665,7 +665,7 @@
               </span>
             </button>
 
-            <button class="preview-card" type="button" data-showcase-target="lattice" aria-controls="panel-lattice" aria-pressed="false" aria-label="Open Lattice Docs preview">
+            <button class="preview-card" type="button" data-showcase-target="lattice" aria-controls="panel-lattice" aria-pressed="false" aria-label="Lattice Docs Notes &amp; ODF preview">
               <span class="pv-head">
                 <span class="pv-label">Lattice Docs</span>
                 <span class="pv-pill">Notes &amp; ODF</span>
@@ -684,7 +684,7 @@
               </span>
             </button>
 
-            <button class="preview-card" type="button" data-showcase-target="ai" aria-controls="panel-ai" aria-pressed="false" aria-label="Open AI Assistant preview">
+            <button class="preview-card" type="button" data-showcase-target="ai" aria-controls="panel-ai" aria-pressed="false" aria-label="AI Assistant Ask Jake preview">
               <span class="pv-head">
                 <span class="pv-label">AI Assistant</span>
                 <span class="pv-pill cyan">Ask Jake</span>
@@ -701,7 +701,7 @@
               </span>
             </button>
 
-            <button class="preview-card" type="button" data-showcase-target="bitcoin" aria-controls="panel-bitcoin" aria-pressed="false" aria-label="Open Bitcoin and crypto preview">
+            <button class="preview-card" type="button" data-showcase-target="bitcoin" aria-controls="panel-bitcoin" aria-pressed="false" aria-label="Bitcoin USDC Soon preview">
               <span class="pv-head">
                 <span class="pv-label">Bitcoin</span>
                 <span class="pv-pill amber">USDC Soon</span>
@@ -736,8 +736,8 @@
             <p>Direct peer-to-peer mail and shared calendars.</p>
           </div>
           <div class="app-card">
-            <h3>Docs, AI &amp; Web</h3>
-            <p>Markdown and ODF docs, web pages, and optional AI assistant.</p>
+            <h3>Docs &amp; Web</h3>
+            <p>Markdown and ODF docs, web pages, plus optional pay-as-you-go AI.</p>
           </div>
           <div class="app-card">
             <h3>Photos, Files &amp; Keys</h3>
@@ -1052,7 +1052,7 @@
           </div>
           <div class="faq-item">
             <h3>How does the 7-day free trial work?</h3>
-            <p>Every plan (monthly, quarterly, and annual) starts with a 7-day free trial with $0 due today. A payment card is required via Stripe. Cancel anytime in your Member Portal before your 7-day trial ends and you will not be billed; trial hosting stops when the trial ends.</p>
+            <p>Every plan (monthly, quarterly, and annual) starts with a 7-day free trial with $0 due today. A payment card is required via Stripe. Cancel anytime in your Member Portal before your 7-day trial ends and you will not be billed; after the trial ends, your virtual machine enters the same 7-day grace window and 90-day archive export window.</p>
           </div>
           <div class="faq-item">
             <h3>Can I export and self-host later?</h3>
@@ -1090,7 +1090,7 @@
           <a href="mailto:support@infinitum.systems">Support</a>
         </div>
       </div>
-      <p class="foot-trademarks" id="store-trademarks">Apple, the Apple Logo, App Store, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. Android is a trademark of Google LLC.</p>
+      <p class="foot-trademarks" id="store-trademarks">Apple, the Apple Logo, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Android is a trademark of Google LLC.</p>
     </div>
   </footer>
 

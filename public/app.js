@@ -84,7 +84,7 @@
     const trademarks = document.getElementById('store-trademarks');
     if (trademarks && !trademarks.textContent.includes('Google Play')) {
       trademarks.textContent =
-        'Apple, the Apple Logo, App Store, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. Android, Google Play, and the Google Play logo are trademarks of Google LLC.';
+        'Apple, the Apple Logo, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Android, Google Play, and the Google Play logo are trademarks of Google LLC.';
     }
   }
   initGooglePlayBadge();
@@ -141,13 +141,17 @@
   const reducedMotionQuery =
     window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   let prefersReduced = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
-  const reducedMotionListeners = [];
+  let userPaused = false;
+  const motionStateListeners = [];
 
+  function notifyMotionState() {
+    for (const fn of motionStateListeners) {
+      fn();
+    }
+  }
   function handleReducedMotionChange(e) {
     prefersReduced = Boolean(e.matches);
-    for (const fn of reducedMotionListeners) {
-      fn(prefersReduced);
-    }
+    notifyMotionState();
   }
   if (reducedMotionQuery) {
     if (typeof reducedMotionQuery.addEventListener === 'function') {
@@ -520,13 +524,14 @@
     if (pauseBtn) {
       pauseBtn.addEventListener('click', () => {
         paused = !paused;
+        userPaused = paused;
         root.classList.toggle('is-paused', paused);
         if (document.body && document.body.classList) {
           document.body.classList.toggle('animations-paused', paused);
         }
         pauseBtn.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
         if (pauseLabel) pauseLabel.textContent = paused ? 'Play' : 'Pause';
-        startActivePanel(currentView);
+        notifyMotionState();
       });
     }
 
@@ -624,7 +629,7 @@
       });
     }
 
-    reducedMotionListeners.push(() => {
+    motionStateListeners.push(() => {
       startActivePanel(currentView);
     });
 
@@ -1383,13 +1388,14 @@
   let rafId = 0;
   function frame(now) {
     rafId = 0;
+    const motionStopped = prefersReduced || userPaused;
     const t = prefersReduced ? 1.2 : (now - start) * 0.001;
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
     if (rHero && (prefersReduced || visHero.visible)) rHero(t);
     if (rCore && (prefersReduced || visCore.visible)) rCore(t);
     if (rCipher && (prefersReduced || visCipher.visible)) rCipher(t);
-    if (!prefersReduced) {
+    if (!motionStopped) {
       rafId = requestAnimationFrame(frame);
     }
   }
@@ -1398,7 +1404,7 @@
       rafId = requestAnimationFrame(frame);
     }
   }
-  reducedMotionListeners.push(() => {
+  motionStateListeners.push(() => {
     scheduleFrame();
   });
   scheduleFrame();
