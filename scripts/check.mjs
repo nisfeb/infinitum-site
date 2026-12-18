@@ -19,23 +19,25 @@ const requiredFiles = [
   'styles.css',
   'app.js',
   'favicon.svg',
-  'assets/talon-desktop.png',
-  'assets/talon-mobile.png',
-  'assets/calendar-desktop.png',
-  'assets/lattice-desktop.png',
-  'assets/mail-desktop.png',
+  'assets/avatar-mike.svg',
+  'assets/avatar-sarah.svg',
+  'assets/avatar-dan.svg',
+  'assets/avatar-katie.svg',
+  'assets/avatar-tyler.svg',
+  'assets/avatar-jake.svg',
+  'assets/badge-app-store.svg',
+  'assets/badge-google-play.svg',
 ];
 for (const f of requiredFiles) {
   assert(existsSync(join(pub, f)), `Missing required file: public/${f}`);
 }
 
-// Validate PNG screenshot assets have valid PNG magic header
-const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-for (const f of requiredFiles.filter((name) => name.endsWith('.png'))) {
+// Validate required SVG avatar assets have valid <svg> markup and viewBox
+for (const f of requiredFiles.filter((name) => name.startsWith('assets/') && name.endsWith('.svg'))) {
   const full = join(pub, f);
   if (existsSync(full)) {
-    const buf = readFileSync(full);
-    assert(buf.length > 1024 && buf.subarray(0, 8).equals(pngMagic), `Invalid PNG screenshot asset: public/${f}`);
+    const svg = readFileSync(full, 'utf8');
+    assert(svg.includes('<svg') && /\bviewBox="[^"]+"/.test(svg), `Invalid SVG avatar asset: public/${f}`);
   }
 }
 
@@ -53,6 +55,10 @@ try {
 }
 
 // 2. Enforce strict CSP compatibility & copy hygiene across all HTML pages
+const faqMatch = html.match(/<section id="faq"[^>]*>[\s\S]*?<\/section>/);
+assert(faqMatch, 'Missing #faq section in public/index.html');
+const htmlOutsideFaq = faqMatch ? html.replace(faqMatch[0], '') : html;
+
 for (const [name, pageHtml] of [
   ['index.html', html],
   ['privacy.html', privacyHtml],
@@ -61,8 +67,18 @@ for (const [name, pageHtml] of [
   assert(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(pageHtml), `Inline <script> tag found in public/${name}`);
   assert(!/\son[a-z]+\s*=/i.test(pageHtml), `Inline event handler attribute found in public/${name}`);
   assert(!/\sstyle\s*=/i.test(pageHtml), `Inline style attribute found in public/${name}`);
-  assert(!/\burbit\b/i.test(pageHtml), `Forbidden term "urbit" found in public/${name}`);
+  const urbitScope = name === 'index.html' ? htmlOutsideFaq : pageHtml;
+  assert(!/\burbit\b/i.test(urbitScope), `Unexpected "urbit" term outside #faq in public/${name}`);
   assert(!pageHtml.includes('&mdash;') && !pageHtml.includes('—'), `Em-dash found in public/${name}`);
+  assert(!/\/\/\s*SYS\b/i.test(pageHtml), `Removed cyberpunk "// SYS" label found in public/${name}`);
+  assert(!/\bMOD_?0?[1-9]\b/i.test(pageHtml), `Removed cyberpunk module prefix found in public/${name}`);
+  assert(!/\bSTEP\s*\/\//i.test(pageHtml), `Removed cyberpunk step prefix found in public/${name}`);
+  assert(!/\bSTATUS\s*\/\//i.test(pageHtml), `Removed cyberpunk status prefix found in public/${name}`);
+  assert(!/\bno jargon\b|\bno fluff\b|\btake command\b/i.test(pageHtml), `Removed filler phrase found in public/${name}`);
+  assert(
+    !/\$15(?:\.00)?\b|\$39(?:\.00)?\b|one-time identity|identity fee|setup fee|Save \$15/i.test(pageHtml),
+    `Stale $15 identity setup fee reference found in public/${name}`,
+  );
 }
 
 // 2b. Validate SVG assets are CSP-clean
@@ -70,7 +86,9 @@ const assetsDir = join(pub, 'assets');
 if (existsSync(assetsDir)) {
   for (const file of readdirSync(assetsDir).filter((f) => f.endsWith('.svg'))) {
     const svg = readFileSync(join(assetsDir, file), 'utf8');
+    assert(/<svg\b[^>]*\bviewBox="[^"]+"/i.test(svg), `Invalid SVG or missing viewBox in public/assets/${file}`);
     assert(!/<script/i.test(svg), `Script tag found in public/assets/${file}`);
+    assert(!/<style\b/i.test(svg), `Style tag found in public/assets/${file}`);
     assert(!/\son[a-z]+\s*=/i.test(svg), `Inline event handler found in public/assets/${file}`);
     assert(!/\sstyle\s*=/i.test(svg), `Inline style attribute found in public/assets/${file}`);
   }
@@ -85,14 +103,43 @@ assert(html.includes('id="core-gl"'), 'Missing #core-gl canvas');
 assert(html.includes('id="cipher-gl"'), 'Missing #cipher-gl canvas');
 assert(html.includes('id="status-pill"'), 'Missing #status-pill element');
 assert(
-  html.includes('href="https://join.infinitum.systems/join?plan=annual_72"'),
-  'Missing exact annual_72 checkout link',
+  /<span\b[^>]*id="status-pill"[^>]*\bhidden\b[^>]*>/.test(html),
+  '#status-pill must be hidden by default until a wait time is reported',
+);
+assert(
+  !html.includes('READY FOR DEPLOYMENT') && !js.includes('READY FOR DEPLOYMENT'),
+  'Idle "READY FOR DEPLOYMENT" status copy must not be present',
+);
+assert(
+  !/you own the server/i.test(html),
+  'Pricing/page copy must describe a personal virtual machine rather than implying physical server ownership',
+);
+assert(css.includes('.hud-pill[hidden]'), 'public/styles.css must hide .hud-pill[hidden]');
+assert(
+  html.includes('href="https://join.infinitum.systems/join?plan=monthly_10"'),
+  'Missing exact monthly_10 checkout link',
 );
 assert(
   html.includes('href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup"'),
   'Missing exact quarterly_18_plus_setup checkout link',
 );
-const allowedCheckoutPlans = new Set(['annual_72', 'quarterly_18_plus_setup']);
+assert(
+  html.includes('href="https://join.infinitum.systems/join?plan=annual_72"'),
+  'Missing exact annual_72 checkout link',
+);
+assert(
+  /7-day free trial/i.test(html) && /7-day free trial/i.test(termsHtml),
+  '7-day free trial must be highlighted in index.html and terms.html',
+);
+assert(
+  html.includes('class="compare-table"') && !html.includes('class="price-list"'),
+  'Pricing must use feature comparison table instead of bullet lists',
+);
+assert(
+  faqMatch && /personal computer/i.test(faqMatch[0]) && /Groundwire/i.test(faqMatch[0]) && /\bUrbit\b/.test(faqMatch[0]),
+  'FAQ must explain that Infinitum provides a personal computer running Groundwire, a fork of Urbit',
+);
+const allowedCheckoutPlans = new Set(['monthly_10', 'quarterly_18_plus_setup', 'annual_72']);
 for (const [name, pageHtml] of [
   ['index.html', html],
   ['privacy.html', privacyHtml],
@@ -125,6 +172,10 @@ assert(html.includes('id="downloads"'), 'Missing #downloads section');
 assert(
   html.includes('https://apps.apple.com/app/id6789777641'),
   'Missing Apple App Store download link',
+);
+assert(
+  html.includes('src="/assets/badge-app-store.svg"'),
+  'Missing official Apple App Store badge artwork reference',
 );
 assert(
   html.includes('data-download-platform="android"') && html.includes('Android APK'),
@@ -194,8 +245,27 @@ for (const [name, pageHtml] of [
 
 // 7. Basic CSS & JS sanity
 assert(css.length > 500, 'public/styles.css appears unexpectedly small');
+assert(css.includes('@keyframes bg-gradient-wave'), 'public/styles.css missing animated background gradient keyframes');
+assert(css.includes('prefers-reduced-motion: reduce'), 'public/styles.css missing reduced-motion fallback');
 assert(js.includes('hydrateStatusPill'), 'public/app.js missing status pill hydration');
 assert(js.includes('initProductShowcase'), 'public/app.js missing product showcase controller');
+assert(js.includes('initGooglePlayBadge'), 'public/app.js missing Google Play badge activation helper');
+
+const playUrlMatch = js.match(/const GOOGLE_PLAY_URL = '([^']*)';/);
+assert(playUrlMatch, 'public/app.js missing single-line GOOGLE_PLAY_URL constant');
+if (playUrlMatch && playUrlMatch[1]) {
+  let validPlayUrl = false;
+  try {
+    const u = new URL(playUrlMatch[1]);
+    validPlayUrl = u.protocol === 'https:' && u.hostname === 'play.google.com';
+  } catch {
+    validPlayUrl = false;
+  }
+  assert(
+    validPlayUrl,
+    `Invalid GOOGLE_PLAY_URL in public/app.js: "${playUrlMatch[1]}" (must be an https://play.google.com/... URL)`,
+  );
+}
 
 if (failures.length > 0) {
   console.error('Site validation failed:');

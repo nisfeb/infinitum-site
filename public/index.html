@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Infinitum Systems // Personal Server Infrastructure</title>
+  <title>Infinitum Systems &middot; Personal Virtual Machines</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="description" content="Private chat, video calls, calendars, docs, and peer-to-peer mail on a personal server you own." />
+  <meta name="description" content="Private chat, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,17 +18,12 @@
         <a class="brand" href="/">
           <span class="brand-sigil">&infin;</span>
           <span>Infinitum Systems</span>
-          <span class="brand-sub">// SYS</span>
         </a>
         <div class="nav-links">
-          <a class="hide-sm" href="#capabilities">Apps</a>
-          <a class="hide-sm" href="#architecture">Architecture</a>
-          <a class="hide-sm" href="#sovereignty">Vault</a>
-          <a class="hide-sm" href="#downloads">Downloads</a>
-          <a class="hide-sm" href="#pricing">Plans</a>
+          <a class="hide-sm" href="#pricing">Pricing</a>
           <a class="hide-sm" href="#faq">FAQ</a>
           <a href="https://portal.infinitum.systems/portal">Portal</a>
-          <a class="nav-cta" href="https://join.infinitum.systems/join">Deploy</a>
+          <a class="nav-cta" href="https://join.infinitum.systems/join">Get Started</a>
         </div>
       </nav>
     </div>
@@ -39,29 +34,25 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-intro">
-          <span class="hud-pill" id="status-pill" data-status-url="https://join.infinitum.systems/api/public-status">
-            <span class="pulse"></span>
-            <span id="status-pill-text">STATUS // READY FOR DEPLOYMENT</span>
-          </span>
+          <div class="status-slot" role="status">
+            <span class="hud-pill" id="status-pill" data-status-url="https://join.infinitum.systems/api/public-status" hidden>
+              <span class="pulse" aria-hidden="true"></span>
+              <span id="status-pill-text"></span>
+            </span>
+          </div>
           <h1>Your digital life, <span class="glow">under your control.</span></h1>
-          <p class="hero-lead">Private chat, video calls, calendars, docs, and peer-to-peer mail on a personal server you own.</p>
+          <p class="hero-lead">Private chat, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine.</p>
           <div class="cta-row">
-            <a class="btn btn-amber" href="https://join.infinitum.systems/join?plan=annual_72">Deploy Your Server ($96/yr)</a>
+            <a class="btn btn-amber" href="https://join.infinitum.systems/join?plan=annual_72" aria-label="Start 7-day free trial (Annual plan, $96/year after trial)">Start 7-Day Free Trial</a>
             <a class="btn btn-cyan" href="#pricing">See Plans</a>
           </div>
           <div class="hero-platforms" role="group" aria-label="Cross-platform app downloads">
-            <div class="platforms-label">NATIVE APPS // MOBILE &amp; DESKTOP</div>
+            <div class="platforms-label">Mobile &amp; desktop apps</div>
             <div class="store-badges">
-              <a class="store-badge" href="https://apps.apple.com/app/id6789777641" target="_blank" rel="noopener noreferrer" data-download-platform="ios" aria-label="Download Groundwire on the Apple App Store">
-                <svg class="store-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-                  <path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.73-.89 1.22-2.12 1.09-3.33-1.05.04-2.32.7-3.07 1.58-.67.78-1.26 2.03-1.1 3.22 1.17.09 2.36-.59 3.08-1.47z"/>
-                </svg>
-                <span class="store-badge-text">
-                  <span class="store-badge-sub">Download on the</span>
-                  <span class="store-badge-main">App Store</span>
-                </span>
+              <a class="store-badge-official" href="https://apps.apple.com/app/id6789777641" target="_blank" rel="noopener noreferrer" data-download-platform="ios">
+                <img class="store-badge-art" src="/assets/badge-app-store.svg" alt="Download Groundwire on the App Store" width="120" height="40" />
               </a>
-              <a class="store-badge" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="android" title="Direct signed Android APK via GitHub Releases while Google Play review completes" aria-label="Download Groundwire Android APK from GitHub Releases (Google Play listing in review)">
+              <a class="store-badge" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="android" data-store-badge-slot="google-play" title="Direct signed Android APK via GitHub Releases while Google Play review completes" aria-label="Direct Download Android APK from GitHub Releases (Google Play listing in review)">
                 <svg class="store-icon store-icon-emerald" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
                   <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 10L6.4 7M16 10L17.6 7"/>
                   <path fill="currentColor" fill-rule="evenodd" d="M3.5 17.5a8.5 8.5 0 0 1 17 0v.5H3.5v-.5zM8.6 13.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM15.4 13.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
@@ -71,7 +62,7 @@
                   <span class="store-badge-main">Android APK</span>
                 </span>
               </a>
-              <a class="store-badge store-badge-desktop" href="#downloads" data-download-platform="desktop" aria-label="Download Groundwire desktop apps for macOS, Windows, and Linux">
+              <a class="store-badge store-badge-desktop" href="#downloads" data-download-platform="desktop">
                 <svg class="store-icon store-icon-cyan" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
                   <rect x="2.5" y="3.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
                   <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.5 20.5h7M12 16.5v4"/>
@@ -84,138 +75,643 @@
             </div>
           </div>
           <div class="hero-meta">
-            <span><svg class="meta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Online in 60 seconds</span>
-            <span><svg class="meta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Desktop, iOS &amp; Android</span>
-            <span><svg class="meta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>100% exportable</span>
+            <span><svg class="meta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Automatic setup</span>
+            <span><svg class="meta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>iOS, Android &amp; desktop</span>
+            <span><svg class="meta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Export anytime</span>
           </div>
         </div>
 
         <div class="showcase" id="product-showcase">
-          <div class="showcase-tabs" role="tablist" aria-label="Included apps">
-            <button class="showcase-tab active" type="button" role="tab" id="tab-talon" aria-selected="true" aria-controls="panel-talon" data-showcase-tab="talon">
-              <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h7A2.5 2.5 0 0 1 16 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3H6.5A2.5 2.5 0 0 1 4 10.5v-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              <span>Talon Chat</span>
-            </button>
-            <button class="showcase-tab" type="button" role="tab" id="tab-calendar" aria-selected="false" aria-controls="panel-calendar" tabindex="-1" data-showcase-tab="calendar">
-              <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              <span>Calendar</span>
-            </button>
-            <button class="showcase-tab" type="button" role="tab" id="tab-lattice" aria-selected="false" aria-controls="panel-lattice" tabindex="-1" data-showcase-tab="lattice">
-              <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h6l3 3v10.5A1.5 1.5 0 0 1 13 18H5.5A1.5 1.5 0 0 1 4 16.5v-12A1.5 1.5 0 0 1 5.5 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9.5h5M7.5 12.5h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              <span>Lattice Docs</span>
-            </button>
-            <button class="showcase-tab" type="button" role="tab" id="tab-mail" aria-selected="false" aria-controls="panel-mail" tabindex="-1" data-showcase-tab="mail">
-              <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6l6.5 4.8L16.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Mail</span>
+          <div class="showcase-controls">
+            <div class="showcase-tabs" role="tablist" aria-label="App previews">
+              <button class="showcase-tab active" type="button" role="tab" id="tab-talon" aria-selected="true" aria-controls="panel-talon" data-showcase-tab="talon">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h7A2.5 2.5 0 0 1 16 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3H6.5A2.5 2.5 0 0 1 4 10.5v-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span>Chat &amp; Calls</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-calendar" aria-selected="false" aria-controls="panel-calendar" tabindex="-1" data-showcase-tab="calendar">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Calendar</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-lattice" aria-selected="false" aria-controls="panel-lattice" tabindex="-1" data-showcase-tab="lattice">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h6l3 3v10.5A1.5 1.5 0 0 1 13 18H5.5A1.5 1.5 0 0 1 4 16.5v-12A1.5 1.5 0 0 1 5.5 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9.5h5M7.5 12.5h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Lattice Docs</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" tabindex="-1" data-showcase-tab="ai">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c.9 4.2 3.3 6.6 7.5 7.5-4.2.9-6.6 3.3-7.5 7.5-.9-4.2-3.3-6.6-7.5-7.5 4.2-.9 6.6-3.3 7.5-7.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                <span>AI Assistant</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-bitcoin" aria-selected="false" aria-controls="panel-bitcoin" tabindex="-1" data-showcase-tab="bitcoin">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 6.5h2.7a1.7 1.7 0 0 1 0 3.4H8.4m0 0h3.1a1.8 1.8 0 0 1 0 3.6H8.4m0-7v7M9.7 5.2v1.3m0 7v1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Bitcoin</span>
+              </button>
+            </div>
+            <button class="showcase-pause-btn" type="button" aria-label="Pause animations" data-showcase-pause>
+              <span class="pause-dot" aria-hidden="true"></span>
+              <span data-pause-label>Pause</span>
             </button>
           </div>
 
           <div class="showcase-stage">
-            <!-- PANEL 1: TALON (DESKTOP + MOBILE) -->
+            <!-- PANEL 1: CHAT & VIDEO CALLS (DESKTOP + MOBILE) -->
             <div class="showcase-panel has-mobile active" id="panel-talon" role="tabpanel" aria-labelledby="tab-talon" data-showcase-panel="talon">
               <div class="app-window">
                 <div class="win-bar">
                   <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="win-title">Talon // Desktop &amp; Mobile Chat</div>
+                  <div class="win-title">Groundwire Chat &middot; Lake House Crew</div>
                   <div class="win-status">
                     <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span>my-server.infinitum.systems</span>
+                    <span>mike.infinitum.systems</span>
                   </div>
                 </div>
-                <div class="shot-frame">
-                  <img class="app-shot" src="/assets/talon-desktop.png" alt="Talon desktop app showing group channels, direct messages, and calls" width="2720" height="1600" />
+
+                <div class="mock-chat-shell">
+                  <div class="mock-sidebar">
+                    <div class="mock-group-head">
+                      <span class="mock-group-title">Lake House Crew</span>
+                      <span class="mock-online-pill">4 online</span>
+                    </div>
+                    <div class="mock-sb-label">Channels</div>
+                    <div class="mock-sb-item active"><span class="mock-hash">#</span> weekend-plans</div>
+                    <div class="mock-sb-item"><span class="mock-hash">#</span> dinner-menu</div>
+                    <div class="mock-sb-item"><span class="mock-hash">#</span> boat-photos</div>
+
+                    <div class="mock-sb-label">Live Call</div>
+                    <div class="mock-call-pill">
+                      <span class="live-dot" aria-hidden="true"></span>
+                      <span>Friday Hangout</span>
+                      <span class="mock-count">3</span>
+                    </div>
+
+                    <div class="mock-sb-label">Direct Messages</div>
+                    <div class="mock-dm-row">
+                      <img class="mock-dm-av" src="/assets/avatar-sarah.svg" alt="" width="22" height="22" />
+                      <span>Sarah</span>
+                      <span class="presence-dot on" aria-hidden="true"></span>
+                    </div>
+                    <div class="mock-dm-row">
+                      <img class="mock-dm-av" src="/assets/avatar-dan.svg" alt="" width="22" height="22" />
+                      <span>Dan</span>
+                      <span class="presence-dot on" aria-hidden="true"></span>
+                    </div>
+                    <div class="mock-dm-row">
+                      <img class="mock-dm-av" src="/assets/avatar-katie.svg" alt="" width="22" height="22" />
+                      <span>Katie</span>
+                      <span class="presence-dot on" aria-hidden="true"></span>
+                    </div>
+                    <div class="mock-dm-row">
+                      <img class="mock-dm-av" src="/assets/avatar-tyler.svg" alt="" width="22" height="22" />
+                      <span>Tyler</span>
+                      <span class="presence-dot" aria-hidden="true"></span>
+                    </div>
+                  </div>
+
+                  <div class="mock-chat-main">
+                    <!-- Active Call / Video Bar -->
+                    <div class="mock-call-bar" data-call-bar>
+                      <div class="mock-call-head">
+                        <div class="mock-call-meta">
+                          <span class="live-dot" aria-hidden="true"></span>
+                          <strong>Friday Hangout</strong>
+                          <span class="mock-call-timer" id="mock-call-timer">12:08</span>
+                          <span class="mock-tag cyan">HD Video</span>
+                        </div>
+                        <div class="mock-call-ctrls" aria-hidden="true">
+                          <span class="mock-ctrl">Mic</span>
+                          <span class="mock-ctrl">Cam</span>
+                          <span class="mock-ctrl end">Leave</span>
+                        </div>
+                      </div>
+                      <div class="mock-video-strip">
+                        <div class="mock-vtile speaking" data-speaker="0">
+                          <img class="mock-vtile-av" src="/assets/avatar-sarah.svg" alt="" width="40" height="40" />
+                          <span class="mock-vtile-name">Sarah</span>
+                          <span class="mock-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="mock-vtile" data-speaker="1">
+                          <img class="mock-vtile-av" src="/assets/avatar-mike.svg" alt="" width="40" height="40" />
+                          <span class="mock-vtile-name">Mike</span>
+                          <span class="mock-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="mock-vtile" data-speaker="2">
+                          <img class="mock-vtile-av" src="/assets/avatar-dan.svg" alt="" width="40" height="40" />
+                          <span class="mock-vtile-name">Dan</span>
+                          <span class="mock-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Chat Feed -->
+                    <div class="mock-msg-feed" data-chat-feed>
+                      <div class="mock-msg">
+                        <img class="mock-av" src="/assets/avatar-mike.svg" alt="" width="34" height="34" />
+                        <div class="mock-msg-body">
+                          <div class="mock-msg-meta"><strong>Mike</strong><span>6:42 PM</span></div>
+                          <p>Grabbed ribs and propane at Costco. Heading up to the lake by 4 tomorrow.</p>
+                          <div class="mock-reacts">
+                            <button class="react-pill active" type="button" aria-pressed="true" data-react-pill>
+                              <span class="react-em" role="img" aria-label="fire">&#x1F525;</span>
+                              <span class="react-ct">4</span>
+                            </button>
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="raising hands">&#x1F64C;</span>
+                              <span class="react-ct">2</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="mock-msg">
+                        <img class="mock-av" src="/assets/avatar-sarah.svg" alt="" width="34" height="34" />
+                        <div class="mock-msg-body">
+                          <div class="mock-msg-meta"><strong>Sarah</strong><span>6:44 PM</span></div>
+                          <p>Bringing peach cobbler and the big cooler. Anyone have extra lawn chairs?</p>
+                          <div class="mock-reacts">
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="peach">&#x1F351;</span>
+                              <span class="react-ct">3</span>
+                            </button>
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="laughing">&#x1F602;</span>
+                              <span class="react-ct">1</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="mock-msg">
+                        <img class="mock-av" src="/assets/avatar-dan.svg" alt="" width="34" height="34" />
+                        <div class="mock-msg-body">
+                          <div class="mock-msg-meta"><strong>Dan</strong><span>6:46 PM</span></div>
+                          <p>Got 4 chairs in the truck plus the cornhole boards. We are set.</p>
+                          <div class="mock-reacts">
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="bullseye">&#x1F3AF;</span>
+                              <span class="react-ct">3</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Animated live typing + arriving message slot -->
+                      <div class="mock-live-slot" data-chat-live-slot>
+                        <div class="mock-typing" data-chat-typing aria-hidden="true">
+                          <img class="mock-av-xs" src="/assets/avatar-katie.svg" alt="" width="20" height="20" />
+                          <span>Katie is typing</span>
+                          <span class="typing-dots"><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="mock-msg mock-msg-incoming is-visible" data-chat-incoming>
+                          <img class="mock-av" src="/assets/avatar-katie.svg" alt="" width="34" height="34" />
+                          <div class="mock-msg-body">
+                            <div class="mock-msg-meta"><strong>Katie</strong><span>Just now</span></div>
+                            <p>Hopping on the call in two minutes! Dropping the dock code in Lattice too.</p>
+                            <div class="mock-reacts">
+                              <span class="react-pill react-pop is-popped" data-chat-react-pop>
+                                <span class="react-em" role="img" aria-label="party popper">&#x1F389;</span>
+                                <span class="react-ct">2</span>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div class="phone-frame" aria-label="Talon mobile app screenshot">
+              <!-- Overlapping Mobile Phone Frame -->
+              <div class="phone-frame" role="group" aria-label="Groundwire mobile chat preview">
                 <div class="phone-notch" aria-hidden="true"></div>
-                <div class="phone-screen">
-                  <img class="phone-shot" src="/assets/talon-mobile.png" alt="Talon mobile app showing a private direct message conversation" width="780" height="1560" />
+                <div class="phone-screen phone-live">
+                  <div class="phone-status" aria-hidden="true">
+                    <span>9:41</span>
+                    <span class="phone-sig">5G</span>
+                  </div>
+                  <div class="phone-head">
+                    <img class="phone-av" src="/assets/avatar-katie.svg" alt="" width="28" height="28" />
+                    <div class="phone-peer">
+                      <span class="phone-name">Katie</span>
+                      <span class="phone-sub">Online now</span>
+                    </div>
+                    <svg class="phone-call-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3.5h2.6l1.2 3.3-1.6 1.2a9 9 0 0 0 4.3 4.3l1.2-1.6 3.3 1.2v2.6a1.5 1.5 0 0 1-1.6 1.5A11.5 11.5 0 0 1 4 5.1 1.5 1.5 0 0 1 5.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="phone-msgs">
+                    <div class="p-bubble in">Still stopping at Trader Joe&rsquo;s on the way up?</div>
+                    <div class="p-bubble out">Yep! Leaving at 3:30 sharp</div>
+                    <div class="p-bubble in">
+                      Grab the chili lime chips too pls
+                      <span class="p-react" aria-hidden="true">&#x1F64C; 1</span>
+                    </div>
+                    <div class="p-bubble out p-bubble-live is-visible" data-phone-live>Already on the list &#x1F6D2;</div>
+                  </div>
+                  <div class="phone-composer" aria-hidden="true">
+                    <span>Message Katie...</span>
+                    <span class="p-send">Send</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- PANEL 2: CALENDAR -->
+            <!-- PANEL 2: CALENDAR (ANIMATED EVENT CREATION) -->
             <div class="showcase-panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" data-showcase-panel="calendar" hidden>
               <div class="app-window">
                 <div class="win-bar">
                   <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="win-title">Calendar // Private &amp; Shared Schedules</div>
+                  <div class="win-title">Calendar &middot; Family &amp; Group Schedule</div>
                   <div class="win-status">
                     <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span>/apps/calendar</span>
+                    <span>America/Chicago</span>
                   </div>
                 </div>
-                <div class="shot-frame">
-                  <img class="app-shot" src="/assets/calendar-desktop.png" alt="Calendar app showing multi-day schedule grid with color-coded events and timezone selector" width="1360" height="774" loading="lazy" />
+
+                <div class="mock-cal-shell" data-cal-stage>
+                  <div class="mock-cal-bar">
+                    <div class="mock-cal-range">
+                      <strong>Oct 12 - 15</strong>
+                      <span class="mock-tag">4 Days</span>
+                      <span class="mock-tag cyan">Shared w/ Crew</span>
+                    </div>
+                    <button class="mock-cal-add" type="button" aria-label="Replay new event demo" data-cal-replay>
+                      <span aria-hidden="true">+</span>
+                      <span>New Event</span>
+                    </button>
+                  </div>
+
+                  <div class="mock-cal-grid">
+                    <div class="cal-col">
+                      <div class="cal-day">Mon 12</div>
+                      <div class="cal-slot">
+                        <div class="cal-evt cyan">
+                          <span class="cal-t">9:30 AM</span>
+                          <strong>Dentist Appt</strong>
+                        </div>
+                        <div class="cal-evt blue">
+                          <span class="cal-t">1:30 PM</span>
+                          <strong>Kitchen Reno Call</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="cal-col">
+                      <div class="cal-day">Tue 13</div>
+                      <div class="cal-slot">
+                        <div class="cal-evt amber">
+                          <span class="cal-t">12:00 PM</span>
+                          <strong>Lunch w/ Dan</strong>
+                        </div>
+                        <div class="cal-evt emerald">
+                          <span class="cal-t">4:00 PM</span>
+                          <strong>Kids Soccer</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="cal-col">
+                      <div class="cal-day">Wed 14</div>
+                      <div class="cal-slot">
+                        <div class="cal-evt blue">
+                          <span class="cal-t">10:30 AM</span>
+                          <strong>Coffee w/ Sarah</strong>
+                        </div>
+                        <div class="cal-evt cyan">
+                          <span class="cal-t">3:00 PM</span>
+                          <strong>Grocery Pickup</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="cal-col cal-col-today">
+                      <div class="cal-day today">Thu 15</div>
+                      <div class="cal-slot">
+                        <div class="cal-evt blue">
+                          <span class="cal-t">11:00 AM</span>
+                          <strong>Book Club Prep</strong>
+                        </div>
+                        <div class="cal-evt cal-evt-new is-created" data-cal-new-event>
+                          <span class="cal-t">4:30 PM</span>
+                          <strong>Lake House Kickoff</strong>
+                          <span class="cal-attendees" aria-hidden="true">
+                            <img src="/assets/avatar-mike.svg" alt="" width="16" height="16" />
+                            <img src="/assets/avatar-sarah.svg" alt="" width="16" height="16" />
+                            <img src="/assets/avatar-dan.svg" alt="" width="16" height="16" />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Animated quick-create popover -->
+                  <div class="cal-popover" data-cal-popover aria-hidden="true">
+                    <div class="cal-pop-k">Quick Create Event</div>
+                    <div class="cal-pop-input">
+                      <span class="cal-pop-typed">Lake House Kickoff</span>
+                      <span class="cal-caret"></span>
+                    </div>
+                    <div class="cal-pop-meta">
+                      <span>Thu Oct 15 &middot; 4:30 PM</span>
+                      <span class="cal-pop-save">Save</span>
+                    </div>
+                  </div>
+
+                  <div class="cal-toast is-visible" data-cal-toast>
+                    <span class="toast-dot" aria-hidden="true"></span>
+                    <span>Synced to Sarah, Dan &amp; Katie</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- PANEL 3: LATTICE (DOCS & WIKI) -->
+            <!-- PANEL 3: LATTICE DOCS (NOTES <-> ODF RICH-TEXT SWITCHER) -->
             <div class="showcase-panel" id="panel-lattice" role="tabpanel" aria-labelledby="tab-lattice" data-showcase-panel="lattice" hidden>
               <div class="app-window">
                 <div class="win-bar">
                   <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="win-title">Lattice // Docs, Notes &amp; Web Publishing</div>
+                  <div class="win-title">Lattice &middot; Notes, ODF Rich Docs &amp; Web</div>
                   <div class="win-status">
                     <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span>/apps/lattice</span>
+                    <span>/docs/lake-house</span>
                   </div>
                 </div>
-                <div class="shot-frame">
-                  <img class="app-shot" src="/assets/lattice-desktop.png" alt="Lattice app showing folder tree, split Markdown editor, live preview, and published web pages" width="2720" height="1600" loading="lazy" />
+
+                <div class="mock-lattice-shell" data-lattice-stage data-mode="notes">
+                  <div class="mock-sidebar">
+                    <div class="mock-sb-label">Circle Vault</div>
+                    <button class="mock-sb-item mock-sb-btn active" type="button" aria-pressed="true" data-lattice-file="notes" data-lattice-mode="notes">
+                      <span class="file-badge md">MD</span>
+                      <span>Lake Packing.md</span>
+                    </button>
+                    <button class="mock-sb-item mock-sb-btn" type="button" aria-pressed="false" data-lattice-file="odf" data-lattice-mode="odf">
+                      <span class="file-badge odf">ODF</span>
+                      <span>Block Party.odt</span>
+                    </button>
+                    <div class="mock-sb-item">
+                      <span class="file-badge md">MD</span>
+                      <span>Chili Recipe.md</span>
+                    </div>
+                    <div class="mock-sb-label">Published Web</div>
+                    <div class="mock-sb-item">
+                      <span>Field Notes</span>
+                      <span class="live-badge">LIVE</span>
+                    </div>
+                  </div>
+
+                  <div class="mock-lattice-main">
+                    <div class="lattice-switch-bar">
+                      <div class="lattice-mode-group" role="group" aria-label="Document format preview">
+                        <button class="lattice-mode-btn active" type="button" aria-pressed="true" data-lattice-mode="notes">
+                          <span>Markdown Note (.md)</span>
+                        </button>
+                        <button class="lattice-mode-btn" type="button" aria-pressed="false" data-lattice-mode="odf">
+                          <span>ODF Rich Document (.odt)</span>
+                        </button>
+                      </div>
+                      <span class="mock-tag cyan" data-lattice-status>Offline Synced</span>
+                    </div>
+
+                    <div class="lattice-views">
+                      <!-- View A: Markdown Notes -->
+                      <div class="lattice-view lattice-notes is-active" data-lattice-view="notes">
+                        <div class="notes-header">
+                          <div class="notes-title"><span aria-hidden="true"># </span>Lake House Weekend</div>
+                          <span class="mock-tag">Shared w/ 5 members</span>
+                        </div>
+                        <p class="notes-p">Check-in starts <strong>Thursday at 4:00 PM</strong>. Gate and dock codes stay cached offline on every phone in our group.</p>
+                        <div class="notes-checks">
+                          <div class="note-chk done"><span class="chk-box" aria-hidden="true">&#x2713;</span><span>Mike bringing ribs, brisket &amp; propane</span></div>
+                          <div class="note-chk done"><span class="chk-box" aria-hidden="true">&#x2713;</span><span>Sarah bringing peach cobbler &amp; ice chest</span></div>
+                          <div class="note-chk done"><span class="chk-box" aria-hidden="true">&#x2713;</span><span>Dan bringing 4 lawn chairs &amp; cornhole</span></div>
+                          <div class="note-chk"><span class="chk-box" aria-hidden="true"></span><span>Pick up chili lime chips at Trader Joe&rsquo;s</span></div>
+                        </div>
+                      </div>
+
+                      <!-- View B: ODF Rich-Text Document -->
+                      <div class="lattice-view lattice-odf" data-lattice-view="odf">
+                        <div class="odf-toolbar" aria-hidden="true">
+                          <span class="odf-font">Georgia &middot; 12pt</span>
+                          <span class="odf-tool strong">B</span>
+                          <span class="odf-tool italic">I</span>
+                          <span class="odf-tool under">U</span>
+                          <span class="odf-tool">H1</span>
+                          <span class="odf-export">OpenDocument (.odt)</span>
+                        </div>
+                        <div class="odf-sheet">
+                          <div class="odf-doc-k">NEIGHBORHOOD INVITE &middot; OAK STREET</div>
+                          <div class="odf-title">Annual Fall Block Party</div>
+                          <p>Neighbors, join us on Saturday afternoon for BBQ, lawn games, and an outdoor movie once the sun goes down.</p>
+                          <div class="odf-table">
+                            <div class="odf-row"><strong>3:00 PM</strong><span>Kids chalk art &amp; cornhole bracket</span></div>
+                            <div class="odf-row"><strong>5:00 PM</strong><span>Grill opens (burgers, ribs &amp; potluck sides)</span></div>
+                            <div class="odf-row"><strong>7:30 PM</strong><span>Backyard projector movie on the lawn</span></div>
+                          </div>
+                          <div class="odf-signoff">Hosted by Sarah Jenkins &amp; Mike Callahan</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- PANEL 4: MAIL (AUSPEX) -->
-            <div class="showcase-panel" id="panel-mail" role="tabpanel" aria-labelledby="tab-mail" data-showcase-panel="mail" hidden>
+            <!-- PANEL 4: PRIVATE AI SHOWCASE (REPLACES MAIL) -->
+            <div class="showcase-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" data-showcase-panel="ai" hidden>
               <div class="app-window">
                 <div class="win-bar">
                   <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="win-title">Mail // Signed Peer-to-Peer Correspondence</div>
+                  <div class="win-title">Ask Jake &middot; AI Assistant</div>
                   <div class="win-status">
                     <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span>/apps/auspex</span>
+                    <span>Selective Context</span>
                   </div>
                 </div>
-                <div class="shot-frame">
-                  <img class="app-shot" src="/assets/mail-desktop.png" alt="Peer-to-peer Mail app showing inbox labels, cryptographically verified messages, attachments, and reply thread" width="2720" height="1600" loading="lazy" />
+
+                <div class="mock-ai-shell" data-ai-stage>
+                  <div class="ai-header">
+                    <div class="ai-brand">
+                      <img class="mock-av" src="/assets/avatar-jake.svg" alt="" width="34" height="34" />
+                      <div>
+                        <strong>Ask Jake</strong>
+                        <span class="ai-sub">Sends only the docs, chats &amp; schedules you pick</span>
+                      </div>
+                    </div>
+                    <div class="ai-credits">
+                      <span class="ai-credit-dot" aria-hidden="true"></span>
+                      <span>Optional &middot; Pay-as-you-go via OpenRouter</span>
+                    </div>
+                  </div>
+
+                  <div class="ai-thread">
+                    <div class="ai-turn user">
+                      <img class="mock-av-sm" src="/assets/avatar-mike.svg" alt="You" width="28" height="28" />
+                      <div class="ai-bubble user">
+                        <div class="ai-question-box">
+                          <span class="ai-question-sizer" aria-hidden="true">Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.</span>
+                          <span class="ai-question-text" data-ai-question>Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ai-turn bot">
+                      <img class="mock-av-sm" src="/assets/avatar-jake.svg" alt="Ask Jake" width="28" height="28" />
+                      <div class="ai-bubble bot">
+                        <div class="ai-reply-box">
+                          <p class="ai-reply-sizer" aria-hidden="true">Here is your Lake House roundup from #weekend-plans: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.</p>
+                          <p class="ai-reply-text" data-ai-answer>Here is your Lake House roundup from #weekend-plans: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.</p>
+                        </div>
+                        <div class="ai-actions is-visible" data-ai-actions>
+                          <span class="ai-action-chip cyan">&#x2713; Drafted Calendar: Sat 6:30 PM</span>
+                          <span class="ai-action-chip amber">&#x2713; Linked Lake Packing.md</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ai-prompts" role="group" aria-label="Try another AI prompt">
+                    <button class="ai-prompt-chip active" type="button" aria-pressed="true" data-ai-prompt="0">Summarize lake weekend</button>
+                    <button class="ai-prompt-chip" type="button" aria-pressed="false" data-ai-prompt="1">Draft block party flyer</button>
+                    <button class="ai-prompt-chip" type="button" aria-pressed="false" data-ai-prompt="2">Check today&rsquo;s schedule</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 5: BITCOIN & CRYPTO WALLET (USDC UPCOMING) -->
+            <div class="showcase-panel" id="panel-bitcoin" role="tabpanel" aria-labelledby="tab-bitcoin" tabindex="0" data-showcase-panel="bitcoin" hidden>
+              <div class="app-window">
+                <div class="win-bar">
+                  <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="win-title">Bitcoin Wallet &middot; Built-in Payments</div>
+                  <div class="win-status">
+                    <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                    <span>Portable 12-Word Key</span>
+                  </div>
+                </div>
+
+                <div class="mock-btc-shell" data-btc-stage>
+                  <div class="btc-top-grid">
+                    <div class="btc-balance-card">
+                      <div class="btc-k">ON-CHAIN BITCOIN BALANCE</div>
+                      <div class="btc-amount">0.0482 <span>BTC</span></div>
+                      <div class="btc-fiat">$4,218.50 USD &middot; Export key anytime for self-custody</div>
+                      <div class="btc-btn-row" aria-hidden="true">
+                        <span class="btc-pill amber">Send</span>
+                        <span class="btc-pill cyan">Receive</span>
+                        <span class="btc-pill">12-Word Backup</span>
+                      </div>
+                    </div>
+
+                    <div class="btc-assets-card">
+                      <div class="btc-k">SUPPORTED ASSETS</div>
+                      <div class="btc-asset-row active">
+                        <span class="asset-ico btc" aria-hidden="true">&#x20BF;</span>
+                        <div class="asset-info">
+                          <strong>Bitcoin (BTC)</strong>
+                          <span>Taproot identity &amp; peer payments</span>
+                        </div>
+                        <span class="asset-badge live">Preview</span>
+                      </div>
+                      <div class="btc-asset-row upcoming">
+                        <span class="asset-ico usdc" aria-hidden="true">$</span>
+                        <div class="asset-info">
+                          <strong>USDC Stablecoin</strong>
+                          <span>Dollar-denominated transfers</span>
+                        </div>
+                        <span class="asset-badge soon">Upcoming</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="btc-tx-list">
+                    <div class="btc-k">RECENT ACTIVITY</div>
+                    <div class="btc-tx btc-tx-live is-visible" data-btc-live>
+                      <img class="mock-av-sm" src="/assets/avatar-katie.svg" alt="" width="26" height="26" />
+                      <div class="btc-tx-info">
+                        <strong>From Katie</strong>
+                        <span>Trader Joe&rsquo;s chips &middot; Confirmed</span>
+                      </div>
+                      <div class="btc-tx-amt pos">+$18.50 <small>+21,100 sats</small></div>
+                    </div>
+                    <div class="btc-tx">
+                      <img class="mock-av-sm" src="/assets/avatar-dan.svg" alt="" width="26" height="26" />
+                      <div class="btc-tx-info">
+                        <strong>To Dan</strong>
+                        <span>Saturday golf tee time &middot; Confirmed</span>
+                      </div>
+                      <div class="btc-tx-amt">-$42.00 <small>-48,000 sats</small></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ALWAYS-VISIBLE CALENDAR, LATTICE & MAIL SCREENSHOT PREVIEW STRIP -->
-          <div class="preview-strip" aria-label="Additional included apps">
-            <button class="preview-card" type="button" data-showcase-target="calendar" aria-label="Open Calendar screenshot">
+          <!-- ALWAYS-VISIBLE INTERACTIVE PREVIEW STRIP (CALENDAR, LATTICE, AI, BITCOIN) -->
+          <div class="preview-strip" role="group" aria-label="Additional app previews">
+            <button class="preview-card" type="button" data-showcase-target="calendar" aria-controls="panel-calendar" aria-pressed="false" aria-label="Calendar Live Sync preview">
               <span class="pv-head">
                 <span class="pv-label">Calendar</span>
-                <span class="pv-pill cyan">Multi-day &amp; Sync</span>
+                <span class="pv-pill cyan">Live Sync</span>
               </span>
-              <span class="pv-thumb">
-                <img src="/assets/calendar-desktop.png" alt="" width="1360" height="774" loading="lazy" />
+              <span class="pv-mini pv-cal" aria-hidden="true">
+                <span class="pv-cal-col">
+                  <span class="pv-bar b1"></span>
+                  <span class="pv-bar b2"></span>
+                </span>
+                <span class="pv-cal-col">
+                  <span class="pv-bar b3"></span>
+                </span>
+                <span class="pv-cal-col">
+                  <span class="pv-bar b1"></span>
+                  <span class="pv-bar b-pop">Lake Kickoff</span>
+                </span>
               </span>
             </button>
 
-            <button class="preview-card" type="button" data-showcase-target="lattice" aria-label="Open Lattice Docs screenshot">
+            <button class="preview-card" type="button" data-showcase-target="lattice" aria-controls="panel-lattice" aria-pressed="false" aria-label="Lattice Docs Notes &amp; ODF preview">
               <span class="pv-head">
                 <span class="pv-label">Lattice Docs</span>
-                <span class="pv-pill">Notes &amp; Web</span>
+                <span class="pv-pill">Notes &amp; ODF</span>
               </span>
-              <span class="pv-thumb">
-                <img src="/assets/lattice-desktop.png" alt="" width="2720" height="1600" loading="lazy" />
+              <span class="pv-mini pv-lat" aria-hidden="true">
+                <span class="pv-lat-card pv-lat-md">
+                  <span class="pv-lat-tag">MD</span>
+                  <span class="pv-line w80"></span>
+                  <span class="pv-line w60"></span>
+                </span>
+                <span class="pv-lat-card pv-lat-odf">
+                  <span class="pv-lat-tag odf">ODF</span>
+                  <span class="pv-line dark w75"></span>
+                  <span class="pv-line dark w55"></span>
+                </span>
               </span>
             </button>
 
-            <button class="preview-card" type="button" data-showcase-target="mail" aria-label="Open Mail screenshot">
+            <button class="preview-card" type="button" data-showcase-target="ai" aria-controls="panel-ai" aria-pressed="false" aria-label="AI Assistant Ask Jake preview">
               <span class="pv-head">
-                <span class="pv-label">Mail</span>
-                <span class="pv-pill">Signed P2P</span>
+                <span class="pv-label">AI Assistant</span>
+                <span class="pv-pill cyan">Ask Jake</span>
               </span>
-              <span class="pv-thumb">
-                <img src="/assets/mail-desktop.png" alt="" width="2720" height="1600" loading="lazy" />
+              <span class="pv-mini pv-ai" aria-hidden="true">
+                <span class="pv-ai-q">Summarize lake plans...</span>
+                <span class="pv-ai-a">
+                  <span class="pv-ai-spark"></span>
+                  <span class="pv-ai-lines">
+                    <span class="pv-line cyan w85"></span>
+                    <span class="pv-line w65"></span>
+                  </span>
+                </span>
+              </span>
+            </button>
+
+            <button class="preview-card" type="button" data-showcase-target="bitcoin" aria-controls="panel-bitcoin" aria-pressed="false" aria-label="Bitcoin USDC Soon preview">
+              <span class="pv-head">
+                <span class="pv-label">Bitcoin</span>
+                <span class="pv-pill amber">USDC Soon</span>
+              </span>
+              <span class="pv-mini pv-btc" aria-hidden="true">
+                <span class="pv-btc-top">
+                  <span class="pv-btc-bal">&#x20BF; 0.0482</span>
+                  <span class="pv-btc-in">+$18.50</span>
+                </span>
+                <span class="pv-btc-sub">Portable keys &middot; USDC upcoming</span>
               </span>
             </button>
           </div>
@@ -226,30 +722,26 @@
     <section id="capabilities">
       <div class="container">
         <div class="sec-head">
-          <div class="eyebrow"><span class="idx">01 //</span>PERSONAL COMPUTING STACK</div>
-          <h2>Private by default. Shareable on your terms.</h2>
-          <p>Everyday apps pre-installed on your server. Keep them private, share with your circle, or publish to the web.</p>
+          <div class="eyebrow">Apps</div>
+          <h2>What&rsquo;s included</h2>
+          <p>Private by default, shareable with your group.</p>
         </div>
         <div class="apps-grid">
           <div class="app-card">
-            <div class="app-code">MOD_01 // COMMS</div>
-            <h3>Chat, Video &amp; Circle Invites</h3>
-            <p>Direct messages, group channels, and video calls. Share one invite link so friends launch their server and join your group.</p>
+            <h3>Chat &amp; Video</h3>
+            <p>DMs, group channels, calls, and invite links.</p>
           </div>
           <div class="app-card">
-            <div class="app-code">MOD_02 // MAIL &amp; TIME</div>
-            <h3>Peer-to-Peer Mail &amp; Calendars</h3>
-            <p>Direct server-to-server mail (separate from legacy SMTP) plus private and shared calendars with reminders.</p>
+            <h3>Mail &amp; Calendar</h3>
+            <p>Direct peer-to-peer mail and shared calendars.</p>
           </div>
           <div class="app-card">
-            <div class="app-code">MOD_03 // NOTES &amp; WEB</div>
-            <h3>Docs, Wikis &amp; Publishing</h3>
-            <p>Organize private notes, shared documents, and personal wikis, then publish any page to the open web in one click.</p>
+            <h3>Docs &amp; Web</h3>
+            <p>Markdown and ODF docs, web pages, plus optional pay-as-you-go AI.</p>
           </div>
           <div class="app-card">
-            <div class="app-code">MOD_04 // MEDIA &amp; APPS</div>
-            <h3>Photos &amp; Media Library</h3>
-            <p>Cloud storage for photos, albums, and attachments ready from day one across phone and desktop.</p>
+            <h3>Photos, Files &amp; Keys</h3>
+            <p>Private albums, files, and portable Bitcoin identity.</p>
           </div>
         </div>
       </div>
@@ -261,21 +753,21 @@
       <div class="container">
         <div class="arch-grid">
           <div class="arch-copy">
-            <div class="eyebrow"><span class="idx">02 //</span>ARCHITECTURE</div>
-            <h2>One personal server. Zero platform silos.</h2>
-            <p>Replace disconnected cloud accounts with a single always-on server that stays under your roof.</p>
+            <div class="eyebrow">How it works</div>
+            <h2>One VM instead of four clouds</h2>
+            <p>Your apps run on a single always-on virtual machine.</p>
             <div class="arch-points">
               <div class="arch-point">
-                <strong>Unified workspace</strong>
-                <span>Chat, docs, calendars, and photos live together instead of across four ad-driven clouds.</span>
+                <strong>All in one place</strong>
+                <span>No ad-driven clouds or split accounts.</span>
               </div>
               <div class="arch-point">
-                <strong>Every device connected</strong>
-                <span>Use native mobile apps or any desktop browser while your server stays online 24/7.</span>
+                <strong>Every device</strong>
+                <span>Phone, desktop, or browser. Always online.</span>
               </div>
               <div class="arch-point">
-                <strong>Direct peer-to-peer links</strong>
-                <span>Message friends and host invite-only circles without a central platform in the middle.</span>
+                <strong>Peer-to-peer</strong>
+                <span>Connect directly to friends&rsquo; VMs.</span>
               </div>
             </div>
           </div>
@@ -284,7 +776,7 @@
             <div class="topo-bar">
               <div class="topo-phase" id="topo-phase">
                 <span class="topo-dot"></span>
-                <span id="topo-phase-text">01 // Separate Platforms</span>
+                <span id="topo-phase-text">1. Separate platforms</span>
               </div>
               <div class="topo-controls">
                 <div class="topo-track" aria-hidden="true"><div class="topo-fill" id="topo-fill"></div></div>
@@ -292,14 +784,14 @@
               </div>
             </div>
             <div class="topo-viewport">
-              <canvas id="core-gl" aria-label="Animated transition from siloed platforms to your unified personal server"></canvas>
+              <canvas id="core-gl" role="img" aria-label="Animated transition from siloed platforms to your unified personal virtual machine"></canvas>
               <div class="topo-labels" id="topo-labels" aria-hidden="true"></div>
             </div>
             <div class="topo-caption">
-              <p class="topo-cap-text" id="topo-cap-text">Separate platforms lock your chat, mail, notes, and files in disconnected apps.</p>
+              <p class="topo-cap-text" id="topo-cap-text">Chat, mail, notes, and files split across clouds.</p>
               <div class="topo-cap-meta">
-                <span id="topo-hint">STATIC SILOS</span>
-                <span>STATE: <strong id="topo-badge" class="warn">4 SILOED APPS</strong></span>
+                <span id="topo-hint">Siloed</span>
+                <span>State: <strong id="topo-badge" class="warn">4 separate apps</strong></span>
               </div>
             </div>
           </div>
@@ -311,44 +803,22 @@
       <canvas id="cipher-gl" aria-hidden="true"></canvas>
       <div class="container">
         <div class="sec-head">
-          <div class="eyebrow"><span class="idx">03 //</span>CRYPTOGRAPHIC SOVEREIGNTY</div>
-          <h2>We operate the rack. You hold the keys.</h2>
-          <p>Managed uptime and automatic backups, while you keep custody of your identity, data, and exit path.</p>
+          <div class="eyebrow">Portability</div>
+          <h2>Managed hosting, full portability</h2>
+          <p>We run the infrastructure. You keep your identity and data.</p>
         </div>
-        <div class="cipher-grid">
-          <div class="story-stack">
-            <div class="story-card">
-              <h3>Permanent Cryptographic Identity</h3>
-              <p>Your server comes with a permanent identity anchored on Bitcoin. Setup runs automatically with no crypto wallet or terminal required.</p>
-            </div>
-            <div class="story-card amber">
-              <h3>Take Delivery Anytime</h3>
-              <p>Download your complete server archive and 12-word recovery key anytime. Move your chats, docs, and apps to home hardware or any VPS.</p>
-            </div>
-            <div class="story-card">
-              <h3>Always Online &amp; Automatically Backed Up</h3>
-              <p>Online 24/7 at your own private HTTPS address with automatic updates and nightly encrypted off-site backups.</p>
-            </div>
+        <div class="story-grid">
+          <div class="story-card">
+            <h3>Bitcoin identity</h3>
+            <p>Permanent cryptographic identity created automatically. No external wallet needed.</p>
           </div>
-
-          <div class="terminal">
-            <div class="term-bar">
-              <div class="term-dots"><span></span><span></span><span></span></div>
-              <span>PORTAL // SOVEREIGNTY_EXPORT.SH</span>
-            </div>
-            <div class="term-body">
-              <div><span class="t-prompt">$</span> infinitum export --verify --portable</div>
-              <div class="t-dim"># snapshotting live personal server state...</div>
-              <div><span class="t-ok">[OK]</span> identity.anchor   <span class="t-cyan">bitcoin-taproot (verified)</span></div>
-              <div><span class="t-ok">[OK]</span> vault.recovery    <span class="t-cyan">12-word BIP-39 phrase ready</span></div>
-              <div><span class="t-ok">[OK]</span> data.messages     <span class="t-dim">private chats &amp; group history</span></div>
-              <div><span class="t-ok">[OK]</span> data.documents    <span class="t-dim">notebooks, text &amp; collections</span></div>
-              <div><span class="t-ok">[OK]</span> apps.installed    <span class="t-dim">full runtime state preserved</span></div>
-              <div>&nbsp;</div>
-              <div><span class="t-prompt">&gt;</span> archive: <span class="t-cyan">personal-server-snapshot.tar.zst</span></div>
-              <div><span class="t-prompt">&gt;</span> custody: <span class="t-ok">100% USER-OWNED // ZERO LOCK-IN</span></div>
-              <div><span class="t-prompt">&gt;</span> target:  <span class="t-dim">home box | personal VPS | infinitum cloud</span></div>
-            </div>
+          <div class="story-card amber">
+            <h3>Full export</h3>
+            <p>Download your archive and 12-word recovery key anytime to self-host.</p>
+          </div>
+          <div class="story-card">
+            <h3>Always on</h3>
+            <p>Dedicated HTTPS address, automatic updates, and nightly encrypted backups.</p>
           </div>
         </div>
       </div>
@@ -356,76 +826,49 @@
 
     <section id="deploy" class="alt">
       <div class="container">
-        <div class="sec-head center">
-          <div class="eyebrow"><span class="idx">04 //</span>DEPLOYMENT SEQUENCE</div>
-          <h2>Online in 60 seconds. Zero setup required.</h2>
-          <p>Your personal server launches right after checkout. Connect on your phone or browser with no terminal setup.</p>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">STEP // 01</div>
-            <h3>Choose your hosting</h3>
-            <p>Pick your display name and pay via Stripe with a standard card. Choose annual or quarterly hosting.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">STEP // 02</div>
-            <h3>Automatic launch</h3>
-            <p>Your server boots with its own HTTPS address, permanent identity, and cloud media library ready to use.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">STEP // 03</div>
-            <h3>Scan QR &amp; take command</h3>
-            <p>Scan one QR code on iOS or Android, open the desktop app, or open in any browser. Manage backups and settings in your passwordless portal.</p>
-          </div>
-        </div>
-
         <div class="downloads-panel" id="downloads">
           <div class="downloads-head">
             <div>
-              <div class="app-code">CLIENT APPS // CROSS-PLATFORM</div>
-              <h3>Install Groundwire on every device.</h3>
-              <p>Connect directly to your personal server with native mobile and desktop apps, or launch straight in any modern browser with zero install.</p>
+              <div class="eyebrow">Downloads</div>
+              <h2>Get Groundwire</h2>
+              <p>QR sign-in on mobile, native desktop apps, or any browser.</p>
             </div>
             <a class="btn btn-ghost downloads-all" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer">All Releases &rarr;</a>
           </div>
 
           <div class="downloads-grid">
             <div class="dl-card">
-              <div class="dl-card-k">MOBILE // IOS &amp; ANDROID</div>
-              <h4>Take your server anywhere</h4>
-              <p>Instant push alerts, voice &amp; video calls, direct messages, group spaces, mail, and calendars with 1-tap QR login.</p>
-              <div class="store-badges">
-                <a class="store-badge" href="https://apps.apple.com/app/id6789777641" target="_blank" rel="noopener noreferrer" data-download-platform="ios" aria-label="Download Groundwire on the Apple App Store">
-                  <svg class="store-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-                    <path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.73-.89 1.22-2.12 1.09-3.33-1.05.04-2.32.7-3.07 1.58-.67.78-1.26 2.03-1.1 3.22 1.17.09 2.36-.59 3.08-1.47z"/>
+              <div class="dl-card-k">Mobile</div>
+              <h3>iOS &amp; Android</h3>
+              <p>Push alerts, calls, chat, mail, and calendars.</p>
+              <div class="mobile-links">
+                <a class="platform-pill" href="https://apps.apple.com/app/id6789777641" target="_blank" rel="noopener noreferrer" data-download-platform="ios" aria-label="Download Groundwire for iOS (App Store)">
+                  <svg class="platform-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <rect x="7" y="2.5" width="10" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10.5 18.2h3"/>
                   </svg>
-                  <span class="store-badge-text">
-                    <span class="store-badge-sub">Download on the</span>
-                    <span class="store-badge-main">App Store</span>
-                  </span>
+                  <span class="platform-pill-name">iOS (App Store)</span>
                 </a>
-                <a class="store-badge" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="android" title="Direct signed Android APK via GitHub Releases while Google Play review completes" aria-label="Download Groundwire Android APK from GitHub Releases (Google Play listing in review)">
-                  <svg class="store-icon store-icon-emerald" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                <a class="platform-pill" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="android" title="Direct signed Android APK via GitHub Releases while Google Play review completes" aria-label="Download Groundwire Android APK from GitHub Releases (Google Play listing in review)">
+                  <svg class="platform-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                     <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 10L6.4 7M16 10L17.6 7"/>
                     <path fill="currentColor" fill-rule="evenodd" d="M3.5 17.5a8.5 8.5 0 0 1 17 0v.5H3.5v-.5zM8.6 13.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM15.4 13.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
                   </svg>
-                  <span class="store-badge-text">
-                    <span class="store-badge-sub">Direct Download</span>
-                    <span class="store-badge-main">Android APK</span>
-                  </span>
+                  <span class="platform-pill-name">Android APK</span>
                 </a>
               </div>
-              <p class="dl-note">iOS is live on the Apple App Store. Android installs today via signed APK from GitHub Releases while Google Play Store review completes.</p>
+              <p class="dl-note" id="mobile-dl-note">App Store for iOS. Signed APK for Android while Play review finishes.</p>
             </div>
 
             <div class="dl-card">
-              <div class="dl-card-k">DESKTOP // MACOS, WINDOWS &amp; LINUX</div>
-              <h4>Native workstation apps</h4>
-              <p>Native desktop builds on GitHub Releases with system notifications and 1-click sign-in, alongside instant access from any desktop web browser.</p>
+              <div class="dl-card-k">Desktop</div>
+              <h3>macOS, Windows &amp; Linux</h3>
+              <p>Native desktop builds, or use any web browser.</p>
               <div class="desktop-links">
                 <a class="platform-pill" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="macos" aria-label="Download Groundwire for macOS on GitHub Releases">
                   <svg class="platform-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-                    <path fill="currentColor" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.73-.89 1.22-2.12 1.09-3.33-1.05.04-2.32.7-3.07 1.58-.67.78-1.26 2.03-1.1 3.22 1.17.09 2.36-.59 3.08-1.47z"/>
+                    <rect x="2.5" y="3.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.5 20.5h7M12 16.5v4"/>
                   </svg>
                   <span class="platform-pill-name">macOS</span>
                 </a>
@@ -444,9 +887,8 @@
                 </a>
               </div>
               <p class="dl-note">
-                Want local notes &amp; wiki vault sync? Install the
-                <a class="inline-link" href="https://github.com/nisfeb/lattice/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="lattice-desktop">Lattice desktop app</a>
-                for macOS, Windows, and Linux.
+                Sync notes locally with the
+                <a class="inline-link" href="https://github.com/nisfeb/lattice/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="lattice-desktop">Lattice desktop app</a>.
               </p>
             </div>
           </div>
@@ -457,55 +899,142 @@
     <section id="pricing">
       <div class="container">
         <div class="sec-head center">
-          <div class="eyebrow"><span class="idx">05 //</span>MANAGED HOSTING</div>
-          <h2>You own the server. You&rsquo;re only paying for hosting.</h2>
-          <p>Permanent identity registration is included. Cancel renewal or export your server anytime. Because each signup mints an on-chain Bitcoin identity, all payments are final and non-refundable.</p>
+          <div class="eyebrow">Pricing</div>
+          <h2>A personal virtual machine, hosting included</h2>
+          <div class="trial-badge">
+            <span class="trial-dot" aria-hidden="true"></span>
+            <span>7-Day Free Trial &middot; $0 Due Today</span>
+          </div>
+          <p>Start your 7-day free trial ($0 due today; card required) and cancel before your 7-day trial ends to pay nothing. Subscriptions renew automatically; after your trial ends, all payments are final and non-refundable. Export your VM anytime.</p>
         </div>
+
         <div class="price-grid">
-          <div class="price-card featured">
+          <div class="price-card">
             <div>
-              <span class="price-tag">Recommended // Save $15</span>
-              <h3 class="price-name">Annual Hosting</h3>
-              <div class="price-amount">$96 <span>/ year</span></div>
-              <p class="price-sub">$8/mo billed annually. Permanent identity registration is included free.</p>
-              <ul class="price-list">
-                <li>Dedicated always-on personal server</li>
-                <li>Permanent cryptographic identity anchored on Bitcoin</li>
-                <li>Chat, video calls, groups, peer-to-peer mail, calendars &amp; docs</li>
-                <li>Dedicated HTTPS address &amp; 1-tap mobile QR + web login</li>
-                <li>Included cloud photo library &amp; nightly encrypted backups</li>
-                <li>Shareable group invite links &amp; anytime full archive export</li>
-              </ul>
+              <span class="price-tag cyan">Month-to-Month</span>
+              <h3 class="price-name">Monthly</h3>
+              <div class="price-amount">$10 <span>/ month</span></div>
+              <p class="price-sub">$0 due today. 7-day free trial, then $10/month billed monthly.</p>
             </div>
-            <a class="btn btn-amber btn-block" href="https://join.infinitum.systems/join?plan=annual_72">Buy Annual Hosting</a>
+            <a class="btn btn-cyan btn-block" href="https://join.infinitum.systems/join?plan=monthly_10" aria-label="Start 7-day free trial on the Monthly plan ($10/month)">Start 7-Day Free Trial</a>
           </div>
 
           <div class="price-card">
             <div>
-              <span class="price-tag cyan">Flexible // Quarterly</span>
-              <h3 class="price-name">Quarterly Hosting</h3>
+              <span class="price-tag cyan">Save 20% &middot; $8/mo</span>
+              <h3 class="price-name">Quarterly</h3>
               <div class="price-amount">$24 <span>/ quarter</span></div>
-              <p class="price-sub">$39 due today ($15 one-time identity setup + first 3 months). Renews at $24/quarter.</p>
-              <ul class="price-list">
-                <li>Dedicated always-on personal server</li>
-                <li>Permanent cryptographic identity anchored on Bitcoin</li>
-                <li>Chat, video calls, groups, peer-to-peer mail, calendars &amp; docs</li>
-                <li>Dedicated HTTPS address &amp; 1-tap mobile QR + web login</li>
-                <li>Included cloud photo library &amp; nightly encrypted backups</li>
-                <li>Shareable group invite links &amp; anytime full archive export</li>
-              </ul>
+              <p class="price-sub">$0 due today. 7-day free trial, then $24 every 3 months.</p>
             </div>
-            <a class="btn btn-cyan btn-block" href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup">Buy Quarterly Hosting</a>
+            <a class="btn btn-cyan btn-block" href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup" aria-label="Start 7-day free trial on the Quarterly plan ($24/quarter)">Start 7-Day Free Trial</a>
           </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="price-tag">Best Value &middot; 12-Mo Lock</span>
+              <h3 class="price-name">Annual</h3>
+              <div class="price-amount">$96 <span>/ year</span></div>
+              <p class="price-sub">$0 due today. 7-day free trial, then $96/year ($8/mo locked for 12 months).</p>
+            </div>
+            <a class="btn btn-amber btn-block" href="https://join.infinitum.systems/join?plan=annual_72" aria-label="Start 7-day free trial on the Annual plan ($96/year)">Start 7-Day Free Trial</a>
+          </div>
+        </div>
+
+        <div class="compare-wrap" tabindex="0" role="region" aria-label="Hosting plan feature comparison">
+          <table class="compare-table">
+            <caption class="sr-only">Feature comparison across Monthly, Quarterly, and Annual hosting plans</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="compare-col-label">Included features</th>
+                <th scope="col">Monthly <span class="compare-col-price">$10/mo</span></th>
+                <th scope="col">Quarterly <span class="compare-col-price">$24/qtr</span></th>
+                <th scope="col" class="col-featured">Annual <span class="compare-col-price">$96/yr</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">7-day free trial</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Dedicated personal VM</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Permanent Bitcoin identity</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Chat, video &amp; mail apps</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Calendar, docs &amp; photos</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Mobile, desktop &amp; web login</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Nightly encrypted backups</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Full archive &amp; key export</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Group invite links</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Month-to-month billing</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td class="col-featured compare-blank"><span class="sr-only">Not included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">20% discount ($8/mo)</th>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">12-month rate lock</th>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="circle-banner">
           <div>
-            <div class="app-code">CIRCLES // INVITES &amp; SPONSORED SEATS</div>
-            <h3>Bringing a family, parish, book club, or team?</h3>
-            <p>Generate a private Group Invite Link from your Member Portal so invitees launch their server and join your group in 60 seconds. Let members self-pay, or pre-fund sponsored seats ($96/seat) for one-click onboarding.</p>
+            <div class="eyebrow">Groups</div>
+            <h3>Bringing a group?</h3>
+            <p>Share an invite link from your portal, or pre-fund annual seats at $96 each.</p>
           </div>
-          <a class="btn btn-cyan" href="https://join.infinitum.systems/join?plan=annual_72">Start Your Circle</a>
+          <a class="btn btn-cyan" href="https://join.infinitum.systems/join?plan=annual_72">Start a Group</a>
         </div>
       </div>
     </section>
@@ -513,41 +1042,33 @@
     <section id="faq" class="alt">
       <div class="container">
         <div class="sec-head center">
-          <div class="eyebrow"><span class="idx">06 //</span>PROTOCOL FAQ</div>
-          <h2>Clear answers, no jargon.</h2>
+          <div class="eyebrow">FAQ</div>
+          <h2>Common questions</h2>
         </div>
         <div class="faq-grid">
-          <div class="faq-item">
-            <h3>What is a personal server?</h3>
-            <p>It is your own always-on computer on the network. Your chat, video calls, mail, calendars, docs, and photos live together on one machine that belongs to you, private by default and shareable on your terms.</p>
+          <div class="faq-item faq-lead">
+            <h3>What does Infinitum actually run?</h3>
+            <p>Infinitum provides a hosted personal computer (your dedicated personal virtual machine) running Groundwire, an open-source fork of Urbit with cryptographic identity anchored on Bitcoin Taproot. It stays online 24/7 and runs Groundwire chat and video calls, Lattice docs and web publishing, Auspex peer-to-peer mail, Calendar, and photo storage as one portable personal virtual machine.</p>
           </div>
           <div class="faq-item">
-            <h3>Can I really export everything and self-host later?</h3>
-            <p>Yes. From your Member Portal, you can download a portable archive of your server and reveal your 12-word recovery key anytime. Boot that archive on home hardware or your own cloud machine with your identity and history intact.</p>
+            <h3>How does the 7-day free trial work?</h3>
+            <p>Every plan (monthly, quarterly, and annual) starts with a 7-day free trial with $0 due today. A payment card is required via Stripe. Cancel anytime in your Member Portal before your 7-day trial ends and you will not be billed. If you cancel, your virtual machine stays online for a 7-day grace window after the trial ends, then we hold your encrypted archive for 90 days.</p>
           </div>
           <div class="faq-item">
-            <h3>Do I need technical expertise or a crypto wallet?</h3>
-            <p>Not at all. Checkout uses a standard credit or debit card, and connecting takes a single QR scan on your phone or one click in your browser. All cryptographic identity anchoring, updates, and backups happen automatically.</p>
+            <h3>Can I export and self-host later?</h3>
+            <p>Yes. Download your portable archive and 12-word Bitcoin recovery key from the Member Portal anytime to run on home hardware or your own VPS with your identity, apps, and history intact.</p>
           </div>
           <div class="faq-item">
-            <h3>Is the included mail standard SMTP email (like Gmail)?</h3>
-            <p>No. Mail on your server is direct, peer-to-peer correspondence between personal servers on the network, without third-party mail relays or ad scanning. You keep your existing email address for legacy web accounts while using your personal server for private messaging, groups, calendars, and notes with your circle.</p>
+            <h3>Is this regular email like Gmail?</h3>
+            <p>No. Auspex mail is direct peer-to-peer messaging between personal virtual machines, not SMTP email. Keep your usual email for external accounts.</p>
           </div>
           <div class="faq-item">
-            <h3>How do I invite friends, family, or a community?</h3>
-            <p>Once your server is live, open your Member Portal to create a private Group Invite Link for any group you host. Anyone who opens your link launches their own server in ~60 seconds and lands directly inside your group. You can choose self-pay or pre-fund annual sponsored seats ($96/seat) for your circle.</p>
+            <h3>How private is managed hosting?</h3>
+            <p>We run no ads or trackers and never sell data. Because we host your virtual machine on dedicated Linux infrastructure, it is not zero-knowledge from us. Export and self-host anytime for full hardware custody.</p>
           </div>
           <div class="faq-item">
-            <h3>What is the security and privacy model?</h3>
-            <p>Infinitum is managed hosting on dedicated Linux infrastructure, similar to running a managed VPS: we operate the container, TLS routing, and encrypted off-site backups so you do not have to touch a command line. We do not sell data, run ads, or inject third-party trackers. Because we manage the running host, this is not zero-knowledge hosting from the operator; whenever you want hardware-level custody, export your complete server archive and 12-word Bitcoin recovery key and move to home hardware or your own VPS.</p>
-          </div>
-          <div class="faq-item">
-            <h3>What runs under the hood, and what if Infinitum shuts down?</h3>
-            <p>Each server runs the open-source Groundwire personal server runtime with identity anchored on Bitcoin Taproot, paired with open-source apps (Groundwire/Talon client, Lattice notes and web publishing, Auspex mail, and Calendar). Because your identity lives on Bitcoin and your entire runtime exports as a standard portable archive, you are never locked in. Even if Infinitum stopped operating, your backup and 12-word recovery key boot cleanly on your own hardware.</p>
-          </div>
-          <div class="faq-item">
-            <h3>What happens if I cancel or stop renewing hosting?</h3>
-            <p>Because each signup mints a permanent on-chain identity on Bitcoin, all hosting payments are final and non-refundable. You can cancel future renewals anytime from your Member Portal. Your server stays online through the end of your paid period, plus a 7-day grace window. You can take delivery of your portable archive and 12-word recovery key at any point. If your subscription lapses, we hold your encrypted archive for 90 days so you can download it or reactivate in about 30 seconds.</p>
+            <h3>What happens if I cancel?</h3>
+            <p>Cancel before your 7-day trial ends and you will not be charged. After your trial ends, processed payments are final and non-refundable, and you can cancel future renewals anytime. Paid virtual machines stay online through your paid period plus a 7-day grace window, and we hold your encrypted archive for 90 days.</p>
           </div>
         </div>
       </div>
@@ -557,9 +1078,9 @@
   <footer>
     <div class="container">
       <div class="foot-row">
-        <div>&copy; <span id="copy-year">2026</span> Infinitum Systems // <code>infinitum.systems</code></div>
+        <div>&copy; <span id="copy-year">2026</span> Infinitum Systems</div>
         <div class="foot-links">
-          <a href="https://join.infinitum.systems/join">Deploy</a>
+          <a href="https://join.infinitum.systems/join">Get Started</a>
           <a href="https://portal.infinitum.systems/portal">Member Portal</a>
           <a href="#downloads">Downloads</a>
           <a href="#pricing">Pricing</a>
@@ -569,6 +1090,7 @@
           <a href="mailto:support@infinitum.systems">Support</a>
         </div>
       </div>
+      <p class="foot-trademarks" id="store-trademarks">Apple, the Apple Logo, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Android is a trademark of Google LLC.</p>
     </div>
   </footer>
 
