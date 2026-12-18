@@ -59,10 +59,13 @@ test('downloads panel covers mobile apps and all three desktop OSes plus Lattice
   assert.match(downloads, /https:\/\/github\.com\/nisfeb\/lattice\/releases\/latest/);
 });
 
-test('navigation and footer link to #downloads anchor', () => {
+test('top navigation omits redundant scroll links while footer links to #downloads', () => {
   const header = extractSlice(html, '<header class="topbar">', '</header>');
   const footer = extractSlice(html, '<footer>', '</footer>');
-  assert.match(header, /href="#downloads"/);
+  assert.doesNotMatch(header, /href="#capabilities"/);
+  assert.doesNotMatch(header, /href="#architecture"/);
+  assert.doesNotMatch(header, /href="#sovereignty"/);
+  assert.doesNotMatch(header, /href="#downloads"/);
   assert.match(footer, /href="#downloads"/);
 });
 

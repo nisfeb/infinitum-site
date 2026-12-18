@@ -32,12 +32,25 @@
   propagateAttribution();
 
   /* =========================================================================
-     0. LIVE AVAILABILITY PILL HYDRATION (graceful static fallback)
+     0. LIVE AVAILABILITY PILL HYDRATION (only shown during wait or pause)
      ========================================================================= */
   async function hydrateStatusPill() {
     const pill = document.getElementById('status-pill');
     const textEl = document.getElementById('status-pill-text');
     if (!pill || !textEl) return;
+
+    function hidePill() {
+      pill.hidden = true;
+      textEl.textContent = '';
+    }
+
+    function showPill(message) {
+      pill.hidden = false;
+      textEl.textContent = message;
+    }
+
+    hidePill();
+
     const url = pill.getAttribute('data-status-url');
     if (!url) return;
 
@@ -53,17 +66,14 @@
       if (!res.ok) return;
       const data = await res.json();
       if (data && data.signupsPaused === true) {
-        pill.className = 'hud-pill hud-warn';
-        textEl.textContent = 'STATUS // SIGNUPS PAUSED';
+        showPill('Signups temporarily paused');
       } else if (data && data.instantReady === false) {
-        pill.className = 'hud-pill hud-warn';
-        textEl.textContent = 'STATUS // HIGH DEMAND (~15 MIN SETUP)';
+        showPill('High demand (~15 min setup)');
       } else {
-        pill.className = 'hud-pill';
-        textEl.textContent = 'STATUS // READY FOR DEPLOYMENT';
+        hidePill();
       }
     } catch {
-      // Keep static default pill on timeout or network error
+      // Keep pill hidden on timeout or network error
     } finally {
       if (timer) clearTimeout(timer);
     }
@@ -426,11 +436,11 @@
     const siloX = [-1.62, -0.54, 0.54, 1.62];
 
     const nodes = [
-      { id: 'server', labelSilo: '', labelOrb: 'Your Server', clsSilo: 'core', clsOrb: 'core', silo: [0, 0, 0], orb: [0, 0, 0], role: 'core' },
+      { id: 'server', labelSilo: '', labelOrb: 'Your VM', clsSilo: 'core', clsOrb: 'core', silo: [0, 0, 0], orb: [0, 0, 0], role: 'core' },
       { id: 'chat', labelSilo: 'Chat Cloud', labelOrb: 'Chat', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[0], 0.56, 0], orb: [-0.88, 0.42, 0.36], role: 'mod' },
       { id: 'mail', labelSilo: 'Mail Cloud', labelOrb: 'Mail & Cal', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[1], 0.56, 0], orb: [0.88, 0.44, -0.34], role: 'mod' },
       { id: 'notes', labelSilo: 'Docs Cloud', labelOrb: 'Notes & Web', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[2], 0.56, 0], orb: [-0.82, -0.44, -0.42], role: 'mod' },
-      { id: 'media', labelSilo: 'Cloud Drive', labelOrb: 'Media & Apps', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[3], 0.56, 0], orb: [0.84, -0.44, 0.38], role: 'mod' },
+      { id: 'media', labelSilo: 'Cloud Drive', labelOrb: 'Photos & Files', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[3], 0.56, 0], orb: [0.84, -0.44, 0.38], role: 'mod' },
       { id: 'app1', labelSilo: 'Chat App', labelOrb: 'Phone', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[0], -0.56, 0], orb: [0.0, 1.26, 0.42], role: 'edge' },
       { id: 'app2', labelSilo: 'Mail App', labelOrb: 'Browser', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[1], -0.56, 0], orb: [-1.42, -0.04, 0.48], role: 'edge' },
       { id: 'app3', labelSilo: 'Notes App', labelOrb: 'Friends', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[2], -0.56, 0], orb: [1.44, 0.06, 0.36], role: 'edge' },
@@ -552,31 +562,31 @@
       lastPhase = phase;
       if (phase === 'silo') {
         if (phaseEl) phaseEl.className = 'topo-phase';
-        if (phaseText) phaseText.textContent = '01 // Separate Platforms';
-        if (capText) capText.textContent = 'Separate platforms lock your chat, mail, notes, and files in disconnected apps.';
+        if (phaseText) phaseText.textContent = '1. Separate platforms';
+        if (capText) capText.textContent = 'Chat, mail, notes, and files split across clouds.';
         if (topoBadge) {
-          topoBadge.textContent = '4 SILOED APPS';
+          topoBadge.textContent = '4 separate apps';
           topoBadge.className = 'warn';
         }
-        if (hintEl) hintEl.textContent = 'STATIC SILOS';
+        if (hintEl) hintEl.textContent = 'Siloed';
       } else if (phase === 'migrating') {
         if (phaseEl) phaseEl.className = 'topo-phase migrating';
-        if (phaseText) phaseText.textContent = '02 // Moving Under Your Control';
-        if (capText) capText.textContent = 'Your chat, mail, notes, and media move out of silos onto one server you own.';
+        if (phaseText) phaseText.textContent = '2. Moving to one VM';
+        if (capText) capText.textContent = 'Everything moves onto one personal virtual machine.';
         if (topoBadge) {
-          topoBadge.textContent = 'MOVING DATA';
+          topoBadge.textContent = 'Consolidating';
           topoBadge.className = 'warn';
         }
-        if (hintEl) hintEl.textContent = 'UNIFYING';
+        if (hintEl) hintEl.textContent = 'Moving';
       } else {
         if (phaseEl) phaseEl.className = 'topo-phase unified';
-        if (phaseText) phaseText.textContent = '03 // Your Personal Server';
-        if (capText) capText.textContent = 'One server for your chat, mail, notes, and media. Keep it private or share on your terms.';
+        if (phaseText) phaseText.textContent = '3. Your personal VM';
+        if (capText) capText.textContent = 'One virtual machine for your apps, private or shared.';
         if (topoBadge) {
-          topoBadge.textContent = 'OWNED BY YOU';
+          topoBadge.textContent = 'Your VM';
           topoBadge.className = '';
         }
-        if (hintEl) hintEl.textContent = 'DRAG TO ORBIT';
+        if (hintEl) hintEl.textContent = 'Drag to rotate';
       }
     }
 
