@@ -858,6 +858,7 @@
         cycleTime = 0.0;
         pointer.dragX = 0;
         pointer.dragY = 0;
+        scheduleFrame();
       });
     }
 
@@ -1085,7 +1086,7 @@
       const dt = lastFrameT === null ? 0.016 : Math.min(0.05, Math.max(0, t - lastFrameT));
       lastFrameT = t;
 
-      if (!prefersReduced && !pointer.down) {
+      if (!prefersReduced && !userPaused && !pointer.down) {
         cycleTime = (cycleTime + dt) % CYCLE_SEC;
       }
 
@@ -1389,12 +1390,12 @@
   function frame(now) {
     rafId = 0;
     const motionStopped = prefersReduced || userPaused;
-    const t = prefersReduced ? 1.2 : (now - start) * 0.001;
+    const t = motionStopped ? 1.2 : (now - start) * 0.001;
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
-    if (rHero && (prefersReduced || visHero.visible)) rHero(t);
-    if (rCore && (prefersReduced || visCore.visible)) rCore(t);
-    if (rCipher && (prefersReduced || visCipher.visible)) rCipher(t);
+    if (rHero && (motionStopped || visHero.visible)) rHero(t);
+    if (rCore && (motionStopped || visCore.visible)) rCore(t);
+    if (rCipher && (motionStopped || visCipher.visible)) rCipher(t);
     if (!motionStopped) {
       rafId = requestAnimationFrame(frame);
     }

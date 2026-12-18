@@ -183,8 +183,16 @@ test('CSS defines bouncy mockup animations, zero-shift stacking, pause support, 
     'CSS must disable entrance animations when paused so newly selected panels never freeze at opacity 0',
   );
   assert.ok(stylesCss.includes('.showcase-stage {\n  position: relative;\n  scroll-margin-top: 76px;\n}'), 'Showcase stage should set scroll-margin-top so sticky header does not cover title bar');
-  assert.ok(stylesCss.includes('@media (max-width: 374px)'), 'Mobile nav should hide Portal link below 374px to avoid overflow on 320-360px phones');
-  assert.ok(stylesCss.includes('body.legal-body::after'), 'Legal pages should disable background wave animation');
+  assert.match(
+    stylesCss,
+    /@media\s*\(max-width:\s*374px\)\s*\{[^}]*\.nav-links\s+a:not\(\.nav-cta\)\s*\{\s*display:\s*none;\s*\}/,
+    'Mobile nav below 374px must hide secondary nav links to avoid overflow on 320-360px phones',
+  );
+  assert.match(
+    stylesCss,
+    /body\.legal-body::after\s*\{[^}]*animation:\s*none;/,
+    'Legal pages must disable background wave animation',
+  );
   assert.ok(stylesCss.includes('@media (prefers-reduced-motion: reduce)'), 'Missing reduced-motion media query');
 });
 
@@ -454,6 +462,47 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     },
   );
 
+  let heroGlDraws = 0;
+  const mockGl = {
+    VERTEX_SHADER: 1,
+    FRAGMENT_SHADER: 2,
+    COMPILE_STATUS: 3,
+    LINK_STATUS: 4,
+    ARRAY_BUFFER: 5,
+    STATIC_DRAW: 6,
+    FLOAT: 7,
+    TRIANGLES: 8,
+    createShader: () => ({}),
+    shaderSource: () => {},
+    compileShader: () => {},
+    getShaderParameter: () => true,
+    createProgram: () => ({}),
+    attachShader: () => {},
+    linkProgram: () => {},
+    getProgramParameter: () => true,
+    createBuffer: () => ({}),
+    bindBuffer: () => {},
+    bufferData: () => {},
+    getAttribLocation: () => 0,
+    getUniformLocation: () => ({}),
+    viewport: () => {},
+    useProgram: () => {},
+    enableVertexAttribArray: () => {},
+    vertexAttribPointer: () => {},
+    uniform2f: () => {},
+    uniform1f: () => {},
+    drawArrays: () => {
+      heroGlDraws++;
+    },
+  };
+  const heroCanvas = {
+    clientWidth: 800,
+    clientHeight: 400,
+    width: 800,
+    height: 400,
+    getContext: () => mockGl,
+  };
+
   const docListeners = new Map();
   const docObj = {
     body: bodyEl,
@@ -466,6 +515,7 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
       if (id === 'product-showcase') return showcaseRoot;
       if (id === 'mock-call-timer') return callTimerEl;
       if (id === 'copy-year') return copyYear;
+      if (id === 'hero-gl') return heroCanvas;
       return null;
     },
     querySelectorAll: (sel) => {
@@ -482,12 +532,14 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     },
   };
 
-  let intersectionCb = null;
+  const intersectionByTarget = new Map();
   class MockIntersectionObserver {
     constructor(cb) {
-      intersectionCb = cb;
+      this._cb = cb;
     }
-    observe() {}
+    observe(target) {
+      intersectionByTarget.set(target, this._cb);
+    }
   }
 
   let rafSeq = 0;
@@ -538,6 +590,7 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     clock,
     rafQueue,
     flushRaf,
+    getHeroGlDraws: () => heroGlDraws,
     bodyEl,
     scrollCalls,
     showcaseRoot,
@@ -575,7 +628,8 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
       for (const fn of docListeners.get('visibilitychange') || []) fn();
     },
     setInView(val) {
-      if (intersectionCb) intersectionCb([{ isIntersecting: val }]);
+      const cb = intersectionByTarget.get(showcaseRoot);
+      if (cb) cb([{ isIntersecting: val }]);
     },
     setReducedMotion(val) {
       mediaQuery.matches = val;
@@ -749,9 +803,10 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   h.clock.advance(400);
   assert.equal(h.btcLive.classList.contains('is-visible'), true);
 
-  // 6. Pause toggle button pauses all animations (showcase, background wave, WebGL) & timers and restores resting states, then resumes
+  // 6. Pause toggle button pauses all animations (showcase, background wave, WebGL), draws off-screen canvases once as a still frame, then resumes
   h.tabs[0].click();
   h.flushRaf();
+  const drawsBeforePause = h.getHeroGlDraws();
   h.pauseBtn.click();
   assert.equal(h.showcaseRoot.classList.contains('is-paused'), true);
   assert.equal(h.bodyEl.classList.contains('animations-paused'), true);
@@ -763,6 +818,10 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   assert.equal(h.chatIncoming.classList.contains('is-visible'), true);
   h.flushRaf();
   assert.equal(h.rafQueue.length, 0, 'WebGL rAF should pause when user clicks Pause animations');
+  assert.ok(
+    h.getHeroGlDraws() > drawsBeforePause,
+    'Off-screen WebGL canvases must still draw a static frame when paused before scrolling',
+  );
 
   h.pauseBtn.click();
   assert.equal(h.showcaseRoot.classList.contains('is-paused'), false);

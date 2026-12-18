@@ -193,7 +193,8 @@ test('all $15 identity setup fee references are removed and 7-day free trial is 
   assert.match(termsHtml, /Quarterly Hosting:.*\$24\/quarter/);
   assert.match(termsHtml, /Annual Hosting:.*\$96\/year/);
   assert.match(privacyHtml, /Effective Date:\s*December 18, 2026/);
-  assert.match(privacyHtml, /7-day free trial/i);
+  assert.match(privacyHtml, /7-day free trial[\s\S]*7-day grace window[\s\S]*90 days/i);
+  assert.doesNotMatch(privacyHtml, /deprovisioned|deleted immediately/i);
   assert.match(privacyHtml, /OpenRouter/i);
   assert.doesNotMatch(privacyHtml, /per-server|your server/i);
 });
