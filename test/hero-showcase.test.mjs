@@ -462,51 +462,88 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     },
   );
 
-  let heroGlDraws = 0;
-  const mockGl = {
-    VERTEX_SHADER: 1,
-    FRAGMENT_SHADER: 2,
-    COMPILE_STATUS: 3,
-    LINK_STATUS: 4,
-    ARRAY_BUFFER: 5,
-    STATIC_DRAW: 6,
-    FLOAT: 7,
-    TRIANGLES: 8,
-    createShader: () => ({}),
-    shaderSource: () => {},
-    compileShader: () => {},
-    getShaderParameter: () => true,
-    createProgram: () => ({}),
-    attachShader: () => {},
-    linkProgram: () => {},
-    getProgramParameter: () => true,
-    createBuffer: () => ({}),
-    bindBuffer: () => {},
-    bufferData: () => {},
-    getAttribLocation: () => 0,
-    getUniformLocation: () => ({}),
-    viewport: () => {},
-    useProgram: () => {},
-    enableVertexAttribArray: () => {},
-    vertexAttribPointer: () => {},
-    uniform2f: () => {},
-    uniform1f: () => {},
-    drawArrays: () => {
-      heroGlDraws++;
-    },
+  function createMockCanvas() {
+    let draws = 0;
+    const gl = {
+      VERTEX_SHADER: 1,
+      FRAGMENT_SHADER: 2,
+      COMPILE_STATUS: 3,
+      LINK_STATUS: 4,
+      ARRAY_BUFFER: 5,
+      STATIC_DRAW: 6,
+      DYNAMIC_DRAW: 7,
+      FLOAT: 8,
+      TRIANGLES: 9,
+      LINES: 10,
+      POINTS: 11,
+      BLEND: 12,
+      SRC_ALPHA: 13,
+      ONE: 14,
+      COLOR_BUFFER_BIT: 15,
+      DEPTH_BUFFER_BIT: 16,
+      createShader: () => ({}),
+      shaderSource: () => {},
+      compileShader: () => {},
+      deleteShader: () => {},
+      getShaderParameter: () => true,
+      createProgram: () => ({}),
+      attachShader: () => {},
+      linkProgram: () => {},
+      getProgramParameter: () => true,
+      createBuffer: () => ({}),
+      bindBuffer: () => {},
+      bufferData: () => {},
+      getAttribLocation: () => 0,
+      getUniformLocation: () => ({}),
+      viewport: () => {},
+      clearColor: () => {},
+      clear: () => {},
+      enable: () => {},
+      blendFunc: () => {},
+      useProgram: () => {},
+      enableVertexAttribArray: () => {},
+      vertexAttribPointer: () => {},
+      uniform2f: () => {},
+      uniform1f: () => {},
+      uniformMatrix4fv: () => {},
+      drawArrays: () => {
+        draws++;
+      },
+    };
+    const canvas = createMockElement('canvas');
+    canvas.clientWidth = 800;
+    canvas.clientHeight = 400;
+    canvas.width = 800;
+    canvas.height = 400;
+    canvas.getContext = () => gl;
+    canvas.getBoundingClientRect = () => ({ left: 0, top: 0, width: 800, height: 400 });
+    return { canvas, getDraws: () => draws };
+  }
+
+  const heroGl = createMockCanvas();
+  const coreGl = createMockCanvas();
+  const cipherGl = createMockCanvas();
+  const topoLabels = createMockElement('div', { id: 'topo-labels' });
+  topoLabels.children = [];
+  topoLabels.appendChild = (el) => {
+    topoLabels.children.push(el);
+    return el;
   };
-  const heroCanvas = {
-    clientWidth: 800,
-    clientHeight: 400,
-    width: 800,
-    height: 400,
-    getContext: () => mockGl,
-  };
+  const topoPhase = createMockElement('div', { id: 'topo-phase' });
+  const topoPhaseText = createMockElement('span', { id: 'topo-phase-text' });
+  const topoFill = createMockElement('div', { id: 'topo-fill' });
+  topoFill.style = { width: '' };
+  const topoReplay = createMockElement('button', { id: 'topo-replay' });
 
   const docListeners = new Map();
   const docObj = {
     body: bodyEl,
     hidden: false,
+    createElement: (tag) => {
+      const el = createMockElement(tag);
+      el.style = {};
+      return el;
+    },
     addEventListener: (type, fn) => {
       if (!docListeners.has(type)) docListeners.set(type, []);
       docListeners.get(type).push(fn);
@@ -515,7 +552,14 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
       if (id === 'product-showcase') return showcaseRoot;
       if (id === 'mock-call-timer') return callTimerEl;
       if (id === 'copy-year') return copyYear;
-      if (id === 'hero-gl') return heroCanvas;
+      if (id === 'hero-gl') return heroGl.canvas;
+      if (id === 'core-gl') return coreGl.canvas;
+      if (id === 'cipher-gl') return cipherGl.canvas;
+      if (id === 'topo-labels') return topoLabels;
+      if (id === 'topo-phase') return topoPhase;
+      if (id === 'topo-phase-text') return topoPhaseText;
+      if (id === 'topo-fill') return topoFill;
+      if (id === 'topo-replay') return topoReplay;
       return null;
     },
     querySelectorAll: (sel) => {
@@ -590,7 +634,12 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     clock,
     rafQueue,
     flushRaf,
-    getHeroGlDraws: () => heroGlDraws,
+    getHeroGlDraws: heroGl.getDraws,
+    getCoreGlDraws: coreGl.getDraws,
+    getCipherGlDraws: cipherGl.getDraws,
+    topoPhaseText,
+    topoFill,
+    topoReplay,
     bodyEl,
     scrollCalls,
     showcaseRoot,
@@ -714,6 +763,15 @@ test('reduced motion shows resting states with zero looping timers and allows in
   assert.equal(h.tabs[0].getAttribute('aria-selected'), 'true');
   assert.equal(h.panels[0].hasAttribute('hidden'), false);
   assert.equal(h.previewCards.some((c) => c.classList.contains('active')), false);
+
+  // Clicking #topo-replay in reduced motion keeps the diagram on step 3 ("Your personal VM")
+  h.flushRaf();
+  assert.match(h.topoPhaseText.textContent, /Your personal VM/i);
+  const coreDrawsBeforeReplay = h.getCoreGlDraws();
+  h.topoReplay.click();
+  h.flushRaf();
+  assert.ok(h.getCoreGlDraws() > coreDrawsBeforeReplay, 'Replay should redraw the diagram');
+  assert.match(h.topoPhaseText.textContent, /Your personal VM/i, 'Replay in reduced motion must remain on step 3');
 });
 
 test('looping animations, pause control, user takeover, visibility/viewport gating, and no-IntersectionObserver fallback work cleanly', () => {
@@ -806,7 +864,9 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   // 6. Pause toggle button pauses all animations (showcase, background wave, WebGL), draws off-screen canvases once as a still frame, then resumes
   h.tabs[0].click();
   h.flushRaf();
-  const drawsBeforePause = h.getHeroGlDraws();
+  const heroBeforePause = h.getHeroGlDraws();
+  const coreBeforePause = h.getCoreGlDraws();
+  const cipherBeforePause = h.getCipherGlDraws();
   h.pauseBtn.click();
   assert.equal(h.showcaseRoot.classList.contains('is-paused'), true);
   assert.equal(h.bodyEl.classList.contains('animations-paused'), true);
@@ -818,10 +878,19 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   assert.equal(h.chatIncoming.classList.contains('is-visible'), true);
   h.flushRaf();
   assert.equal(h.rafQueue.length, 0, 'WebGL rAF should pause when user clicks Pause animations');
-  assert.ok(
-    h.getHeroGlDraws() > drawsBeforePause,
-    'Off-screen WebGL canvases must still draw a static frame when paused before scrolling',
-  );
+  assert.ok(h.getHeroGlDraws() > heroBeforePause, 'Off-screen #hero-gl must draw a still frame when paused');
+  assert.ok(h.getCoreGlDraws() > coreBeforePause, 'Off-screen #core-gl diagram must draw a still frame when paused');
+  assert.ok(h.getCipherGlDraws() > cipherBeforePause, 'Off-screen #cipher-gl must draw a still frame when paused');
+
+  // Verify topology cycle stays frozen on redraw while paused, and Replay redraws cleanly
+  const fillWhilePaused = h.topoFill.style.width;
+  const coreBeforePausedReplay = h.getCoreGlDraws();
+  h.clock.advance(500);
+  h.topoReplay.click();
+  h.flushRaf();
+  assert.ok(h.getCoreGlDraws() > coreBeforePausedReplay, 'Clicking Replay while paused should redraw #core-gl');
+  assert.equal(h.topoFill.style.width, '0.0%', 'Paused cycle must not advance after Replay');
+  assert.equal(fillWhilePaused, '0.0%', 'Paused cycle must not advance on initial paused frame');
 
   h.pauseBtn.click();
   assert.equal(h.showcaseRoot.classList.contains('is-paused'), false);

@@ -855,7 +855,7 @@
 
     if (replayBtn) {
       replayBtn.addEventListener('click', () => {
-        cycleTime = 0.0;
+        cycleTime = prefersReduced ? 8.5 : 0.0;
         pointer.dragX = 0;
         pointer.dragY = 0;
         scheduleFrame();
