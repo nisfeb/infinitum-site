@@ -9,8 +9,8 @@
   --ui-elevated: #141f33;
   --ui-border: rgba(148, 163, 184, 0.16);
   --ink: #e6edf7;
-  --muted: #8b9bb4;
-  --dim: #5c6e8a;
+  --muted: #9eb0c8;
+  --dim: #8395b2;
   --line: rgba(120, 152, 196, 0.16);
   --line-bright: rgba(34, 211, 238, 0.36);
   --cyan: #22d3ee;
@@ -53,6 +53,9 @@ body::after {
   transform: translate3d(-4%, -2.5%, 0) scale(1.01);
   will-change: transform;
   animation: bg-gradient-wave 22s ease-in-out infinite alternate;
+}
+body.animations-paused::after {
+  animation-play-state: paused;
 }
 
 @keyframes bg-gradient-wave {
@@ -159,6 +162,8 @@ code, .mono { font-family: var(--mono); }
   letter-spacing: 0.04em;
   text-transform: uppercase;
   font-size: 0.76rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   box-shadow: 0 0 22px rgba(245, 158, 11, 0.15);
 }
 .nav-cta:hover {
@@ -228,9 +233,6 @@ code, .mono { font-family: var(--mono); }
 @keyframes blink {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.45; transform: scale(0.8); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hud-pill .pulse { animation: none; }
 }
 
 .hero-intro h1 {
@@ -2830,6 +2832,7 @@ section.alt {
 
 /* Feature Comparison Table */
 .compare-wrap {
+  position: relative;
   max-width: 1080px;
   margin: 24px auto 0;
   background: var(--panel-solid);
@@ -3034,8 +3037,14 @@ footer {
 }
 
 @media (max-width: 560px) {
-  .preview-strip { grid-template-columns: 1fr; }
   .mock-cal-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .nav { gap: 10px; }
+  .brand { font-size: 0.92rem; gap: 8px; white-space: nowrap; }
+  .nav-links { gap: 12px; font-size: 0.8rem; }
+  .nav-cta { padding: 6px 10px; font-size: 0.7rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3068,8 +3077,11 @@ footer {
     opacity: 0;
   }
   .mock-msg-incoming,
+  .mock-typing,
+  .mock-vtile,
   .p-bubble-live,
   .cal-evt-new,
+  .cal-popover,
   .cal-toast,
   .lattice-view,
   .ai-actions,

@@ -83,7 +83,7 @@ test('top navigation omits redundant scroll links while footer links to #downloa
   assert.match(footer, /href="#downloads"/);
   assert.match(
     footer,
-    /Apple and the Apple Logo are trademarks of Apple Inc\., registered in the U\.S\. and other countries\./,
+    /Apple, the Apple Logo, App Store, and macOS are trademarks of Apple Inc\., registered in the U\.S\. and other countries\./,
   );
   assert.match(footer, /Android is a trademark of Google LLC\./);
 });
@@ -200,7 +200,7 @@ function runAppWithPlayUrl(source) {
   const note = { textContent: 'iOS is live on the App Store. Android installs today via signed APK.' };
   const trademarks = {
     textContent:
-      'Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries. Android is a trademark of Google LLC.',
+      'Apple, the Apple Logo, App Store, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. Android is a trademark of Google LLC.',
   };
   const warnings = [];
 

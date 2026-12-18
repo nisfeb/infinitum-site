@@ -219,7 +219,7 @@ test('AI filler copy is stripped and pricing clearly explains personal VM with h
   const pricingText = stripHtmlText(pricingSection);
   assert.match(pricingText, /personal virtual machine/i);
   assert.match(pricingText, /hosting included/i);
-  assert.doesNotMatch(pricingText, /Everything in Annual/i, 'Quarterly card must not contradict its $15 setup fee');
+  assert.doesNotMatch(pricingText, /Everything in Annual/i, 'Quarterly card must not contradict plan billing');
   assert.match(pricingText, /All payments are final/i, 'Pricing should match Terms non-refundable language');
 
   assert.match(stripHtmlText(termsHtml), /personal virtual machine/i, 'Terms should use personal virtual machine framing');

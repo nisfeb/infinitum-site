@@ -74,7 +74,14 @@ test('CSS locks .price-grid to 3 equal columns on desktop and only stacks on mob
   assert.match(bp760[1], /\.price-grid\s*\{\s*grid-template-columns:\s*1fr;/);
   assert.doesNotMatch(bp760[1], /order:\s*-1/, 'Keep visual order aligned with DOM/keyboard focus order on mobile');
 
-  // Comparison table wrapper has keyboard focus style and featured hover highlight
+  // Comparison table wrapper is positioned so .sr-only spans stay clipped inside overflow-x: auto
+  const compareWrapBlock = stylesCss.match(/\.compare-wrap\s*\{([^}]+)\}/);
+  assert.ok(compareWrapBlock, 'Expected .compare-wrap CSS rule');
+  assert.match(
+    compareWrapBlock[1],
+    /position:\s*relative/,
+    '.compare-wrap must set position: relative so .sr-only cell labels do not cause mobile horizontal overflow',
+  );
   assert.match(stylesCss, /\.compare-wrap:focus-visible/);
   assert.match(stylesCss, /\.compare-table tbody tr:hover td\.col-featured/);
 });
@@ -174,17 +181,21 @@ test('all $15 identity setup fee references are removed and 7-day free trial is 
   assert.match(pricing, /renew automatically/i, 'Pricing intro should disclose automatic renewal');
   assert.match(pricing, /non-refundable/i, 'Pricing intro should disclose post-trial non-refundable policy');
 
-  // Hero CTA and Step 1 highlight the 7-day free trial
+  // Hero CTA and pricing intro highlight the 7-day free trial
   assert.match(indexHtml, /<a class="btn btn-amber"[^>]*>Start 7-Day Free Trial<\/a>/);
   assert.match(indexHtml, /Start your 7-day free trial/i);
 
-  // Terms page lists updated effective date, 7-day free trial, trial cancellation, and all 3 plans
+  // Terms and Privacy pages reflect updated effective date, trial policy, AI subprocessor, and VM framing
   assert.match(termsHtml, /Effective Date:\s*December 18, 2026/);
   assert.match(termsHtml, /7-Day Free Trial/);
   assert.match(termsHtml, /cancel during your 7-day free trial/i);
   assert.match(termsHtml, /Monthly Hosting:.*\$10\/month/);
   assert.match(termsHtml, /Quarterly Hosting:.*\$24\/quarter/);
   assert.match(termsHtml, /Annual Hosting:.*\$96\/year/);
+  assert.match(privacyHtml, /Effective Date:\s*December 18, 2026/);
+  assert.match(privacyHtml, /7-day free trial/i);
+  assert.match(privacyHtml, /OpenRouter/i);
+  assert.doesNotMatch(privacyHtml, /per-server|your server/i);
 });
 
 test('FAQ section directly explains that Infinitum provides a personal computer running Groundwire, a fork of Urbit', () => {

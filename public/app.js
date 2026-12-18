@@ -84,7 +84,7 @@
     const trademarks = document.getElementById('store-trademarks');
     if (trademarks && !trademarks.textContent.includes('Google Play')) {
       trademarks.textContent =
-        'Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries. Android, Google Play, and the Google Play logo are trademarks of Google LLC.';
+        'Apple, the Apple Logo, App Store, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. Android, Google Play, and the Google Play logo are trademarks of Google LLC.';
     }
   }
   initGooglePlayBadge();
@@ -141,6 +141,21 @@
   const reducedMotionQuery =
     window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   let prefersReduced = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+  const reducedMotionListeners = [];
+
+  function handleReducedMotionChange(e) {
+    prefersReduced = Boolean(e.matches);
+    for (const fn of reducedMotionListeners) {
+      fn(prefersReduced);
+    }
+  }
+  if (reducedMotionQuery) {
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+      reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+    } else if (typeof reducedMotionQuery.addListener === 'function') {
+      reducedMotionQuery.addListener(handleReducedMotionChange);
+    }
+  }
 
   /* =========================================================================
      0b. HERO PRODUCT SHOWCASE SWITCHER & INTERACTIVE ANIMATIONS
@@ -506,6 +521,9 @@
       pauseBtn.addEventListener('click', () => {
         paused = !paused;
         root.classList.toggle('is-paused', paused);
+        if (document.body && document.body.classList) {
+          document.body.classList.toggle('animations-paused', paused);
+        }
         pauseBtn.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
         if (pauseLabel) pauseLabel.textContent = paused ? 'Play' : 'Pause';
         startActivePanel(currentView);
@@ -536,6 +554,7 @@
       for (const card of previewCards) {
         const isMatch = card.getAttribute('data-showcase-target') === view;
         card.classList.toggle('active', isMatch);
+        card.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
       }
       startActivePanel(view);
     }
@@ -560,10 +579,18 @@
       });
     }
 
+    const stageEl = root.querySelector('.showcase-stage');
     for (const card of previewCards) {
       card.addEventListener('click', () => {
         const view = card.getAttribute('data-showcase-target');
-        if (view) activate(view, false);
+        if (!view) return;
+        activate(view, false);
+        if (stageEl && typeof stageEl.getBoundingClientRect === 'function' && typeof stageEl.scrollIntoView === 'function') {
+          const rect = stageEl.getBoundingClientRect();
+          if (rect.top < 64 || rect.bottom < 120) {
+            stageEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        }
       });
     }
 
@@ -597,17 +624,9 @@
       });
     }
 
-    function onReducedMotionChange(e) {
-      prefersReduced = Boolean(e.matches);
+    reducedMotionListeners.push(() => {
       startActivePanel(currentView);
-    }
-    if (reducedMotionQuery) {
-      if (typeof reducedMotionQuery.addEventListener === 'function') {
-        reducedMotionQuery.addEventListener('change', onReducedMotionChange);
-      } else if (typeof reducedMotionQuery.addListener === 'function') {
-        reducedMotionQuery.addListener(onReducedMotionChange);
-      }
-    }
+    });
 
     startActivePanel(currentView);
   }
@@ -1361,14 +1380,26 @@
   const visCipher = trackVisibility('cipher-gl');
 
   const start = performance.now();
+  let rafId = 0;
   function frame(now) {
+    rafId = 0;
     const t = prefersReduced ? 1.2 : (now - start) * 0.001;
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
     if (rHero && (prefersReduced || visHero.visible)) rHero(t);
     if (rCore && (prefersReduced || visCore.visible)) rCore(t);
     if (rCipher && (prefersReduced || visCipher.visible)) rCipher(t);
-    if (!prefersReduced) requestAnimationFrame(frame);
+    if (!prefersReduced) {
+      rafId = requestAnimationFrame(frame);
+    }
   }
-  requestAnimationFrame(frame);
+  function scheduleFrame() {
+    if (!rafId) {
+      rafId = requestAnimationFrame(frame);
+    }
+  }
+  reducedMotionListeners.push(() => {
+    scheduleFrame();
+  });
+  scheduleFrame();
 })();

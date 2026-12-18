@@ -479,6 +479,19 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     observe() {}
   }
 
+  let rafSeq = 0;
+  const rafQueue = [];
+  const requestAnimationFrame = (cb) => {
+    const id = ++rafSeq;
+    rafQueue.push({ id, cb });
+    return id;
+  };
+  const flushRaf = () => {
+    const batch = rafQueue.splice(0, rafQueue.length);
+    for (const item of batch) item.cb(clock.now());
+    return batch.length;
+  };
+
   const sandbox = {
     URL,
     URLSearchParams,
@@ -495,7 +508,7 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     setInterval: clock.setInterval,
     clearInterval: clock.clearInterval,
     performance: { now: clock.now },
-    requestAnimationFrame: () => 0,
+    requestAnimationFrame,
     fetch: () => Promise.resolve({ ok: false }),
     window: {
       location: { search },
@@ -512,6 +525,8 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
 
   return {
     clock,
+    rafQueue,
+    flushRaf,
     showcaseRoot,
     tabs,
     panels,
@@ -738,10 +753,25 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   assert.equal(h.pauseLabel.textContent, 'Pause');
   assert.equal(h.clock.intervals.size, 2);
 
-  // 7. Switching prefers-reduced-motion on mid-session immediately stops loops
+  // 7. Switching prefers-reduced-motion on stops loops and WebGL rAF; switching back off restarts both
+  assert.ok(h.flushRaf() > 0, 'Initial WebGL rAF frame should run');
+  assert.ok(h.rafQueue.length > 0, 'WebGL rAF should reschedule while motion is enabled');
   h.setReducedMotion(true);
   assert.equal(h.clock.timers.size, 0);
   assert.equal(h.clock.intervals.size, 0);
+  h.flushRaf();
+  assert.equal(h.rafQueue.length, 0, 'WebGL rAF should stop rescheduling under reduced motion');
+
+  h.setReducedMotion(false);
+  assert.equal(h.clock.intervals.size, 2, 'Showcase loops should resume when reduced motion turns off');
+  assert.ok(h.rafQueue.length > 0, 'WebGL rAF should restart when reduced motion turns off');
+  h.flushRaf();
+  assert.ok(h.rafQueue.length > 0, 'WebGL rAF should keep running after reduced motion turns off');
+
+  // 7b. Preview card updates aria-pressed state when activated
+  h.previewCards[3].click();
+  assert.equal(h.previewCards[3].getAttribute('aria-pressed'), 'true');
+  assert.equal(h.previewCards[0].getAttribute('aria-pressed'), 'false');
 
   // 8. Works cleanly without IntersectionObserver present in environment
   const fallback = createShowcaseHarness({ reducedMotion: false, withIntersectionObserver: false });
