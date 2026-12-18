@@ -25,12 +25,19 @@ function stripHtmlText(html) {
     .trim();
 }
 
-function createStatusMockEl(attrs = {}) {
+function createStatusMockEl(attrs = {}, log = null) {
   const attrMap = new Map(Object.entries(attrs));
   let hidden = attrMap.has('hidden');
+  let textContent = '';
   return {
     className: attrs.class || '',
-    textContent: '',
+    get textContent() {
+      return textContent;
+    },
+    set textContent(val) {
+      textContent = String(val);
+      if (log) log.push({ op: 'textContent', val: textContent });
+    },
     get hidden() {
       return hidden;
     },
@@ -38,6 +45,7 @@ function createStatusMockEl(attrs = {}) {
       hidden = Boolean(val);
       if (hidden) attrMap.set('hidden', '');
       else attrMap.delete('hidden');
+      if (log) log.push({ op: 'hidden', val: hidden });
     },
     getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
     setAttribute: (k, v) => {
@@ -53,12 +61,16 @@ function createStatusMockEl(attrs = {}) {
 }
 
 async function runStatusHydration(fetchImpl) {
-  const pill = createStatusMockEl({
-    class: 'hud-pill hud-warn',
-    'data-status-url': 'https://join.infinitum.systems/api/public-status',
-    hidden: '',
-  });
-  const textEl = createStatusMockEl();
+  const ops = [];
+  const pill = createStatusMockEl(
+    {
+      class: 'hud-pill hud-warn',
+      'data-status-url': 'https://join.infinitum.systems/api/public-status',
+      hidden: '',
+    },
+    ops,
+  );
+  const textEl = createStatusMockEl({}, ops);
 
   const sandbox = {
     URL,
@@ -95,7 +107,7 @@ async function runStatusHydration(fetchImpl) {
 
   vm.runInNewContext(appJs, sandbox, { filename: 'public/app.js' });
   await new Promise((resolve) => setTimeout(resolve, 10));
-  return { pill, textEl };
+  return { pill, textEl, ops };
 }
 
 test('status pill is hidden by default in markup and CSS', () => {
@@ -118,19 +130,24 @@ test('status pill stays hidden when hot-pool ships are immediately ready', async
   assert.equal(textEl.textContent, '');
 });
 
-test('status pill stays hidden when waitMinutes is 0 and instantReady is true', async () => {
-  const { pill, textEl } = await runStatusHydration(() =>
-    Promise.resolve({
-      ok: true,
-      json: () => Promise.resolve({ instantReady: true, waitMinutes: 0 }),
-    }),
-  );
-  assert.equal(pill.hidden, true);
-  assert.equal(textEl.textContent, '');
+test('status pill stays hidden when waitMinutes is 0 regardless of instantReady', async () => {
+  for (const payload of [
+    { instantReady: true, waitMinutes: 0 },
+    { instantReady: false, waitMinutes: 0 },
+  ]) {
+    const { pill, textEl } = await runStatusHydration(() =>
+      Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve(payload),
+      }),
+    );
+    assert.equal(pill.hidden, true);
+    assert.equal(textEl.textContent, '');
+  }
 });
 
-test('status pill shows wait time when hot-pool ships are unavailable', async () => {
-  const { pill, textEl } = await runStatusHydration(() =>
+test('status pill unhides before setting text so screen readers announce updates', async () => {
+  const { pill, textEl, ops } = await runStatusHydration(() =>
     Promise.resolve({
       ok: true,
       json: () => Promise.resolve({ instantReady: false }),
@@ -141,6 +158,10 @@ test('status pill shows wait time when hot-pool ships are unavailable', async ()
   assert.equal(pill.className, 'hud-pill hud-warn');
   assert.match(textEl.textContent, /15 min/i);
   assert.doesNotMatch(textEl.textContent, /\/\//);
+
+  const unhideIdx = ops.findIndex((o) => o.op === 'hidden' && o.val === false);
+  const textIdx = ops.findIndex((o) => o.op === 'textContent' && o.val.includes('15 min'));
+  assert.ok(unhideIdx !== -1 && textIdx > unhideIdx, 'Expected pill to unhide before setting textContent');
 });
 
 test('status pill displays reported waitMinutes when provided', async () => {
@@ -225,6 +246,14 @@ test('AI filler copy is stripped and pricing clearly explains personal VM with h
     assert.doesNotMatch(mainText, phrase, `Removed filler or misleading copy matched ${phrase}`);
   }
   assert.ok(!indexHtml.includes('steps-grid'), 'Verbose multi-step block should be removed');
+  assert.ok(!indexHtml.includes('class="terminal"'), 'Fake CLI export terminal should be removed');
+
+  const downloadsHtml = indexHtml.slice(
+    indexHtml.indexOf('<div class="downloads-panel" id="downloads">'),
+    indexHtml.indexOf('<section id="pricing">'),
+  );
+  assert.match(downloadsHtml, /<h2>Get Groundwire<\/h2>/, 'Downloads section should use h2 for proper heading hierarchy');
+  assert.doesNotMatch(downloadsHtml, /<h4>/, 'Downloads cards should use h3, not h4');
 
   const pricingSection = indexHtml.slice(
     indexHtml.indexOf('<section id="pricing">'),
@@ -234,9 +263,12 @@ test('AI filler copy is stripped and pricing clearly explains personal VM with h
   assert.match(pricingText, /personal virtual machine/i);
   assert.match(pricingText, /hosting included/i);
 
+  assert.doesNotMatch(mainText, /\bcontainer\b/i, 'Landing page should use virtual machine terminology consistently');
+  assert.doesNotMatch(stripHtmlText(privacyHtml), /\bcontainer\b/i, 'Privacy policy should use virtual machine terminology consistently');
+
   const words = mainText.split(' ').filter(Boolean);
   assert.ok(
-    words.length <= 800,
-    `Main landing page copy should stay tight and stripped of filler (<= 800 words), got ${words.length}`,
+    words.length <= 600,
+    `Main landing page copy should stay tight and stripped of filler (<= 600 words), got ${words.length}`,
   );
 });

@@ -41,15 +41,13 @@
 
     function hidePill() {
       pill.hidden = true;
-      pill.setAttribute('hidden', '');
       textEl.textContent = '';
     }
 
     function showPill(message) {
       pill.className = 'hud-pill hud-warn';
-      textEl.textContent = message;
       pill.hidden = false;
-      pill.removeAttribute('hidden');
+      textEl.textContent = message;
     }
 
     hidePill();
@@ -74,12 +72,17 @@
           : data && typeof data.estimatedWaitMinutes === 'number'
             ? data.estimatedWaitMinutes
             : null;
-      const waitMinutes =
-        rawWait !== null && Number.isFinite(rawWait) && rawWait > 0 ? Math.ceil(rawWait) : null;
+      const hasExplicitWait = rawWait !== null && Number.isFinite(rawWait);
       if (data && data.signupsPaused === true) {
         showPill('Signups temporarily paused');
-      } else if (data && (data.instantReady === false || waitMinutes !== null)) {
-        showPill(waitMinutes ? `Current wait: ~${waitMinutes} min setup` : 'High demand (~15 min setup)');
+      } else if (hasExplicitWait) {
+        if (rawWait > 0) {
+          showPill(`Current wait: ~${Math.ceil(rawWait)} min setup`);
+        } else {
+          hidePill();
+        }
+      } else if (data && data.instantReady === false) {
+        showPill('High demand (~15 min setup)');
       } else {
         hidePill();
       }
@@ -574,7 +577,7 @@
       if (phase === 'silo') {
         if (phaseEl) phaseEl.className = 'topo-phase';
         if (phaseText) phaseText.textContent = '1. Separate platforms';
-        if (capText) capText.textContent = 'Chat, mail, notes, and files scattered across separate clouds.';
+        if (capText) capText.textContent = 'Chat, mail, notes, and files split across clouds.';
         if (topoBadge) {
           topoBadge.textContent = '4 separate apps';
           topoBadge.className = 'warn';
@@ -582,7 +585,7 @@
         if (hintEl) hintEl.textContent = 'Siloed';
       } else if (phase === 'migrating') {
         if (phaseEl) phaseEl.className = 'topo-phase migrating';
-        if (phaseText) phaseText.textContent = '2. Moving to one server';
+        if (phaseText) phaseText.textContent = '2. Moving to one VM';
         if (capText) capText.textContent = 'Everything moves onto one personal virtual machine.';
         if (topoBadge) {
           topoBadge.textContent = 'Consolidating';
@@ -591,10 +594,10 @@
         if (hintEl) hintEl.textContent = 'Moving';
       } else {
         if (phaseEl) phaseEl.className = 'topo-phase unified';
-        if (phaseText) phaseText.textContent = '3. Your personal server';
-        if (capText) capText.textContent = 'One server for your apps. Private or shared with your group.';
+        if (phaseText) phaseText.textContent = '3. Your personal VM';
+        if (capText) capText.textContent = 'One virtual machine for your apps, private or shared.';
         if (topoBadge) {
-          topoBadge.textContent = 'Your server';
+          topoBadge.textContent = 'Your VM';
           topoBadge.className = '';
         }
         if (hintEl) hintEl.textContent = 'Drag to rotate';
