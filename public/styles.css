@@ -100,14 +100,6 @@ code, .mono { font-family: var(--mono); }
   color: var(--cyan);
   font-size: 1rem;
 }
-.brand-sub {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--dim);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-left: 2px;
-}
 .nav-links {
   display: flex;
   align-items: center;
@@ -183,6 +175,9 @@ code, .mono { font-family: var(--mono); }
   color: #6ee7b7;
   margin-bottom: 14px;
   text-transform: uppercase;
+}
+.hud-pill[hidden] {
+  display: none;
 }
 .hud-pill .pulse {
   width: 7px;
@@ -876,7 +871,6 @@ section.alt {
   color: var(--cyan);
   margin-bottom: 10px;
 }
-.eyebrow .idx { color: var(--amber); margin-right: 6px; }
 .sec-head h2 {
   font-size: clamp(1.75rem, 3.2vw, 2.45rem);
   letter-spacing: -0.03em;
@@ -903,21 +897,6 @@ section.alt {
   border-color: var(--line-bright);
   background: var(--panel-hover);
   transform: translateY(-2px);
-}
-.app-code {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  color: var(--amber-bright);
-  background: var(--amber-soft);
-  border: 1px solid rgba(245, 158, 11, 0.28);
-  padding: 4px 9px;
-  border-radius: 4px;
-  margin-bottom: 14px;
-  text-transform: uppercase;
 }
 .app-card h3 { margin: 0 0 8px; font-size: 1.1rem; color: #f8fafc; letter-spacing: -0.01em; }
 .app-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
@@ -990,28 +969,9 @@ section.alt {
 .t-ok { color: #34d399; }
 .t-dim { color: #64748b; }
 
-/* Steps */
-.steps-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.step-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 24px;
-}
-.step-num {
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--cyan);
-  margin-bottom: 10px;
-}
-.step-card h3 { margin: 0 0 8px; font-size: 1.08rem; color: #f8fafc; }
-.step-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
-
 /* Cross-Platform Downloads Panel */
 .downloads-panel {
-  margin-top: 34px;
+  margin-top: 0;
   padding: 32px 30px;
   border-radius: 10px;
   border: 1px solid var(--line-bright);

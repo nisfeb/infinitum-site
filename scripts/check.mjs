@@ -63,6 +63,11 @@ for (const [name, pageHtml] of [
   assert(!/\sstyle\s*=/i.test(pageHtml), `Inline style attribute found in public/${name}`);
   assert(!/\burbit\b/i.test(pageHtml), `Forbidden term "urbit" found in public/${name}`);
   assert(!pageHtml.includes('&mdash;') && !pageHtml.includes('—'), `Em-dash found in public/${name}`);
+  assert(!/\/\/\s*SYS\b/i.test(pageHtml), `Removed cyberpunk "// SYS" label found in public/${name}`);
+  assert(!/\bMOD_?0?[1-9]\b/i.test(pageHtml), `Removed cyberpunk module prefix found in public/${name}`);
+  assert(!/\bSTEP\s*\/\//i.test(pageHtml), `Removed cyberpunk step prefix found in public/${name}`);
+  assert(!/\bSTATUS\s*\/\//i.test(pageHtml), `Removed cyberpunk status prefix found in public/${name}`);
+  assert(!/\bno jargon\b|\bno fluff\b|\btake command\b/i.test(pageHtml), `Removed filler phrase found in public/${name}`);
 }
 
 // 2b. Validate SVG assets are CSP-clean
@@ -84,6 +89,19 @@ assert(html.includes('id="hero-gl"'), 'Missing #hero-gl canvas');
 assert(html.includes('id="core-gl"'), 'Missing #core-gl canvas');
 assert(html.includes('id="cipher-gl"'), 'Missing #cipher-gl canvas');
 assert(html.includes('id="status-pill"'), 'Missing #status-pill element');
+assert(
+  /<span\b[^>]*id="status-pill"[^>]*\bhidden\b[^>]*>/.test(html),
+  '#status-pill must be hidden by default until a wait time is reported',
+);
+assert(
+  !html.includes('READY FOR DEPLOYMENT') && !js.includes('READY FOR DEPLOYMENT'),
+  'Idle "READY FOR DEPLOYMENT" status copy must not be present',
+);
+assert(
+  !/you own the server/i.test(html),
+  'Pricing/page copy must describe a personal virtual machine rather than implying physical server ownership',
+);
+assert(css.includes('.hud-pill[hidden]'), 'public/styles.css must hide .hud-pill[hidden]');
 assert(
   html.includes('href="https://join.infinitum.systems/join?plan=annual_72"'),
   'Missing exact annual_72 checkout link',

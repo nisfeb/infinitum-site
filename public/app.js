@@ -32,12 +32,28 @@
   propagateAttribution();
 
   /* =========================================================================
-     0. LIVE AVAILABILITY PILL HYDRATION (graceful static fallback)
+     0. LIVE AVAILABILITY PILL HYDRATION (only shown during wait or pause)
      ========================================================================= */
   async function hydrateStatusPill() {
     const pill = document.getElementById('status-pill');
     const textEl = document.getElementById('status-pill-text');
     if (!pill || !textEl) return;
+
+    function hidePill() {
+      pill.hidden = true;
+      pill.setAttribute('hidden', '');
+      textEl.textContent = '';
+    }
+
+    function showPill(message) {
+      pill.className = 'hud-pill hud-warn';
+      textEl.textContent = message;
+      pill.hidden = false;
+      pill.removeAttribute('hidden');
+    }
+
+    hidePill();
+
     const url = pill.getAttribute('data-status-url');
     if (!url) return;
 
@@ -52,18 +68,23 @@
       });
       if (!res.ok) return;
       const data = await res.json();
+      const rawWait =
+        data && typeof data.waitMinutes === 'number'
+          ? data.waitMinutes
+          : data && typeof data.estimatedWaitMinutes === 'number'
+            ? data.estimatedWaitMinutes
+            : null;
+      const waitMinutes =
+        rawWait !== null && Number.isFinite(rawWait) && rawWait > 0 ? Math.ceil(rawWait) : null;
       if (data && data.signupsPaused === true) {
-        pill.className = 'hud-pill hud-warn';
-        textEl.textContent = 'STATUS // SIGNUPS PAUSED';
-      } else if (data && data.instantReady === false) {
-        pill.className = 'hud-pill hud-warn';
-        textEl.textContent = 'STATUS // HIGH DEMAND (~15 MIN SETUP)';
+        showPill('Signups temporarily paused');
+      } else if (data && (data.instantReady === false || waitMinutes !== null)) {
+        showPill(waitMinutes ? `Current wait: ~${waitMinutes} min setup` : 'High demand (~15 min setup)');
       } else {
-        pill.className = 'hud-pill';
-        textEl.textContent = 'STATUS // READY FOR DEPLOYMENT';
+        hidePill();
       }
     } catch {
-      // Keep static default pill on timeout or network error
+      // Keep pill hidden on timeout or network error
     } finally {
       if (timer) clearTimeout(timer);
     }
@@ -552,31 +573,31 @@
       lastPhase = phase;
       if (phase === 'silo') {
         if (phaseEl) phaseEl.className = 'topo-phase';
-        if (phaseText) phaseText.textContent = '01 // Separate Platforms';
-        if (capText) capText.textContent = 'Separate platforms lock your chat, mail, notes, and files in disconnected apps.';
+        if (phaseText) phaseText.textContent = '1. Separate platforms';
+        if (capText) capText.textContent = 'Chat, mail, notes, and files scattered across separate clouds.';
         if (topoBadge) {
-          topoBadge.textContent = '4 SILOED APPS';
+          topoBadge.textContent = '4 separate apps';
           topoBadge.className = 'warn';
         }
-        if (hintEl) hintEl.textContent = 'STATIC SILOS';
+        if (hintEl) hintEl.textContent = 'Siloed';
       } else if (phase === 'migrating') {
         if (phaseEl) phaseEl.className = 'topo-phase migrating';
-        if (phaseText) phaseText.textContent = '02 // Moving Under Your Control';
-        if (capText) capText.textContent = 'Your chat, mail, notes, and media move out of silos onto one server you own.';
+        if (phaseText) phaseText.textContent = '2. Moving to one server';
+        if (capText) capText.textContent = 'Everything moves onto one personal virtual machine.';
         if (topoBadge) {
-          topoBadge.textContent = 'MOVING DATA';
+          topoBadge.textContent = 'Consolidating';
           topoBadge.className = 'warn';
         }
-        if (hintEl) hintEl.textContent = 'UNIFYING';
+        if (hintEl) hintEl.textContent = 'Moving';
       } else {
         if (phaseEl) phaseEl.className = 'topo-phase unified';
-        if (phaseText) phaseText.textContent = '03 // Your Personal Server';
-        if (capText) capText.textContent = 'One server for your chat, mail, notes, and media. Keep it private or share on your terms.';
+        if (phaseText) phaseText.textContent = '3. Your personal server';
+        if (capText) capText.textContent = 'One server for your apps. Private or shared with your group.';
         if (topoBadge) {
-          topoBadge.textContent = 'OWNED BY YOU';
+          topoBadge.textContent = 'Your server';
           topoBadge.className = '';
         }
-        if (hintEl) hintEl.textContent = 'DRAG TO ORBIT';
+        if (hintEl) hintEl.textContent = 'Drag to rotate';
       }
     }
 
