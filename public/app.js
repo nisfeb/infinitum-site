@@ -32,6 +32,47 @@
   propagateAttribution();
 
   /* =========================================================================
+     0c. GOOGLE PLAY STORE BADGE SWAP (ONE-LINE ACTIVATION AFTER APPROVAL)
+     Set GOOGLE_PLAY_URL to the approved Google Play listing URL to swap all
+     Android APK buttons to the official "Get it on Google Play" badge asset.
+     ========================================================================= */
+  const GOOGLE_PLAY_URL = '';
+
+  function initGooglePlayBadge() {
+    const url = GOOGLE_PLAY_URL.trim();
+    if (!url) return;
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch {
+      return;
+    }
+    if (parsed.protocol !== 'https:' || parsed.hostname !== 'play.google.com') return;
+
+    const links = document.querySelectorAll('a[data-download-platform="android"]');
+    for (const link of links) {
+      link.href = parsed.toString();
+      link.className = 'store-badge-official';
+      link.removeAttribute('title');
+      link.removeAttribute('aria-label');
+      const img = document.createElement('img');
+      img.className = 'store-badge-art';
+      img.src = '/assets/badge-google-play.svg';
+      img.alt = 'Get Groundwire on Google Play';
+      img.width = 135;
+      img.height = 40;
+      link.textContent = '';
+      link.appendChild(img);
+    }
+
+    const note = document.getElementById('mobile-dl-note');
+    if (note) {
+      note.textContent = 'Available on the Apple App Store and Google Play.';
+    }
+  }
+  initGooglePlayBadge();
+
+  /* =========================================================================
      0. LIVE AVAILABILITY PILL HYDRATION (graceful static fallback)
      ========================================================================= */
   async function hydrateStatusPill() {

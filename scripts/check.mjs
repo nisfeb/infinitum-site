@@ -24,6 +24,8 @@ const requiredFiles = [
   'assets/calendar-desktop.png',
   'assets/lattice-desktop.png',
   'assets/mail-desktop.png',
+  'assets/badge-app-store.svg',
+  'assets/badge-google-play.svg',
 ];
 for (const f of requiredFiles) {
   assert(existsSync(join(pub, f)), `Missing required file: public/${f}`);
@@ -70,7 +72,9 @@ const assetsDir = join(pub, 'assets');
 if (existsSync(assetsDir)) {
   for (const file of readdirSync(assetsDir).filter((f) => f.endsWith('.svg'))) {
     const svg = readFileSync(join(assetsDir, file), 'utf8');
+    assert(/<svg\b[^>]*\bviewBox="[^"]+"/i.test(svg), `Invalid SVG or missing viewBox in public/assets/${file}`);
     assert(!/<script/i.test(svg), `Script tag found in public/assets/${file}`);
+    assert(!/<style\b/i.test(svg), `Style tag found in public/assets/${file}`);
     assert(!/\son[a-z]+\s*=/i.test(svg), `Inline event handler found in public/assets/${file}`);
     assert(!/\sstyle\s*=/i.test(svg), `Inline style attribute found in public/assets/${file}`);
   }
@@ -125,6 +129,10 @@ assert(html.includes('id="downloads"'), 'Missing #downloads section');
 assert(
   html.includes('https://apps.apple.com/app/id6789777641'),
   'Missing Apple App Store download link',
+);
+assert(
+  html.includes('src="/assets/badge-app-store.svg"'),
+  'Missing official Apple App Store badge artwork reference',
 );
 assert(
   html.includes('data-download-platform="android"') && html.includes('Android APK'),
@@ -194,8 +202,11 @@ for (const [name, pageHtml] of [
 
 // 7. Basic CSS & JS sanity
 assert(css.length > 500, 'public/styles.css appears unexpectedly small');
+assert(css.includes('@keyframes bg-gradient-wave'), 'public/styles.css missing animated background gradient keyframes');
+assert(css.includes('prefers-reduced-motion: reduce'), 'public/styles.css missing reduced-motion fallback');
 assert(js.includes('hydrateStatusPill'), 'public/app.js missing status pill hydration');
 assert(js.includes('initProductShowcase'), 'public/app.js missing product showcase controller');
+assert(js.includes('initGooglePlayBadge'), 'public/app.js missing Google Play badge activation helper');
 
 if (failures.length > 0) {
   console.error('Site validation failed:');
