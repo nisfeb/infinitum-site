@@ -59,19 +59,33 @@ test('CSS locks .price-grid to 3 equal columns on desktop and only stacks on mob
     '.price-grid must not use auto-fit/auto-fill which can wrap the third card on desktop',
   );
 
-  // Must NOT collapse .price-grid at the 980px tablet/small-desktop breakpoint
+  // Must NOT change .price-grid column count at the 980px tablet/small-desktop breakpoint
   const bp980 = stylesCss.match(/@media\s*\(max-width:\s*980px\)\s*\{([\s\S]*?)\n\}/);
   assert.ok(bp980, 'Expected 980px responsive media query');
-  assert.doesNotMatch(bp980[1], /\.price-grid/, '.price-grid should remain 3 columns above 760px desktop widths');
+  assert.doesNotMatch(
+    bp980[1],
+    /\.price-grid\s*\{[^}]*grid-template-columns/,
+    '.price-grid must remain 3 columns above 760px desktop widths',
+  );
 
-  // Stacks cleanly at mobile breakpoint
+  // Stacks cleanly at mobile breakpoint and puts featured Annual card first
   const bp760 = stylesCss.match(/@media\s*\(max-width:\s*760px\)\s*\{([\s\S]*?)\n\}/);
   assert.ok(bp760, 'Expected 760px responsive media query');
   assert.match(bp760[1], /\.price-grid\s*\{\s*grid-template-columns:\s*1fr;/);
+  assert.match(bp760[1], /\.price-card\.featured\s*\{\s*order:\s*-1;/);
+
+  // Comparison table wrapper has keyboard focus style and featured hover highlight
+  assert.match(stylesCss, /\.compare-wrap:focus-visible/);
+  assert.match(stylesCss, /\.compare-table tbody tr:hover td\.col-featured/);
 });
 
 test('feature comparison table has concise row labels on the left and checkmarks or blanks across all 3 plans', () => {
   const pricing = extractSection(indexHtml, 'pricing');
+  assert.match(
+    pricing,
+    /<div class="compare-wrap" tabindex="0" role="region" aria-label="[^"]+">/,
+    'Scrollable .compare-wrap must be keyboard-focusable with region role and aria-label',
+  );
   const tableMatch = pricing.match(/<table class="compare-table">([\s\S]*?)<\/table>/);
   assert.ok(tableMatch, 'Expected .compare-table inside #pricing');
   const table = tableMatch[1];
@@ -80,10 +94,12 @@ test('feature comparison table has concise row labels on the left and checkmarks
 
   const theadMatch = table.match(/<thead>([\s\S]*?)<\/thead>/);
   assert.ok(theadMatch, 'Comparison table needs <thead>');
-  const colHeaders = [...theadMatch[1].matchAll(/<th\b[^>]*scope="col"[^>]*>([\s\S]*?)<\/th>/g)].map((m) =>
-    stripTags(m[1]),
-  );
-  assert.equal(colHeaders.length, 4, `Expected 4 column headers (label + 3 plans), got ${colHeaders.length}`);
+  const colHeadersRaw = [...theadMatch[1].matchAll(/<th\b[^>]*scope="col"[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1]);
+  assert.equal(colHeadersRaw.length, 4, `Expected 4 column headers (label + 3 plans), got ${colHeadersRaw.length}`);
+  for (const raw of colHeadersRaw.slice(1)) {
+    assert.match(raw, /\s<span class="compare-col-price">/, 'Column header must include space before price span');
+  }
+  const colHeaders = colHeadersRaw.map(stripTags);
   assert.match(colHeaders[1], /Monthly/i);
   assert.match(colHeaders[2], /Quarterly/i);
   assert.match(colHeaders[3], /Annual/i);
@@ -141,8 +157,13 @@ test('all $15 identity setup fee references are removed and 7-day free trial is 
   ]) {
     assert.doesNotMatch(
       pageHtml,
-      /\$15\b|\$39\b|one-time identity|setup fee|Save \$15/i,
+      /\$15(?:\.00)?\b|\$39(?:\.00)?\b|one-time identity|identity fee|setup fee|Save \$15/i,
       `Unexpected $15 setup fee reference in public/${name}`,
+    );
+    assert.doesNotMatch(
+      pageHtml,
+      /before day 7/i,
+      `Inconsistent "before day 7" deadline wording in public/${name} (use "before your 7-day trial ends")`,
     );
   }
 
@@ -150,13 +171,17 @@ test('all $15 identity setup fee references are removed and 7-day free trial is 
   assert.match(pricing, /class="trial-badge"/, 'Pricing section should highlight the 7-day free trial badge');
   assert.match(pricing, /7-Day Free Trial/i);
   assert.match(pricing, /\$0\s+due\s+today/i);
+  assert.match(pricing, /renew automatically/i, 'Pricing intro should disclose automatic renewal');
+  assert.match(pricing, /non-refundable/i, 'Pricing intro should disclose post-trial non-refundable policy');
 
   // Hero CTA and Step 1 highlight the 7-day free trial
   assert.match(indexHtml, /<a class="btn btn-amber"[^>]*>Start 7-Day Free Trial<\/a>/);
   assert.match(indexHtml, /Start your 7-day free trial/i);
 
-  // Terms page lists 7-day free trial and all 3 plans
+  // Terms page lists updated effective date, 7-day free trial, trial cancellation, and all 3 plans
+  assert.match(termsHtml, /Effective Date:\s*December 18, 2026/);
   assert.match(termsHtml, /7-Day Free Trial/);
+  assert.match(termsHtml, /cancel during your 7-day free trial/i);
   assert.match(termsHtml, /Monthly Hosting:.*\$10\/month/);
   assert.match(termsHtml, /Quarterly Hosting:.*\$24\/quarter/);
   assert.match(termsHtml, /Annual Hosting:.*\$96\/year/);

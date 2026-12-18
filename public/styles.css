@@ -1227,6 +1227,10 @@ section.alt {
   border-radius: 10px;
   overflow-x: auto;
 }
+.compare-wrap:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
 .compare-table {
   width: 100%;
   border-collapse: collapse;
@@ -1280,6 +1284,9 @@ section.alt {
 .compare-table .col-featured {
   background: rgba(245, 158, 11, 0.05);
 }
+.compare-table tbody tr:hover td.col-featured {
+  background: rgba(245, 158, 11, 0.10);
+}
 .compare-table thead th.col-featured {
   background: rgba(245, 158, 11, 0.10);
   color: var(--amber-bright);
@@ -1293,9 +1300,6 @@ section.alt {
 }
 .chk-ico.chk-amber {
   color: var(--amber-bright);
-}
-.compare-blank {
-  color: transparent;
 }
 
 /* Circle Invites Callout */
@@ -1378,6 +1382,10 @@ footer {
   .arch-grid, .cipher-grid, .downloads-grid { grid-template-columns: 1fr; }
   .downloads-head { flex-direction: column; align-items: flex-start; }
   .topo-viewport { height: 300px; }
+  .price-grid { gap: 14px; }
+  .price-card { padding: 22px 16px; }
+  .price-amount { font-size: 1.75rem; }
+  .price-card .btn { font-size: 0.74rem; padding: 11px 10px; }
   .circle-banner { flex-direction: column; align-items: flex-start; }
 }
 
@@ -1385,6 +1393,7 @@ footer {
   .win-status { display: none; }
   .preview-strip { grid-template-columns: 1fr; }
   .price-grid { grid-template-columns: 1fr; }
+  .price-card.featured { order: -1; }
   .compare-table th,
   .compare-table td { padding: 11px 10px; }
   .compare-table tbody th { font-size: 0.84rem; }

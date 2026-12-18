@@ -69,7 +69,7 @@ for (const [name, pageHtml] of [
   assert(!/\burbit\b/i.test(urbitScope), `Unexpected "urbit" term outside #faq in public/${name}`);
   assert(!pageHtml.includes('&mdash;') && !pageHtml.includes('—'), `Em-dash found in public/${name}`);
   assert(
-    !/\$15\b|\$39\b|one-time identity|setup fee|Save \$15/i.test(pageHtml),
+    !/\$15(?:\.00)?\b|\$39(?:\.00)?\b|one-time identity|identity fee|setup fee|Save \$15/i.test(pageHtml),
     `Stale $15 identity setup fee reference found in public/${name}`,
   );
 }
