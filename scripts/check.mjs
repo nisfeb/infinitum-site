@@ -25,6 +25,8 @@ const requiredFiles = [
   'assets/avatar-katie.svg',
   'assets/avatar-tyler.svg',
   'assets/avatar-jake.svg',
+  'assets/badge-app-store.svg',
+  'assets/badge-google-play.svg',
 ];
 for (const f of requiredFiles) {
   assert(existsSync(join(pub, f)), `Missing required file: public/${f}`);
@@ -84,7 +86,9 @@ const assetsDir = join(pub, 'assets');
 if (existsSync(assetsDir)) {
   for (const file of readdirSync(assetsDir).filter((f) => f.endsWith('.svg'))) {
     const svg = readFileSync(join(assetsDir, file), 'utf8');
+    assert(/<svg\b[^>]*\bviewBox="[^"]+"/i.test(svg), `Invalid SVG or missing viewBox in public/assets/${file}`);
     assert(!/<script/i.test(svg), `Script tag found in public/assets/${file}`);
+    assert(!/<style\b/i.test(svg), `Style tag found in public/assets/${file}`);
     assert(!/\son[a-z]+\s*=/i.test(svg), `Inline event handler found in public/assets/${file}`);
     assert(!/\sstyle\s*=/i.test(svg), `Inline style attribute found in public/assets/${file}`);
   }
@@ -170,6 +174,10 @@ assert(
   'Missing Apple App Store download link',
 );
 assert(
+  html.includes('src="/assets/badge-app-store.svg"'),
+  'Missing official Apple App Store badge artwork reference',
+);
+assert(
   html.includes('data-download-platform="android"') && html.includes('Android APK'),
   'Missing Android APK download badge',
 );
@@ -237,8 +245,27 @@ for (const [name, pageHtml] of [
 
 // 7. Basic CSS & JS sanity
 assert(css.length > 500, 'public/styles.css appears unexpectedly small');
+assert(css.includes('@keyframes bg-gradient-wave'), 'public/styles.css missing animated background gradient keyframes');
+assert(css.includes('prefers-reduced-motion: reduce'), 'public/styles.css missing reduced-motion fallback');
 assert(js.includes('hydrateStatusPill'), 'public/app.js missing status pill hydration');
 assert(js.includes('initProductShowcase'), 'public/app.js missing product showcase controller');
+assert(js.includes('initGooglePlayBadge'), 'public/app.js missing Google Play badge activation helper');
+
+const playUrlMatch = js.match(/const GOOGLE_PLAY_URL = '([^']*)';/);
+assert(playUrlMatch, 'public/app.js missing single-line GOOGLE_PLAY_URL constant');
+if (playUrlMatch && playUrlMatch[1]) {
+  let validPlayUrl = false;
+  try {
+    const u = new URL(playUrlMatch[1]);
+    validPlayUrl = u.protocol === 'https:' && u.hostname === 'play.google.com';
+  } catch {
+    validPlayUrl = false;
+  }
+  assert(
+    validPlayUrl,
+    `Invalid GOOGLE_PLAY_URL in public/app.js: "${playUrlMatch[1]}" (must be an https://play.google.com/... URL)`,
+  );
+}
 
 if (failures.length > 0) {
   console.error('Site validation failed:');

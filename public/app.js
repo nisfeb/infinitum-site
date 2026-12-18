@@ -32,6 +32,64 @@
   propagateAttribution();
 
   /* =========================================================================
+     0c. GOOGLE PLAY BADGE SWAP (ONE-LINE ACTIVATION AFTER APPROVAL)
+     Set GOOGLE_PLAY_URL to the approved Google Play listing URL to swap the
+     hero Android APK button to the official "Get it on Google Play" badge and
+     update the #downloads Android link.
+     ========================================================================= */
+  const GOOGLE_PLAY_URL = '';
+
+  function initGooglePlayBadge() {
+    const url = GOOGLE_PLAY_URL.trim();
+    if (!url) return;
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch {
+      console.warn('Ignoring invalid GOOGLE_PLAY_URL:', url);
+      return;
+    }
+    if (parsed.protocol !== 'https:' || parsed.hostname !== 'play.google.com') {
+      console.warn('Ignoring non-Google-Play GOOGLE_PLAY_URL:', url);
+      return;
+    }
+
+    const links = document.querySelectorAll('a[data-download-platform="android"]');
+    for (const link of links) {
+      link.href = parsed.toString();
+      link.removeAttribute('title');
+      if (link.getAttribute('data-store-badge-slot') === 'google-play') {
+        link.className = 'store-badge-official';
+        link.removeAttribute('aria-label');
+        const img = document.createElement('img');
+        img.className = 'store-badge-art';
+        img.src = '/assets/badge-google-play.svg';
+        img.alt = 'Get Groundwire on Google Play';
+        img.width = 135;
+        img.height = 40;
+        link.textContent = '';
+        link.appendChild(img);
+      } else {
+        link.setAttribute('aria-label', 'Get Groundwire for Android on Google Play');
+        const label = link.querySelector ? link.querySelector('.platform-pill-name') : null;
+        if (label) label.textContent = 'Android (Google Play)';
+      }
+    }
+
+    const note = document.getElementById('mobile-dl-note');
+    if (note) {
+      note.textContent = 'Available on the App Store and Google Play.';
+    }
+
+    const trademarks = document.getElementById('store-trademarks');
+    if (trademarks && !trademarks.textContent.includes('Google Play')) {
+      trademarks.textContent =
+        'Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries. Android, Google Play, and the Google Play logo are trademarks of Google LLC.';
+    }
+  }
+  initGooglePlayBadge();
+
+  /* =========================================================================
      0. LIVE AVAILABILITY PILL HYDRATION (only shown during wait or pause)
      ========================================================================= */
   async function hydrateStatusPill() {
