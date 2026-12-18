@@ -68,11 +68,11 @@ test('CSS locks .price-grid to 3 equal columns on desktop and only stacks on mob
     '.price-grid must remain 3 columns above 760px desktop widths',
   );
 
-  // Stacks cleanly at mobile breakpoint and puts featured Annual card first
+  // Stacks cleanly at mobile breakpoint while preserving DOM/focus order
   const bp760 = stylesCss.match(/@media\s*\(max-width:\s*760px\)\s*\{([\s\S]*?)\n\}/);
   assert.ok(bp760, 'Expected 760px responsive media query');
   assert.match(bp760[1], /\.price-grid\s*\{\s*grid-template-columns:\s*1fr;/);
-  assert.match(bp760[1], /\.price-card\.featured\s*\{\s*order:\s*-1;/);
+  assert.doesNotMatch(bp760[1], /order:\s*-1/, 'Keep visual order aligned with DOM/keyboard focus order on mobile');
 
   // Comparison table wrapper has keyboard focus style and featured hover highlight
   assert.match(stylesCss, /\.compare-wrap:focus-visible/);

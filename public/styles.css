@@ -66,6 +66,7 @@ code, .mono { font-family: var(--mono); }
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
@@ -1393,7 +1394,7 @@ footer {
   .win-status { display: none; }
   .preview-strip { grid-template-columns: 1fr; }
   .price-grid { grid-template-columns: 1fr; }
-  .price-card.featured { order: -1; }
+  .compare-table thead th,
   .compare-table th,
   .compare-table td { padding: 11px 10px; }
   .compare-table tbody th { font-size: 0.84rem; }
