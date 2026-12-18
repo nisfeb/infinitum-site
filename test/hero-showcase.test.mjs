@@ -599,6 +599,22 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     return batch.length;
   };
 
+  const winListeners = new Map();
+  const winObj = {
+    location: { search },
+    matchMedia: () => mediaQuery,
+    addEventListener: (type, fn) => {
+      if (!winListeners.has(type)) winListeners.set(type, []);
+      winListeners.get(type).push(fn);
+    },
+    dispatchEvent: (ev) => {
+      for (const fn of winListeners.get(ev.type) || []) fn(ev);
+    },
+    innerWidth: 1440,
+    innerHeight: 900,
+    devicePixelRatio: 1,
+  };
+
   const sandbox = {
     URL,
     URLSearchParams,
@@ -617,14 +633,7 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     performance: { now: clock.now },
     requestAnimationFrame,
     fetch: () => Promise.resolve({ ok: false }),
-    window: {
-      location: { search },
-      matchMedia: () => mediaQuery,
-      addEventListener: () => {},
-      innerWidth: 1440,
-      innerHeight: 900,
-      devicePixelRatio: 1,
-    },
+    window: winObj,
     document: docObj,
   };
 
@@ -634,6 +643,8 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     clock,
     rafQueue,
     flushRaf,
+    winObj,
+    coreCanvas: coreGl.canvas,
     getHeroGlDraws: heroGl.getDraws,
     getCoreGlDraws: coreGl.getDraws,
     getCipherGlDraws: cipherGl.getDraws,
@@ -678,6 +689,10 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     },
     setInView(val) {
       const cb = intersectionByTarget.get(showcaseRoot);
+      if (cb) cb([{ isIntersecting: val }]);
+    },
+    setCoreInView(val) {
+      const cb = intersectionByTarget.get(coreGl.canvas);
       if (cb) cb([{ isIntersecting: val }]);
     },
     setReducedMotion(val) {
@@ -882,7 +897,7 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   assert.ok(h.getCoreGlDraws() > coreBeforePause, 'Off-screen #core-gl diagram must draw a still frame when paused');
   assert.ok(h.getCipherGlDraws() > cipherBeforePause, 'Off-screen #cipher-gl must draw a still frame when paused');
 
-  // Verify topology cycle stays frozen on redraw while paused, and Replay redraws cleanly
+  // Verify topology cycle stays frozen on redraw while paused, and Replay, resize, and drag each redraw cleanly
   const fillWhilePaused = h.topoFill.style.width;
   const coreBeforePausedReplay = h.getCoreGlDraws();
   h.clock.advance(500);
@@ -892,6 +907,18 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   assert.equal(h.topoFill.style.width, '0.0%', 'Paused cycle must not advance after Replay');
   assert.equal(fillWhilePaused, '0.0%', 'Paused cycle must not advance on initial paused frame');
 
+  const coreBeforeResize = h.getCoreGlDraws();
+  h.winObj.dispatchEvent({ type: 'resize' });
+  h.flushRaf();
+  assert.ok(h.getCoreGlDraws() > coreBeforeResize, 'Resizing window while paused must redraw #core-gl');
+
+  const coreBeforeDrag = h.getCoreGlDraws();
+  h.coreCanvas.dispatchEvent({ type: 'pointerdown', clientX: 100, clientY: 100 });
+  h.winObj.dispatchEvent({ type: 'pointermove', clientX: 140, clientY: 110 });
+  h.winObj.dispatchEvent({ type: 'pointerup' });
+  h.flushRaf();
+  assert.ok(h.getCoreGlDraws() > coreBeforeDrag, 'Dragging #core-gl while paused must redraw it');
+
   h.pauseBtn.click();
   assert.equal(h.showcaseRoot.classList.contains('is-paused'), false);
   assert.equal(h.bodyEl.classList.contains('animations-paused'), false);
@@ -899,6 +926,17 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   assert.equal(h.pauseLabel.textContent, 'Pause');
   assert.equal(h.clock.intervals.size, 2);
   assert.ok(h.rafQueue.length > 0, 'WebGL rAF should resume when user clicks Play animations');
+
+  // Verify normal-mode Replay resets cycle progression back to 0.0%
+  h.setCoreInView(true);
+  h.clock.advance(40);
+  h.flushRaf();
+  h.clock.advance(40);
+  h.flushRaf();
+  assert.notEqual(h.topoFill.style.width, '0.0%', 'Topology cycle should advance when visible and unpaused');
+  h.topoReplay.click();
+  h.flushRaf();
+  assert.equal(h.topoFill.style.width, '0.0%', 'Clicking Replay in normal mode must reset topology cycle to 0.0%');
 
   // 7. Switching prefers-reduced-motion on stops loops and WebGL rAF; switching back off restarts both
   assert.ok(h.flushRaf() > 0, 'Initial WebGL rAF frame should run');

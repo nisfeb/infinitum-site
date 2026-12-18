@@ -878,6 +878,7 @@
         pointer.dragY += (e.clientY - pointer.lastY) * 0.008;
         pointer.lastX = e.clientX;
         pointer.lastY = e.clientY;
+        scheduleFrame();
       },
       { passive: true },
     );
@@ -1408,5 +1409,6 @@
   motionStateListeners.push(() => {
     scheduleFrame();
   });
+  window.addEventListener('resize', scheduleFrame, { passive: true });
   scheduleFrame();
 })();
