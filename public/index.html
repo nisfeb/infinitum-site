@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Infinitum Systems - Personal Virtual Machines</title>
+  <title>Infinitum Systems &middot; Personal Virtual Machines</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="description" content="Private chat, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -116,7 +116,7 @@
                   <div class="win-title">Talon &middot; Chat &amp; Calls</div>
                   <div class="win-status">
                     <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span>my-server.infinitum.systems</span>
+                    <span>my-vm.infinitum.systems</span>
                   </div>
                 </div>
                 <div class="shot-frame">
@@ -264,7 +264,7 @@
               </div>
               <div class="arch-point">
                 <strong>Every device</strong>
-                <span>iOS, Android, desktop, or browser, 24/7.</span>
+                <span>Phone, desktop, or browser. Always online.</span>
               </div>
               <div class="arch-point">
                 <strong>Peer-to-peer</strong>
@@ -285,7 +285,7 @@
               </div>
             </div>
             <div class="topo-viewport">
-              <canvas id="core-gl" aria-label="Animated transition from siloed platforms to your unified personal virtual machine"></canvas>
+              <canvas id="core-gl" role="img" aria-label="Animated transition from siloed platforms to your unified personal virtual machine"></canvas>
               <div class="topo-labels" id="topo-labels" aria-hidden="true"></div>
             </div>
             <div class="topo-caption">
@@ -318,14 +318,14 @@
             <p>Download your archive and 12-word recovery key anytime to self-host.</p>
           </div>
           <div class="story-card">
-            <h3>Always backed up</h3>
+            <h3>Always on</h3>
             <p>Dedicated HTTPS address, automatic updates, and nightly encrypted backups.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="alt">
+    <section id="deploy" class="alt">
       <div class="container">
         <div class="downloads-panel" id="downloads">
           <div class="downloads-head">
@@ -392,8 +392,8 @@
                 </a>
               </div>
               <p class="dl-note">
-                Local notes sync:
-                <a class="inline-link" href="https://github.com/nisfeb/lattice/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="lattice-desktop">Lattice desktop</a>.
+                Sync notes locally with the
+                <a class="inline-link" href="https://github.com/nisfeb/lattice/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="lattice-desktop">Lattice desktop app</a>.
               </p>
             </div>
           </div>
@@ -406,12 +406,12 @@
         <div class="sec-head center">
           <div class="eyebrow">Pricing</div>
           <h2>A personal virtual machine, hosting included</h2>
-          <p>Export your VM anytime. All payments are final because signup mints a Bitcoin identity.</p>
+          <p>Pay by card. Export your VM anytime. All payments are final because signup mints a Bitcoin identity.</p>
         </div>
         <div class="price-grid">
           <div class="price-card featured">
             <div>
-              <span class="price-tag">Save $15</span>
+              <span class="price-tag">No setup fee</span>
               <h3 class="price-name">Annual</h3>
               <div class="price-amount">$96 <span>/ year</span></div>
               <p class="price-sub">$8/mo billed annually.</p>
@@ -426,7 +426,7 @@
 
           <div class="price-card">
             <div>
-              <span class="price-tag cyan">Quarterly</span>
+              <span class="price-tag cyan">Flexible</span>
               <h3 class="price-name">Quarterly</h3>
               <div class="price-amount">$24 <span>/ quarter</span></div>
               <p class="price-sub">$39 today ($15 identity setup + 3 months), then $24/quarter.</p>
@@ -460,7 +460,7 @@
         <div class="faq-grid">
           <div class="faq-item">
             <h3>Can I export and self-host later?</h3>
-            <p>Yes. Download your archive and 12-word Bitcoin recovery key from the Member Portal anytime to run at home or on another VPS.</p>
+            <p>Yes. Download your archive and 12-word Bitcoin recovery key from the Member Portal anytime to run at home or on any VPS.</p>
           </div>
           <div class="faq-item">
             <h3>Is this regular email like Gmail?</h3>
@@ -472,7 +472,7 @@
           </div>
           <div class="faq-item">
             <h3>What runs under the hood?</h3>
-            <p>The open-source Groundwire runtime with identity anchored on Bitcoin Taproot, plus open-source apps (Groundwire/Talon, Lattice, Auspex, and Calendar).</p>
+            <p>The open-source Groundwire runtime with identity anchored on Bitcoin Taproot, plus open-source apps (Groundwire/Talon, Lattice, Auspex, and Calendar). Each VM runs in an isolated Linux container on dedicated bare-metal hosts.</p>
           </div>
           <div class="faq-item">
             <h3>What happens if I cancel?</h3>
