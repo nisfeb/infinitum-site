@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Mike avatar">
+  <defs>
+    <linearGradient id="bg-mike" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#0f233c"/>
+    </linearGradient>
+    <clipPath id="clip-mike">
+      <circle cx="32" cy="32" r="32"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-mike)">
+    <rect width="64" height="64" fill="url(#bg-mike)"/>
+    <circle cx="52" cy="14" r="10" fill="#38bdf8" opacity="0.16"/>
+    <!-- Flannel shoulders -->
+    <path d="M10 66 C12 50 21 46 32 46 C43 46 52 50 54 66 Z" fill="#b45309"/>
+    <path d="M25 47 L32 56 L39 47" fill="none" stroke="#fef3c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="20" y1="54" x2="44" y2="54" stroke="#78350f" stroke-width="2" opacity="0.6"/>
+    <!-- Neck & head -->
+    <rect x="27" y="40" width="10" height="9" rx="4" fill="#e6b08a"/>
+    <ellipse cx="32" cy="30" rx="13" ry="14" fill="#f1c29b"/>
+    <!-- Ears -->
+    <circle cx="19" cy="31" r="3" fill="#e6b08a"/>
+    <circle cx="45" cy="31" r="3" fill="#e6b08a"/>
+    <!-- Light beard / jawline warmth -->
+    <path d="M20 33 C20 42 26 45 32 45 C38 45 44 42 44 33 C42 38 38 41 32 41 C26 41 22 38 20 33 Z" fill="#92542d" opacity="0.35"/>
+    <!-- Knit beanie -->
+    <path d="M18 25 C18 14 24 10 32 10 C40 10 46 14 46 25 Z" fill="#0ea5e9"/>
+    <rect x="17" y="21" width="30" height="6" rx="3" fill="#0284c7"/>
+    <line x1="23" y1="21" x2="23" y2="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.65"/>
+    <line x1="29" y1="21" x2="29" y2="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.65"/>
+    <line x1="35" y1="21" x2="35" y2="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.65"/>
+    <line x1="41" y1="21" x2="41" y2="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.65"/>
+    <!-- Eyes & smile -->
+    <circle cx="27" cy="31" r="1.8" fill="#1e293b"/>
+    <circle cx="37" cy="31" r="1.8" fill="#1e293b"/>
+    <path d="M27.5 37 Q32 40.5 36.5 37" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
