@@ -21,7 +21,6 @@ function getButtonAccessibleName(buttonHtml) {
   if (ariaLabel) return ariaLabel.trim();
 
   const inner = buttonHtml.replace(/^<button\b[^>]*>/i, '').replace(/<\/button>$/i, '');
-  // Replace role="img" elements with their aria-label, strip aria-hidden elements
   const withImgLabels = inner
     .replace(/<([a-z0-9-]+)\b[^>]*\baria-hidden="true"[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<([a-z0-9-]+)\b[^>]*\brole="img"[^>]*\baria-label="([^"]+)"[^>]*>[\s\S]*?<\/\1>/gi, ' $2 ');
@@ -35,6 +34,7 @@ test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), Priva
 
   assert.ok(heroRegion.includes('id="product-showcase"'), 'Hero should include #product-showcase');
   assert.ok(heroRegion.includes('class="phone-frame"'), 'Hero should include overlapping mobile phone frame');
+  assert.ok(heroRegion.includes('data-showcase-pause'), 'Hero showcase should include a Pause animations control');
 
   // Mail showcase tab/panel/preview card must be replaced by AI
   assert.ok(!heroRegion.includes('data-showcase-tab="mail"'), 'Mail tab must be replaced by AI');
@@ -48,6 +48,7 @@ test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), Priva
   }
 
   // Always-visible preview strip covers Calendar, Lattice, Private AI, and Bitcoin
+  let bitcoinPreviewHtml = '';
   for (const preview of ['calendar', 'lattice', 'ai', 'bitcoin']) {
     const btnMatch = heroRegion.match(
       new RegExp(`<button\\b[^>]*data-showcase-target="${preview}"[^>]*>([\\s\\S]*?)<\\/button>`),
@@ -61,15 +62,20 @@ test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), Priva
       !/<div\b/i.test(btnMatch[1]),
       `Preview card button for ${preview} must only contain phrasing content (no <div> children)`,
     );
+    if (preview === 'bitcoin') bitcoinPreviewHtml = btnMatch[0];
   }
+
+  // Bitcoin preview card specifically notes USDC as upcoming/soon
+  assert.match(bitcoinPreviewHtml, /USDC[\s\S]*?(?:Upcoming|Soon)/i, 'Bitcoin preview card must note USDC as upcoming');
 
   // Lattice Notes <-> ODF rich-text mode controls
   assert.ok(heroRegion.includes('data-lattice-mode="notes"'), 'Lattice should include Notes mode');
   assert.ok(heroRegion.includes('data-lattice-mode="odf"'), 'Lattice should include ODF rich-text mode');
   assert.ok(heroRegion.includes('OpenDocument'), 'Lattice ODF view should highlight OpenDocument format');
 
-  // Bitcoin showcase & preview card note USDC as upcoming
-  assert.match(heroRegion, /USDC[\s\S]*?(?:Upcoming|Soon)/i, 'Bitcoin showcase should note USDC as upcoming');
+  // Popping reaction inside animated incoming message is decorative (non-focusable <span>, not <button>)
+  assert.match(heroRegion, /<span\b[^>]*data-chat-react-pop[^>]*>/, 'Popping chat reaction must be a non-focusable <span>');
+  assert.doesNotMatch(heroRegion, /<button\b[^>]*data-chat-react-pop[^>]*>/, 'Popping chat reaction must not be a focusable <button>');
 
   // Topology / decentralization WebGL canvases must NOT be in the above-the-fold hero
   assert.ok(!heroRegion.includes('id="core-gl"'), '#core-gl topology canvas must not be in above-the-fold hero');
@@ -77,23 +83,24 @@ test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), Priva
   assert.ok(!heroRegion.includes('class="topo-stage"'), '.topo-stage must be moved below the fold');
 });
 
-test('product mockups use realistic American personas, fun avatars, and natural emoji reactions', () => {
+test('all public HTML pages are free of placeholder names and showcase uses American personas, fun avatars, and emoji reactions', () => {
+  const htmlFiles = readdirSync(pub).filter((f) => f.endsWith('.html'));
+  for (const file of htmlFiles) {
+    const content = readFileSync(join(pub, file), 'utf8');
+    for (const placeholder of ['Priya', 'Maya', 'Elena', 'Marcus', 'Asia/Tokyo']) {
+      assert.ok(!content.includes(placeholder), `public/${file} must not contain placeholder "${placeholder}"`);
+    }
+  }
+
   const showcaseStart = indexHtml.indexOf('<div class="showcase" id="product-showcase">');
   const capStart = indexHtml.indexOf('<section id="capabilities">');
   assert.ok(showcaseStart > 0 && capStart > showcaseStart, 'Expected #product-showcase before #capabilities');
   const showcaseHtml = indexHtml.slice(showcaseStart, capStart);
 
-  // Generic AI placeholder names must be gone
-  for (const placeholder of ['Priya', 'Maya', 'Elena', 'Marcus', 'Asia/Tokyo']) {
-    assert.ok(!showcaseHtml.includes(placeholder), `Showcase must not contain placeholder "${placeholder}"`);
-  }
-
-  // Normal American personas present
   for (const name of ['Mike', 'Sarah', 'Dan', 'Katie']) {
     assert.ok(showcaseHtml.includes(name), `Showcase should include realistic persona "${name}"`);
   }
 
-  // Custom avatar assets referenced and valid CSP-clean SVGs
   const expectedAvatars = [
     'assets/avatar-mike.svg',
     'assets/avatar-sarah.svg',
@@ -128,20 +135,34 @@ test('all buttons across index.html contain no <div> children and have descripti
   }
 });
 
-test('all referenced local assets across every public HTML page exist on disk', () => {
+test('all referenced local assets across HTML (href/src/srcset/content) and CSS url() exist on disk', () => {
   const htmlFiles = readdirSync(pub).filter((f) => f.endsWith('.html'));
   assert.ok(htmlFiles.length >= 3, `Expected at least 3 HTML pages in public/, found ${htmlFiles.length}`);
 
   for (const file of htmlFiles) {
     const content = readFileSync(join(pub, file), 'utf8');
-    for (const m of content.matchAll(/(?:href|src)="\/([^"#?]+)"/g)) {
+    for (const m of content.matchAll(/(?:href|src|srcset|content)="\/([^"#?\s,]+)"/g)) {
       const rel = m[1];
       assert.ok(existsSync(join(pub, rel)), `Broken local reference /${rel} in public/${file}`);
     }
+    for (const deletedPng of [
+      'talon-desktop.png',
+      'talon-mobile.png',
+      'calendar-desktop.png',
+      'lattice-desktop.png',
+      'mail-desktop.png',
+    ]) {
+      assert.ok(!content.includes(deletedPng), `Stale deleted PNG reference ${deletedPng} in public/${file}`);
+    }
+  }
+
+  for (const m of stylesCss.matchAll(/url\(['"]?\/([^)'"#?]+)['"]?\)/g)) {
+    const rel = m[1];
+    assert.ok(existsSync(join(pub, rel)), `Broken CSS url(/${rel}) in public/styles.css`);
   }
 });
 
-test('CSS defines bouncy mockup animations, zero-shift grid stacking, and reduced-motion safeguards', () => {
+test('CSS defines bouncy mockup animations, zero-shift stacking, pause support, and reduced-motion safeguards', () => {
   for (const keyframe of [
     '@keyframes panelFadeIn',
     '@keyframes eqBounce',
@@ -155,7 +176,8 @@ test('CSS defines bouncy mockup animations, zero-shift grid stacking, and reduce
   ]) {
     assert.ok(stylesCss.includes(keyframe), `Missing CSS animation ${keyframe}`);
   }
-  assert.ok(stylesCss.includes('grid-area: 1 / 1;'), 'Lattice views should stack in a shared grid cell to prevent layout shift');
+  assert.ok(stylesCss.includes('grid-area: 1 / 1;'), 'Lattice and AI views should stack in shared grid cells to prevent layout shift');
+  assert.ok(stylesCss.includes('#product-showcase.is-paused *'), 'CSS should pause animations when .is-paused is active');
   assert.ok(stylesCss.includes('@media (prefers-reduced-motion: reduce)'), 'Missing reduced-motion media query');
 });
 
@@ -306,7 +328,7 @@ function createFakeClock() {
   };
 }
 
-function createShowcaseHarness({ reducedMotion = false, search = '' } = {}) {
+function createShowcaseHarness({ reducedMotion = false, search = '', withIntersectionObserver = true } = {}) {
   const clock = createFakeClock();
   const views = ['talon', 'calendar', 'lattice', 'ai', 'bitcoin'];
   const tabs = views.map((v, idx) =>
@@ -328,6 +350,13 @@ function createShowcaseHarness({ reducedMotion = false, search = '' } = {}) {
     createMockElement('button', { class: 'preview-card', 'data-showcase-target': v }),
   );
 
+  const pauseLabel = createMockElement('span', { textContent: 'Pause' });
+  const pauseBtn = createMockElement('button', {
+    class: 'showcase-pause-btn',
+    'aria-pressed': 'false',
+    'aria-label': 'Pause preview animations',
+  });
+
   const reactCount = createMockElement('span', { class: 'react-ct', textContent: '4' });
   const reactPill = createMockElement(
     'button',
@@ -342,7 +371,7 @@ function createShowcaseHarness({ reducedMotion = false, search = '' } = {}) {
   ];
   const chatTyping = createMockElement('div');
   const chatIncoming = createMockElement('div', { class: 'is-visible' });
-  const chatReactPop = createMockElement('button', { class: 'is-popped' });
+  const chatReactPop = createMockElement('span', { class: 'is-popped' });
   const phoneLive = createMockElement('div', { class: 'is-visible' });
 
   const calReplay = createMockElement('button');
@@ -380,40 +409,36 @@ function createShowcaseHarness({ reducedMotion = false, search = '' } = {}) {
   const copyYear = createMockElement('span');
   const joinLink = createMockElement('a', { href: 'https://join.infinitum.systems/join?plan=annual_72' });
 
-  const showcaseRoot = {
-    querySelector: (sel) => {
-      const map = {
-        '[data-chat-typing]': chatTyping,
-        '[data-chat-incoming]': chatIncoming,
-        '[data-chat-react-pop]': chatReactPop,
-        '[data-phone-live]': phoneLive,
-        '[data-cal-replay]': calReplay,
-        '[data-cal-popover]': calPopover,
-        '[data-cal-new-event]': calNewEvent,
-        '[data-cal-toast]': calToast,
-        '[data-lattice-stage]': latticeStage,
-        '[data-lattice-status]': latticeStatus,
-        '[data-ai-question]': aiQuestion,
-        '[data-ai-answer]': aiAnswer,
-        '[data-ai-actions]': aiActions,
-        '[data-btc-live]': btcLive,
-      };
-      return map[sel] || null;
+  const showcaseRoot = createMockElement(
+    'div',
+    { id: 'product-showcase', class: 'showcase' },
+    {
+      '[data-showcase-tab]': tabs,
+      '[data-showcase-panel]': panels,
+      '[data-showcase-target]': previewCards,
+      '[data-showcase-pause]': [pauseBtn],
+      '[data-pause-label]': [pauseLabel],
+      '[data-react-pill]': [reactPill],
+      '[data-speaker]': speakers,
+      '[data-chat-typing]': [chatTyping],
+      '[data-chat-incoming]': [chatIncoming],
+      '[data-chat-react-pop]': [chatReactPop],
+      '[data-phone-live]': [phoneLive],
+      '[data-cal-replay]': [calReplay],
+      '[data-cal-popover]': [calPopover],
+      '[data-cal-new-event]': [calNewEvent],
+      '[data-cal-toast]': [calToast],
+      '[data-lattice-stage]': [latticeStage],
+      '[data-lattice-status]': [latticeStatus],
+      '[data-lattice-mode]': latticeBtns,
+      '[data-lattice-view]': latticeViews,
+      '[data-ai-question]': [aiQuestion],
+      '[data-ai-answer]': [aiAnswer],
+      '[data-ai-actions]': [aiActions],
+      '[data-ai-prompt]': aiPrompts,
+      '[data-btc-live]': [btcLive],
     },
-    querySelectorAll: (sel) => {
-      const map = {
-        '[data-showcase-tab]': tabs,
-        '[data-showcase-panel]': panels,
-        '[data-showcase-target]': previewCards,
-        '[data-react-pill]': [reactPill],
-        '[data-speaker]': speakers,
-        '[data-lattice-mode]': latticeBtns,
-        '[data-lattice-view]': latticeViews,
-        '[data-ai-prompt]': aiPrompts,
-      };
-      return map[sel] || [];
-    },
-  };
+  );
 
   const docListeners = new Map();
   const docObj = {
@@ -460,7 +485,7 @@ function createShowcaseHarness({ reducedMotion = false, search = '' } = {}) {
     String,
     Number,
     Array,
-    IntersectionObserver: MockIntersectionObserver,
+    ...(withIntersectionObserver ? { IntersectionObserver: MockIntersectionObserver } : {}),
     setTimeout: clock.setTimeout,
     clearTimeout: clock.clearTimeout,
     setInterval: clock.setInterval,
@@ -483,9 +508,12 @@ function createShowcaseHarness({ reducedMotion = false, search = '' } = {}) {
 
   return {
     clock,
+    showcaseRoot,
     tabs,
     panels,
     previewCards,
+    pauseBtn,
+    pauseLabel,
     reactPill,
     reactCount,
     callTimerEl,
@@ -524,7 +552,7 @@ function createShowcaseHarness({ reducedMotion = false, search = '' } = {}) {
   };
 }
 
-test('reduced motion shows resting states with zero looping timers and allows interactive controls', () => {
+test('reduced motion shows resting states with zero looping timers and allows interactive controls including calendar replay', () => {
   const h = createShowcaseHarness({ reducedMotion: true, search: '?ref=launch&utm_source=hero' });
 
   // Attribution forwarding preserved
@@ -539,6 +567,15 @@ test('reduced motion shows resting states with zero looping timers and allows in
   assert.equal(h.chatIncoming.classList.contains('is-visible'), true);
   assert.equal(h.chatReactPop.classList.contains('is-popped'), true);
   assert.equal(h.phoneLive.classList.contains('is-visible'), true);
+
+  // Clicking Calendar replay under reduced motion briefly flashes popover then rests
+  h.tabs[1].click();
+  h.calReplay.click();
+  assert.equal(h.calPopover.classList.contains('is-open'), true);
+  h.clock.advance(1100);
+  assert.equal(h.calPopover.classList.contains('is-open'), false);
+  assert.equal(h.calNewEvent.classList.contains('is-created'), true);
+  assert.equal(h.clock.timers.size, 0);
 
   // Clicking preview card for "ai" (index 2) activates AI tab (index 3) immediately with no timers
   h.previewCards[2].click();
@@ -593,11 +630,12 @@ test('reduced motion shows resting states with zero looping timers and allows in
   assert.equal(h.previewCards.some((c) => c.classList.contains('active')), false);
 });
 
-test('looping mockup animations advance cleanly, replay on click, and avoid duplicate timers across visibility/viewport changes', () => {
+test('looping animations, pause control, user takeover, visibility/viewport gating, and no-IntersectionObserver fallback work cleanly', () => {
   const h = createShowcaseHarness({ reducedMotion: false });
 
-  // 1. Chat & Calls loop: 2 intervals (call timer + speaker rotation), typing -> message -> reaction
+  // 1. Chat & Calls loop: 2 intervals (call timer + speaker rotation) + 1 cycle timer
   assert.equal(h.clock.intervals.size, 2);
+  assert.equal(h.clock.timers.size, 1);
   h.clock.advance(1000);
   assert.equal(h.callTimerEl.textContent, '12:09');
   assert.equal(h.chatTyping.classList.contains('is-visible'), true);
@@ -610,44 +648,54 @@ test('looping mockup animations advance cleanly, replay on click, and avoid dupl
   assert.equal(h.phoneLive.classList.contains('is-visible'), true);
   assert.equal(h.speakers[1].classList.contains('speaking'), true);
 
-  // Hiding then showing document resumes cleanly with zero duplicate intervals
+  // Clicking already-active tab does not reset or clear active animation state
+  h.tabs[0].click();
+  assert.equal(h.chatIncoming.classList.contains('is-visible'), true);
+  assert.equal(h.clock.intervals.size, 2);
+
+  // Hiding then showing document resumes cleanly with exact timer/interval counts
   h.setHidden(true);
   assert.equal(h.clock.timers.size, 0);
   assert.equal(h.clock.intervals.size, 0);
   h.setHidden(false);
   assert.equal(h.clock.intervals.size, 2);
+  assert.equal(h.clock.timers.size, 1);
 
-  // Scrolling showcase out of viewport pauses timers; scrolling back in resumes cleanly
+  // Scrolling out of viewport pauses timers; switching tabs while out of view starts zero timers
   h.setInView(false);
   assert.equal(h.clock.timers.size, 0);
   assert.equal(h.clock.intervals.size, 0);
-  h.setInView(true);
-  assert.equal(h.clock.intervals.size, 2);
-
-  // 2. Calendar loop + manual replay via [data-cal-replay]
   h.tabs[1].click();
+  assert.equal(h.clock.timers.size, 0);
+  assert.equal(h.clock.intervals.size, 0);
+
+  // Scrolling back into view starts Calendar loop
+  h.setInView(true);
   assert.equal(h.calPopover.classList.contains('is-open'), true);
-  assert.equal(h.calNewEvent.classList.contains('is-created'), false);
   h.clock.advance(2200);
   assert.equal(h.calPopover.classList.contains('is-open'), false);
   assert.equal(h.calNewEvent.classList.contains('is-created'), true);
   assert.equal(h.calToast.classList.contains('is-visible'), true);
 
-  // Clicking "+ New Event" immediately replays the creation sequence
+  // User clicking "+ New Event" replays once and stops autoplay (userTakeover)
   h.calReplay.click();
   assert.equal(h.calPopover.classList.contains('is-open'), true);
-  assert.equal(h.calNewEvent.classList.contains('is-created'), false);
   h.clock.advance(2200);
   assert.equal(h.calNewEvent.classList.contains('is-created'), true);
+  assert.equal(h.clock.timers.size, 0);
 
-  // 3. Lattice auto-switches from Markdown notes to ODF rich-text document
+  // 3. Lattice auto-switches from Notes to ODF, then stops autoplay once user clicks a mode
   h.tabs[2].click();
   assert.equal(h.latticeStage.getAttribute('data-mode'), 'notes');
   h.clock.advance(3300);
   assert.equal(h.latticeStage.getAttribute('data-mode'), 'odf');
-  assert.equal(h.latticeViews[1].classList.contains('is-active'), true);
+  h.latticeBtns[0].click();
+  assert.equal(h.latticeStage.getAttribute('data-mode'), 'notes');
+  assert.equal(h.clock.timers.size, 0);
+  h.clock.advance(10000);
+  assert.equal(h.latticeStage.getAttribute('data-mode'), 'notes');
 
-  // 4. AI streams words incrementally without leaking fired timer IDs, then reveals chips
+  // 4. AI streams words incrementally without leaking timer IDs (exactly 1 auto-advance timer left)
   h.tabs[3].click();
   assert.equal(h.aiAnswer.classList.contains('is-streaming'), true);
   assert.equal(h.aiActions.classList.contains('is-visible'), false);
@@ -655,7 +703,13 @@ test('looping mockup animations advance cleanly, replay on click, and avoid dupl
   assert.equal(h.aiAnswer.classList.contains('is-streaming'), false);
   assert.equal(h.aiActions.classList.contains('is-visible'), true);
   assert.match(h.aiAnswer.textContent, /Lake House roundup/);
-  assert.ok(h.clock.timers.size <= 1, `Expected fired AI streaming timers to be cleaned up, found ${h.clock.timers.size}`);
+  assert.equal(h.clock.timers.size, 1);
+
+  // Clicking an AI prompt chip streams that prompt and stops auto-advance
+  h.aiPrompts[2].click();
+  h.clock.advance(2500);
+  assert.match(h.aiQuestion.textContent, /calendar today/);
+  assert.equal(h.clock.timers.size, 0);
 
   // 5. Bitcoin incoming payment row animates in
   h.tabs[4].click();
@@ -663,10 +717,28 @@ test('looping mockup animations advance cleanly, replay on click, and avoid dupl
   h.clock.advance(400);
   assert.equal(h.btcLive.classList.contains('is-visible'), true);
 
-  // 6. Switching prefers-reduced-motion on mid-session immediately stops loops and shows resting state
+  // 6. Pause toggle button pauses all animations & timers and restores resting states, then resumes
   h.tabs[0].click();
-  h.setReducedMotion(true);
+  h.pauseBtn.click();
+  assert.equal(h.showcaseRoot.classList.contains('is-paused'), true);
+  assert.equal(h.pauseBtn.getAttribute('aria-pressed'), 'true');
+  assert.equal(h.pauseLabel.textContent, 'Play');
   assert.equal(h.clock.timers.size, 0);
   assert.equal(h.clock.intervals.size, 0);
   assert.equal(h.chatIncoming.classList.contains('is-visible'), true);
+
+  h.pauseBtn.click();
+  assert.equal(h.showcaseRoot.classList.contains('is-paused'), false);
+  assert.equal(h.pauseBtn.getAttribute('aria-pressed'), 'false');
+  assert.equal(h.pauseLabel.textContent, 'Pause');
+  assert.equal(h.clock.intervals.size, 2);
+
+  // 7. Switching prefers-reduced-motion on mid-session immediately stops loops
+  h.setReducedMotion(true);
+  assert.equal(h.clock.timers.size, 0);
+  assert.equal(h.clock.intervals.size, 0);
+
+  // 8. Works cleanly without IntersectionObserver present in environment
+  const fallback = createShowcaseHarness({ reducedMotion: false, withIntersectionObserver: false });
+  assert.equal(fallback.clock.intervals.size, 2);
 });

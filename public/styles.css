@@ -387,12 +387,57 @@ code, .mono { font-family: var(--mono); }
   max-width: 1112px;
   margin: 0 auto;
 }
+.showcase-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
 .showcase-tabs {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 16px;
+}
+.showcase-pause-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border);
+  background: rgba(8, 13, 23, 0.8);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+}
+.showcase-pause-btn:hover {
+  color: #f8fafc;
+  border-color: rgba(34, 211, 238, 0.45);
+}
+.showcase-pause-btn[aria-pressed="true"] {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--amber-bright);
+}
+.pause-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+.showcase-pause-btn[aria-pressed="true"] .pause-dot {
+  background: var(--amber-bright);
+}
+#product-showcase.is-paused * {
+  animation-play-state: paused !important;
 }
 .showcase-tab {
   appearance: none;
@@ -434,6 +479,7 @@ code, .mono { font-family: var(--mono); }
 }
 
 .showcase-tab:focus-visible,
+.showcase-pause-btn:focus-visible,
 .preview-card:focus-visible,
 .react-pill:focus-visible,
 .mock-cal-add:focus-visible,
@@ -781,16 +827,18 @@ code, .mono { font-family: var(--mono); }
 .mock-eq i {
   display: block;
   width: 3px;
-  height: 5px;
+  height: 14px;
   border-radius: 999px;
   background: var(--cyan);
+  transform-origin: bottom;
+  transform: scaleY(0.32);
 }
 .mock-vtile.speaking .mock-eq i:nth-child(1) { animation: eqBounce 0.75s ease-in-out infinite; }
 .mock-vtile.speaking .mock-eq i:nth-child(2) { animation: eqBounce 0.75s ease-in-out 0.18s infinite; }
 .mock-vtile.speaking .mock-eq i:nth-child(3) { animation: eqBounce 0.75s ease-in-out 0.34s infinite; }
 @keyframes eqBounce {
-  0%, 100% { height: 4px; }
-  50% { height: 14px; }
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
 }
 
 .mock-msg-feed {
@@ -1672,10 +1720,18 @@ code, .mono { font-family: var(--mono); }
   background: rgba(15, 23, 38, 0.92);
   border: 1px solid var(--ui-border);
   color: #e2e8f0;
-  min-height: 132px;
 }
+.ai-reply-box {
+  display: grid;
+}
+.ai-reply-sizer,
 .ai-reply-text {
+  grid-area: 1 / 1;
   margin: 0;
+}
+.ai-reply-sizer {
+  visibility: hidden;
+  pointer-events: none;
 }
 .ai-reply-text.is-streaming::after {
   content: "";
@@ -1856,6 +1912,10 @@ code, .mono { font-family: var(--mono); }
   background: rgba(34, 211, 238, 0.16);
   color: var(--cyan);
 }
+.asset-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 .asset-info strong {
   display: block;
   font-size: 0.82rem;
@@ -1904,6 +1964,10 @@ code, .mono { font-family: var(--mono); }
 .btc-tx-live.is-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+.btc-tx-info {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 .btc-tx-info strong {
   display: block;

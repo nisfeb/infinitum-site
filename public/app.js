@@ -88,8 +88,12 @@
 
     const activeTimers = new Set();
     const activeIntervals = new Set();
+    const userTookOver = new Set();
+    const pauseBtn = root.querySelector('[data-showcase-pause]');
+    const pauseLabel = root.querySelector('[data-pause-label]');
     let currentView = tabs[0].getAttribute('data-showcase-tab') || 'talon';
     let inView = true;
+    let paused = false;
 
     function schedule(fn, ms) {
       const id = setTimeout(() => {
@@ -115,6 +119,10 @@
         clearInterval(id);
       }
       activeIntervals.clear();
+    }
+
+    function isAnimationSuppressed() {
+      return prefersReduced || paused;
     }
 
     // Interactive emoji reactions inside Chat
@@ -160,7 +168,7 @@
     }
 
     function startChatLoop() {
-      if (prefersReduced) {
+      if (isAnimationSuppressed()) {
         setChatRestingState();
         return;
       }
@@ -230,18 +238,20 @@
         if (calToastEl) calToastEl.classList.add('is-visible');
       }, 2150);
 
-      if (loopAfter && !prefersReduced) {
+      if (loopAfter && !isAnimationSuppressed()) {
         schedule(() => runCalendarCycle(true), 6200);
       }
     }
 
     if (calReplayBtn) {
       calReplayBtn.addEventListener('click', () => {
+        userTookOver.add('calendar');
         clearPanelTimers();
-        if (prefersReduced) {
-          setCalendarRestingState();
+        if (isAnimationSuppressed()) {
+          if (calPopoverEl) calPopoverEl.classList.add('is-open');
+          schedule(() => setCalendarRestingState(), 1100);
         } else {
-          runCalendarCycle(true);
+          runCalendarCycle(false);
         }
       });
     }
@@ -271,7 +281,7 @@
     }
 
     function scheduleLatticeCycle(delayMs) {
-      if (prefersReduced) return;
+      if (isAnimationSuppressed() || userTookOver.has('lattice')) return;
       schedule(() => {
         setLatticeMode(latticeMode === 'notes' ? 'odf' : 'notes');
         scheduleLatticeCycle(4400);
@@ -282,10 +292,10 @@
       btn.addEventListener('click', () => {
         const nextMode = btn.getAttribute('data-lattice-mode');
         if (!nextMode) return;
+        userTookOver.add('lattice');
         setLatticeMode(nextMode);
-        if (currentView === 'lattice' && !document.hidden && inView) {
+        if (currentView === 'lattice') {
           clearPanelTimers();
-          scheduleLatticeCycle(8000);
         }
       });
     }
@@ -295,7 +305,7 @@
       {
         question: 'Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.',
         answer:
-          'Here is your Lake House roundup from #weekend-plans: Mike is bringing ribs and propane by 4 PM Friday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.',
+          'Here is your Lake House roundup from #weekend-plans: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.',
         chips: ['\u2713 Drafted Calendar: Sat 6:30 PM', '\u2713 Linked Lake Packing.md'],
       },
       {
@@ -332,7 +342,7 @@
         if (scenario.chips[i]) aiActionChips[i].textContent = scenario.chips[i];
       }
 
-      if (prefersReduced || !aiAnswerEl) {
+      if (isAnimationSuppressed() || !aiAnswerEl) {
         if (aiAnswerEl) {
           aiAnswerEl.classList.remove('is-streaming');
           aiAnswerEl.textContent = scenario.answer;
@@ -355,7 +365,7 @@
         } else {
           aiAnswerEl.classList.remove('is-streaming');
           if (aiActionsEl) aiActionsEl.classList.add('is-visible');
-          if (autoAdvanceDelay > 0) {
+          if (autoAdvanceDelay > 0 && !userTookOver.has('ai')) {
             schedule(() => runAiScenario(aiScenarioIdx + 1, 4400), autoAdvanceDelay);
           }
         }
@@ -367,8 +377,9 @@
       chip.addEventListener('click', () => {
         const idx = Number(chip.getAttribute('data-ai-prompt'));
         if (Number.isNaN(idx)) return;
+        userTookOver.add('ai');
         clearPanelTimers();
-        runAiScenario(idx, prefersReduced ? 0 : 9000);
+        runAiScenario(idx, 0);
       });
     }
 
@@ -376,7 +387,7 @@
     const btcLiveEl = root.querySelector('[data-btc-live]');
     function startBitcoinLoop() {
       if (!btcLiveEl) return;
-      if (prefersReduced) {
+      if (isAnimationSuppressed()) {
         btcLiveEl.classList.add('is-visible');
         return;
       }
@@ -388,25 +399,57 @@
       pulseTx();
     }
 
+    function setAllRestingStates() {
+      setChatRestingState();
+      setCalendarRestingState();
+      setLatticeMode(latticeMode);
+      const scenario = AI_SCENARIOS[aiScenarioIdx];
+      if (aiAnswerEl) {
+        aiAnswerEl.classList.remove('is-streaming');
+        aiAnswerEl.textContent = scenario.answer;
+      }
+      if (aiActionsEl) aiActionsEl.classList.add('is-visible');
+      if (btcLiveEl) btcLiveEl.classList.add('is-visible');
+    }
+
     function startActivePanel(view) {
       clearPanelTimers();
+      if (isAnimationSuppressed()) {
+        setAllRestingStates();
+        return;
+      }
       if (document.hidden || !inView) return;
       if (view === 'talon') {
         startChatLoop();
       } else if (view === 'calendar') {
-        if (prefersReduced) setCalendarRestingState();
+        if (userTookOver.has('calendar')) setCalendarRestingState();
         else runCalendarCycle(true);
       } else if (view === 'lattice') {
         setLatticeMode(latticeMode);
         scheduleLatticeCycle(3200);
       } else if (view === 'ai') {
-        runAiScenario(aiScenarioIdx, prefersReduced ? 0 : 4400);
+        runAiScenario(aiScenarioIdx, userTookOver.has('ai') ? 0 : 4400);
       } else if (view === 'bitcoin') {
         startBitcoinLoop();
       }
     }
 
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', () => {
+        paused = !paused;
+        root.classList.toggle('is-paused', paused);
+        pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        pauseBtn.setAttribute(
+          'aria-label',
+          paused ? 'Resume preview animations' : 'Pause preview animations',
+        );
+        if (pauseLabel) pauseLabel.textContent = paused ? 'Play' : 'Pause';
+        startActivePanel(currentView);
+      });
+    }
+
     function activate(view, moveFocus) {
+      if (view === currentView && !moveFocus) return;
       currentView = view;
       for (const tab of tabs) {
         const isMatch = tab.getAttribute('data-showcase-tab') === view;
@@ -490,11 +533,16 @@
       });
     }
 
-    if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
-      reducedMotionQuery.addEventListener('change', (e) => {
-        prefersReduced = Boolean(e.matches);
-        startActivePanel(currentView);
-      });
+    function onReducedMotionChange(e) {
+      prefersReduced = Boolean(e.matches);
+      startActivePanel(currentView);
+    }
+    if (reducedMotionQuery) {
+      if (typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', onReducedMotionChange);
+      } else if (typeof reducedMotionQuery.addListener === 'function') {
+        reducedMotionQuery.addListener(onReducedMotionChange);
+      }
     }
 
     startActivePanel(currentView);
