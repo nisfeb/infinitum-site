@@ -45,7 +45,6 @@
     }
 
     function showPill(message) {
-      pill.className = 'hud-pill hud-warn';
       pill.hidden = false;
       textEl.textContent = message;
     }
@@ -66,21 +65,8 @@
       });
       if (!res.ok) return;
       const data = await res.json();
-      const rawWait =
-        data && typeof data.waitMinutes === 'number'
-          ? data.waitMinutes
-          : data && typeof data.estimatedWaitMinutes === 'number'
-            ? data.estimatedWaitMinutes
-            : null;
-      const hasExplicitWait = rawWait !== null && Number.isFinite(rawWait);
       if (data && data.signupsPaused === true) {
         showPill('Signups temporarily paused');
-      } else if (hasExplicitWait) {
-        if (rawWait > 0) {
-          showPill(`Current wait: ~${Math.ceil(rawWait)} min setup`);
-        } else {
-          hidePill();
-        }
       } else if (data && data.instantReady === false) {
         showPill('High demand (~15 min setup)');
       } else {
@@ -450,11 +436,11 @@
     const siloX = [-1.62, -0.54, 0.54, 1.62];
 
     const nodes = [
-      { id: 'server', labelSilo: '', labelOrb: 'Your Server', clsSilo: 'core', clsOrb: 'core', silo: [0, 0, 0], orb: [0, 0, 0], role: 'core' },
+      { id: 'server', labelSilo: '', labelOrb: 'Your VM', clsSilo: 'core', clsOrb: 'core', silo: [0, 0, 0], orb: [0, 0, 0], role: 'core' },
       { id: 'chat', labelSilo: 'Chat Cloud', labelOrb: 'Chat', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[0], 0.56, 0], orb: [-0.88, 0.42, 0.36], role: 'mod' },
       { id: 'mail', labelSilo: 'Mail Cloud', labelOrb: 'Mail & Cal', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[1], 0.56, 0], orb: [0.88, 0.44, -0.34], role: 'mod' },
       { id: 'notes', labelSilo: 'Docs Cloud', labelOrb: 'Notes & Web', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[2], 0.56, 0], orb: [-0.82, -0.44, -0.42], role: 'mod' },
-      { id: 'media', labelSilo: 'Cloud Drive', labelOrb: 'Media & Apps', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[3], 0.56, 0], orb: [0.84, -0.44, 0.38], role: 'mod' },
+      { id: 'media', labelSilo: 'Cloud Drive', labelOrb: 'Photos & Files', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[3], 0.56, 0], orb: [0.84, -0.44, 0.38], role: 'mod' },
       { id: 'app1', labelSilo: 'Chat App', labelOrb: 'Phone', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[0], -0.56, 0], orb: [0.0, 1.26, 0.42], role: 'edge' },
       { id: 'app2', labelSilo: 'Mail App', labelOrb: 'Browser', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[1], -0.56, 0], orb: [-1.42, -0.04, 0.48], role: 'edge' },
       { id: 'app3', labelSilo: 'Notes App', labelOrb: 'Friends', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[2], -0.56, 0], orb: [1.44, 0.06, 0.36], role: 'edge' },

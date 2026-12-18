@@ -170,9 +170,9 @@ code, .mono { font-family: var(--mono); }
   letter-spacing: 0.02em;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(16, 185, 129, 0.38);
-  background: rgba(16, 185, 129, 0.09);
-  color: #6ee7b7;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--amber-bright);
   margin-bottom: 14px;
 }
 .hud-pill[hidden] {
@@ -182,18 +182,9 @@ code, .mono { font-family: var(--mono); }
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--emerald);
-  box-shadow: 0 0 10px var(--emerald);
-  animation: blink 2.2s infinite ease-in-out;
-}
-.hud-pill.hud-warn {
-  border-color: rgba(245, 158, 11, 0.45);
-  background: rgba(245, 158, 11, 0.1);
-  color: var(--amber-bright);
-}
-.hud-pill.hud-warn .pulse {
   background: var(--amber);
   box-shadow: 0 0 10px var(--amber);
+  animation: blink 2.2s infinite ease-in-out;
 }
 @keyframes blink {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -931,7 +922,6 @@ section.alt {
 
 /* Cross-Platform Downloads Panel */
 .downloads-panel {
-  margin-top: 0;
   padding: 32px 30px;
   border-radius: 10px;
   border: 1px solid var(--line-bright);
@@ -1109,7 +1099,7 @@ section.alt {
   color: #cbd5e1;
 }
 .price-list li::before {
-  content: ">";
+  content: "\2713";
   font-family: var(--mono);
   color: var(--cyan);
   font-weight: 700;

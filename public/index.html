@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Infinitum Systems - Personal Cloud Servers</title>
+  <title>Infinitum Systems - Personal Virtual Machines</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="description" content="Private chat, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,10 +34,12 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-intro">
-          <span class="hud-pill hud-warn" id="status-pill" data-status-url="https://join.infinitum.systems/api/public-status" role="status" hidden>
-            <span class="pulse" aria-hidden="true"></span>
-            <span id="status-pill-text"></span>
-          </span>
+          <div class="status-slot" role="status">
+            <span class="hud-pill" id="status-pill" data-status-url="https://join.infinitum.systems/api/public-status" hidden>
+              <span class="pulse" aria-hidden="true"></span>
+              <span id="status-pill-text"></span>
+            </span>
+          </div>
           <h1>Your digital life, <span class="glow">under your control.</span></h1>
           <p class="hero-lead">Private chat, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine.</p>
           <div class="cta-row">
@@ -79,7 +81,7 @@
             </div>
           </div>
           <div class="hero-meta">
-            <span><svg class="meta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ready in ~60 seconds</span>
+            <span><svg class="meta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Automatic setup</span>
             <span><svg class="meta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>iOS, Android &amp; desktop</span>
             <span><svg class="meta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Export anytime</span>
           </div>
@@ -222,7 +224,7 @@
       <div class="container">
         <div class="sec-head">
           <div class="eyebrow">Apps</div>
-          <h2>What&rsquo;s included.</h2>
+          <h2>What&rsquo;s included</h2>
           <p>Private by default, shareable with your group.</p>
         </div>
         <div class="apps-grid">
@@ -253,7 +255,7 @@
         <div class="arch-grid">
           <div class="arch-copy">
             <div class="eyebrow">How it works</div>
-            <h2>One VM instead of four clouds.</h2>
+            <h2>One VM instead of four clouds</h2>
             <p>Your apps run on a single always-on virtual machine.</p>
             <div class="arch-points">
               <div class="arch-point">
@@ -266,7 +268,7 @@
               </div>
               <div class="arch-point">
                 <strong>Peer-to-peer</strong>
-                <span>Connect directly to friends&rsquo; virtual machines.</span>
+                <span>Connect directly to friends&rsquo; VMs.</span>
               </div>
             </div>
           </div>
@@ -303,7 +305,7 @@
       <div class="container">
         <div class="sec-head">
           <div class="eyebrow">Portability</div>
-          <h2>Managed hosting. Export anytime.</h2>
+          <h2>Managed hosting, full portability</h2>
           <p>We run the infrastructure. You keep your identity and data.</p>
         </div>
         <div class="story-grid">
@@ -403,8 +405,8 @@
       <div class="container">
         <div class="sec-head center">
           <div class="eyebrow">Pricing</div>
-          <h2>A personal virtual machine, hosting included.</h2>
-          <p>Export your VM anytime. Payments are non-refundable once your Bitcoin identity is minted.</p>
+          <h2>A personal virtual machine, hosting included</h2>
+          <p>Export your VM anytime. All payments are final because signup mints a Bitcoin identity.</p>
         </div>
         <div class="price-grid">
           <div class="price-card featured">
@@ -429,8 +431,9 @@
               <div class="price-amount">$24 <span>/ quarter</span></div>
               <p class="price-sub">$39 today ($15 identity setup + 3 months), then $24/quarter.</p>
               <ul class="price-list">
-                <li>Everything in Annual, billed quarterly</li>
-                <li>Cancel renewal or export anytime</li>
+                <li>Always-on personal VM with all apps</li>
+                <li>$15 one-time identity setup at signup</li>
+                <li>Nightly encrypted backups &amp; export anytime</li>
               </ul>
             </div>
             <a class="btn btn-cyan btn-block" href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup">Start Quarterly Plan</a>
@@ -461,19 +464,19 @@
           </div>
           <div class="faq-item">
             <h3>Is this regular email like Gmail?</h3>
-            <p>No. Included mail is direct peer-to-peer messaging between servers, not SMTP email. Keep your usual email for external accounts.</p>
+            <p>No. Included mail is direct peer-to-peer messaging between personal VMs, not SMTP email. Keep your usual email for external accounts.</p>
           </div>
           <div class="faq-item">
             <h3>How private is managed hosting?</h3>
-            <p>We run no ads or trackers and never sell data. Because we host your virtual machine, it is not zero-knowledge from us. Export and self-host anytime for full hardware custody.</p>
+            <p>We run no ads or trackers and never sell data. Because we host your virtual machine on our infrastructure, it is not zero-knowledge from us. Export and self-host anytime for full hardware custody.</p>
           </div>
           <div class="faq-item">
             <h3>What runs under the hood?</h3>
-            <p>The open-source Groundwire runtime with identity anchored on Bitcoin Taproot, plus open-source apps (Talon, Lattice, Auspex, and Calendar).</p>
+            <p>The open-source Groundwire runtime with identity anchored on Bitcoin Taproot, plus open-source apps (Groundwire/Talon, Lattice, Auspex, and Calendar).</p>
           </div>
           <div class="faq-item">
             <h3>What happens if I cancel?</h3>
-            <p>Payments are non-refundable because signup mints an on-chain Bitcoin identity. Cancel renewal anytime. After your paid period and a 7-day grace window, we keep your encrypted archive for 90 days.</p>
+            <p>All payments are final because signup mints an on-chain Bitcoin identity. Cancel renewal anytime. After your paid period and a 7-day grace window, we keep your encrypted archive for 90 days.</p>
           </div>
         </div>
       </div>

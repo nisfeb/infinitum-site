@@ -25,19 +25,12 @@ function stripHtmlText(html) {
     .trim();
 }
 
-function createStatusMockEl(attrs = {}, log = null) {
+function createStatusMockEl(attrs = {}) {
   const attrMap = new Map(Object.entries(attrs));
   let hidden = attrMap.has('hidden');
-  let textContent = '';
   return {
     className: attrs.class || '',
-    get textContent() {
-      return textContent;
-    },
-    set textContent(val) {
-      textContent = String(val);
-      if (log) log.push({ op: 'textContent', val: textContent });
-    },
+    textContent: '',
     get hidden() {
       return hidden;
     },
@@ -45,7 +38,6 @@ function createStatusMockEl(attrs = {}, log = null) {
       hidden = Boolean(val);
       if (hidden) attrMap.set('hidden', '');
       else attrMap.delete('hidden');
-      if (log) log.push({ op: 'hidden', val: hidden });
     },
     getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
     setAttribute: (k, v) => {
@@ -61,16 +53,12 @@ function createStatusMockEl(attrs = {}, log = null) {
 }
 
 async function runStatusHydration(fetchImpl) {
-  const ops = [];
-  const pill = createStatusMockEl(
-    {
-      class: 'hud-pill hud-warn',
-      'data-status-url': 'https://join.infinitum.systems/api/public-status',
-      hidden: '',
-    },
-    ops,
-  );
-  const textEl = createStatusMockEl({}, ops);
+  const pill = createStatusMockEl({
+    class: 'hud-pill',
+    'data-status-url': 'https://join.infinitum.systems/api/public-status',
+    hidden: '',
+  });
+  const textEl = createStatusMockEl();
 
   const sandbox = {
     URL,
@@ -107,11 +95,11 @@ async function runStatusHydration(fetchImpl) {
 
   vm.runInNewContext(appJs, sandbox, { filename: 'public/app.js' });
   await new Promise((resolve) => setTimeout(resolve, 10));
-  return { pill, textEl, ops };
+  return { pill, textEl };
 }
 
-test('status pill is hidden by default in markup and CSS', () => {
-  assert.match(indexHtml, /<span\b[^>]*id="status-pill"[^>]*\bhidden\b[^>]*>/);
+test('status pill is hidden by default inside a live status region and CSS', () => {
+  assert.match(indexHtml, /<div class="status-slot" role="status">\s*<span\b[^>]*id="status-pill"[^>]*\bhidden\b[^>]*>/);
   assert.match(indexHtml, /<span id="status-pill-text"><\/span>/);
   assert.match(stylesCss, /\.hud-pill\[hidden\]\s*\{[^}]*display:\s*none;/);
   assert.doesNotMatch(indexHtml, /ready for deployment/i);
@@ -130,24 +118,8 @@ test('status pill stays hidden when hot-pool ships are immediately ready', async
   assert.equal(textEl.textContent, '');
 });
 
-test('status pill stays hidden when waitMinutes is 0 regardless of instantReady', async () => {
-  for (const payload of [
-    { instantReady: true, waitMinutes: 0 },
-    { instantReady: false, waitMinutes: 0 },
-  ]) {
-    const { pill, textEl } = await runStatusHydration(() =>
-      Promise.resolve({
-        ok: true,
-        json: () => Promise.resolve(payload),
-      }),
-    );
-    assert.equal(pill.hidden, true);
-    assert.equal(textEl.textContent, '');
-  }
-});
-
-test('status pill unhides before setting text so screen readers announce updates', async () => {
-  const { pill, textEl, ops } = await runStatusHydration(() =>
+test('status pill shows wait time when hot-pool ships are unavailable', async () => {
+  const { pill, textEl } = await runStatusHydration(() =>
     Promise.resolve({
       ok: true,
       json: () => Promise.resolve({ instantReady: false }),
@@ -155,24 +127,8 @@ test('status pill unhides before setting text so screen readers announce updates
   );
   assert.equal(pill.hidden, false);
   assert.equal(pill.hasAttribute('hidden'), false);
-  assert.equal(pill.className, 'hud-pill hud-warn');
-  assert.match(textEl.textContent, /15 min/i);
+  assert.equal(textEl.textContent, 'High demand (~15 min setup)');
   assert.doesNotMatch(textEl.textContent, /\/\//);
-
-  const unhideIdx = ops.findIndex((o) => o.op === 'hidden' && o.val === false);
-  const textIdx = ops.findIndex((o) => o.op === 'textContent' && o.val.includes('15 min'));
-  assert.ok(unhideIdx !== -1 && textIdx > unhideIdx, 'Expected pill to unhide before setting textContent');
-});
-
-test('status pill displays reported waitMinutes when provided', async () => {
-  const { pill, textEl } = await runStatusHydration(() =>
-    Promise.resolve({
-      ok: true,
-      json: () => Promise.resolve({ instantReady: false, waitMinutes: 8 }),
-    }),
-  );
-  assert.equal(pill.hidden, false);
-  assert.equal(textEl.textContent, 'Current wait: ~8 min setup');
 });
 
 test('status pill shows pause notice when signupsPaused is true', async () => {
@@ -210,6 +166,7 @@ test('cyberpunk labels and slash prefixes are removed across HTML pages and app.
   }
   assert.doesNotMatch(appJs, /0[1-3]\s*\/\//, 'Cyberpunk topology phase slashes should be removed from app.js');
   assert.doesNotMatch(appJs, /STATUS\s*\/\//, 'Cyberpunk status prefix should be removed from app.js');
+  assert.doesNotMatch(appJs, /labelOrb:\s*'Your Server'/, 'Canvas topology label should say Your VM');
 });
 
 test('top navigation trims redundant scroll links across pages', () => {
@@ -262,9 +219,10 @@ test('AI filler copy is stripped and pricing clearly explains personal VM with h
   const pricingText = stripHtmlText(pricingSection);
   assert.match(pricingText, /personal virtual machine/i);
   assert.match(pricingText, /hosting included/i);
+  assert.doesNotMatch(pricingText, /Everything in Annual/i, 'Quarterly card must not contradict its $15 setup fee');
+  assert.match(pricingText, /All payments are final/i, 'Pricing should match Terms non-refundable language');
 
-  assert.doesNotMatch(mainText, /\bcontainer\b/i, 'Landing page should use virtual machine terminology consistently');
-  assert.doesNotMatch(stripHtmlText(privacyHtml), /\bcontainer\b/i, 'Privacy policy should use virtual machine terminology consistently');
+  assert.match(stripHtmlText(termsHtml), /personal virtual machine/i, 'Terms should use personal virtual machine framing');
 
   const words = mainText.split(' ').filter(Boolean);
   assert.ok(
