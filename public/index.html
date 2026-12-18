@@ -88,131 +88,636 @@
         </div>
 
         <div class="showcase" id="product-showcase">
-          <div class="showcase-tabs" role="tablist" aria-label="Included apps">
-            <button class="showcase-tab active" type="button" role="tab" id="tab-talon" aria-selected="true" aria-controls="panel-talon" data-showcase-tab="talon">
-              <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h7A2.5 2.5 0 0 1 16 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3H6.5A2.5 2.5 0 0 1 4 10.5v-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              <span>Talon Chat</span>
-            </button>
-            <button class="showcase-tab" type="button" role="tab" id="tab-calendar" aria-selected="false" aria-controls="panel-calendar" tabindex="-1" data-showcase-tab="calendar">
-              <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-              <span>Calendar</span>
-            </button>
-            <button class="showcase-tab" type="button" role="tab" id="tab-lattice" aria-selected="false" aria-controls="panel-lattice" tabindex="-1" data-showcase-tab="lattice">
-              <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h6l3 3v10.5A1.5 1.5 0 0 1 13 18H5.5A1.5 1.5 0 0 1 4 16.5v-12A1.5 1.5 0 0 1 5.5 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9.5h5M7.5 12.5h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              <span>Lattice Docs</span>
-            </button>
-            <button class="showcase-tab" type="button" role="tab" id="tab-mail" aria-selected="false" aria-controls="panel-mail" tabindex="-1" data-showcase-tab="mail">
-              <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6l6.5 4.8L16.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Mail</span>
+          <div class="showcase-controls">
+            <div class="showcase-tabs" role="tablist" aria-label="Included apps">
+              <button class="showcase-tab active" type="button" role="tab" id="tab-talon" aria-selected="true" aria-controls="panel-talon" data-showcase-tab="talon">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h7A2.5 2.5 0 0 1 16 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3H6.5A2.5 2.5 0 0 1 4 10.5v-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span>Chat &amp; Calls</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-calendar" aria-selected="false" aria-controls="panel-calendar" tabindex="-1" data-showcase-tab="calendar">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Calendar</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-lattice" aria-selected="false" aria-controls="panel-lattice" tabindex="-1" data-showcase-tab="lattice">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h6l3 3v10.5A1.5 1.5 0 0 1 13 18H5.5A1.5 1.5 0 0 1 4 16.5v-12A1.5 1.5 0 0 1 5.5 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9.5h5M7.5 12.5h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Lattice Docs</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" tabindex="-1" data-showcase-tab="ai">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c.9 4.2 3.3 6.6 7.5 7.5-4.2.9-6.6 3.3-7.5 7.5-.9-4.2-3.3-6.6-7.5-7.5 4.2-.9 6.6-3.3 7.5-7.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                <span>Private AI</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-bitcoin" aria-selected="false" aria-controls="panel-bitcoin" tabindex="-1" data-showcase-tab="bitcoin">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 6.5h2.7a1.7 1.7 0 0 1 0 3.4H8.4m0 0h3.1a1.8 1.8 0 0 1 0 3.6H8.4m0-7v7M9.7 5.2v1.3m0 7v1.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Bitcoin</span>
+              </button>
+            </div>
+            <button class="showcase-pause-btn" type="button" aria-label="Pause animations" data-showcase-pause>
+              <span class="pause-dot" aria-hidden="true"></span>
+              <span data-pause-label>Pause</span>
             </button>
           </div>
 
           <div class="showcase-stage">
-            <!-- PANEL 1: TALON (DESKTOP + MOBILE) -->
+            <!-- PANEL 1: CHAT & VIDEO CALLS (DESKTOP + MOBILE) -->
             <div class="showcase-panel has-mobile active" id="panel-talon" role="tabpanel" aria-labelledby="tab-talon" data-showcase-panel="talon">
               <div class="app-window">
                 <div class="win-bar">
                   <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="win-title">Talon &middot; Chat &amp; Calls</div>
+                  <div class="win-title">Groundwire Chat &middot; Lake House Crew</div>
                   <div class="win-status">
                     <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span>my-vm.infinitum.systems</span>
+                    <span>mike.infinitum.systems</span>
                   </div>
                 </div>
-                <div class="shot-frame">
-                  <img class="app-shot" src="/assets/talon-desktop.png" alt="Talon desktop app showing group channels, direct messages, and calls" width="2720" height="1600" />
+
+                <div class="mock-chat-shell">
+                  <div class="mock-sidebar">
+                    <div class="mock-group-head">
+                      <span class="mock-group-title">Lake House Crew</span>
+                      <span class="mock-online-pill">4 online</span>
+                    </div>
+                    <div class="mock-sb-label">Channels</div>
+                    <div class="mock-sb-item active"><span class="mock-hash">#</span> weekend-plans</div>
+                    <div class="mock-sb-item"><span class="mock-hash">#</span> dinner-menu</div>
+                    <div class="mock-sb-item"><span class="mock-hash">#</span> boat-photos</div>
+
+                    <div class="mock-sb-label">Live Call</div>
+                    <div class="mock-call-pill">
+                      <span class="live-dot" aria-hidden="true"></span>
+                      <span>Friday Hangout</span>
+                      <span class="mock-count">3</span>
+                    </div>
+
+                    <div class="mock-sb-label">Direct Messages</div>
+                    <div class="mock-dm-row">
+                      <img class="mock-dm-av" src="/assets/avatar-sarah.svg" alt="" width="22" height="22" />
+                      <span>Sarah</span>
+                      <span class="presence-dot on" aria-hidden="true"></span>
+                    </div>
+                    <div class="mock-dm-row">
+                      <img class="mock-dm-av" src="/assets/avatar-dan.svg" alt="" width="22" height="22" />
+                      <span>Dan</span>
+                      <span class="presence-dot on" aria-hidden="true"></span>
+                    </div>
+                    <div class="mock-dm-row">
+                      <img class="mock-dm-av" src="/assets/avatar-katie.svg" alt="" width="22" height="22" />
+                      <span>Katie</span>
+                      <span class="presence-dot on" aria-hidden="true"></span>
+                    </div>
+                    <div class="mock-dm-row">
+                      <img class="mock-dm-av" src="/assets/avatar-tyler.svg" alt="" width="22" height="22" />
+                      <span>Tyler</span>
+                      <span class="presence-dot" aria-hidden="true"></span>
+                    </div>
+                  </div>
+
+                  <div class="mock-chat-main">
+                    <!-- Active Call / Video Bar -->
+                    <div class="mock-call-bar" data-call-bar>
+                      <div class="mock-call-head">
+                        <div class="mock-call-meta">
+                          <span class="live-dot" aria-hidden="true"></span>
+                          <strong>Friday Hangout</strong>
+                          <span class="mock-call-timer" id="mock-call-timer">12:08</span>
+                          <span class="mock-tag cyan">HD Video</span>
+                        </div>
+                        <div class="mock-call-ctrls" aria-hidden="true">
+                          <span class="mock-ctrl">Mic</span>
+                          <span class="mock-ctrl">Cam</span>
+                          <span class="mock-ctrl end">Leave</span>
+                        </div>
+                      </div>
+                      <div class="mock-video-strip">
+                        <div class="mock-vtile speaking" data-speaker="0">
+                          <img class="mock-vtile-av" src="/assets/avatar-sarah.svg" alt="" width="40" height="40" />
+                          <span class="mock-vtile-name">Sarah</span>
+                          <span class="mock-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="mock-vtile" data-speaker="1">
+                          <img class="mock-vtile-av" src="/assets/avatar-mike.svg" alt="" width="40" height="40" />
+                          <span class="mock-vtile-name">Mike</span>
+                          <span class="mock-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="mock-vtile" data-speaker="2">
+                          <img class="mock-vtile-av" src="/assets/avatar-dan.svg" alt="" width="40" height="40" />
+                          <span class="mock-vtile-name">Dan</span>
+                          <span class="mock-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Chat Feed -->
+                    <div class="mock-msg-feed" data-chat-feed>
+                      <div class="mock-msg">
+                        <img class="mock-av" src="/assets/avatar-mike.svg" alt="" width="34" height="34" />
+                        <div class="mock-msg-body">
+                          <div class="mock-msg-meta"><strong>Mike</strong><span>6:42 PM</span></div>
+                          <p>Grabbed ribs and propane at Costco. Heading up to the lake by 4 tomorrow.</p>
+                          <div class="mock-reacts">
+                            <button class="react-pill active" type="button" aria-pressed="true" data-react-pill>
+                              <span class="react-em" role="img" aria-label="fire">&#x1F525;</span>
+                              <span class="react-ct">4</span>
+                            </button>
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="raising hands">&#x1F64C;</span>
+                              <span class="react-ct">2</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="mock-msg">
+                        <img class="mock-av" src="/assets/avatar-sarah.svg" alt="" width="34" height="34" />
+                        <div class="mock-msg-body">
+                          <div class="mock-msg-meta"><strong>Sarah</strong><span>6:44 PM</span></div>
+                          <p>Bringing peach cobbler and the big cooler. Anyone have extra lawn chairs?</p>
+                          <div class="mock-reacts">
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="peach">&#x1F351;</span>
+                              <span class="react-ct">3</span>
+                            </button>
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="laughing">&#x1F602;</span>
+                              <span class="react-ct">1</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="mock-msg">
+                        <img class="mock-av" src="/assets/avatar-dan.svg" alt="" width="34" height="34" />
+                        <div class="mock-msg-body">
+                          <div class="mock-msg-meta"><strong>Dan</strong><span>6:46 PM</span></div>
+                          <p>Got 4 chairs in the truck plus the cornhole boards. We are set.</p>
+                          <div class="mock-reacts">
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="bullseye">&#x1F3AF;</span>
+                              <span class="react-ct">3</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Animated live typing + arriving message slot -->
+                      <div class="mock-live-slot" data-chat-live-slot>
+                        <div class="mock-typing" data-chat-typing aria-hidden="true">
+                          <img class="mock-av-xs" src="/assets/avatar-katie.svg" alt="" width="20" height="20" />
+                          <span>Katie is typing</span>
+                          <span class="typing-dots"><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="mock-msg mock-msg-incoming is-visible" data-chat-incoming>
+                          <img class="mock-av" src="/assets/avatar-katie.svg" alt="" width="34" height="34" />
+                          <div class="mock-msg-body">
+                            <div class="mock-msg-meta"><strong>Katie</strong><span>Just now</span></div>
+                            <p>Just hopped in the call! Dropping the dock code in Lattice too.</p>
+                            <div class="mock-reacts">
+                              <span class="react-pill react-pop is-popped" data-chat-react-pop>
+                                <span class="react-em" role="img" aria-label="party popper">&#x1F389;</span>
+                                <span class="react-ct">2</span>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div class="phone-frame" aria-label="Talon mobile app screenshot">
+              <!-- Overlapping Mobile Phone Frame -->
+              <div class="phone-frame" role="group" aria-label="Groundwire mobile chat preview">
                 <div class="phone-notch" aria-hidden="true"></div>
-                <div class="phone-screen">
-                  <img class="phone-shot" src="/assets/talon-mobile.png" alt="Talon mobile app showing a private direct message conversation" width="780" height="1560" />
+                <div class="phone-screen phone-live">
+                  <div class="phone-status" aria-hidden="true">
+                    <span>9:41</span>
+                    <span class="phone-sig">5G</span>
+                  </div>
+                  <div class="phone-head">
+                    <img class="phone-av" src="/assets/avatar-katie.svg" alt="" width="28" height="28" />
+                    <div class="phone-peer">
+                      <span class="phone-name">Katie</span>
+                      <span class="phone-sub">Online now</span>
+                    </div>
+                    <svg class="phone-call-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3.5h2.6l1.2 3.3-1.6 1.2a9 9 0 0 0 4.3 4.3l1.2-1.6 3.3 1.2v2.6a1.5 1.5 0 0 1-1.6 1.5A11.5 11.5 0 0 1 4 5.1 1.5 1.5 0 0 1 5.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="phone-msgs">
+                    <div class="p-bubble in">Still stopping at Trader Joe&rsquo;s on the way up?</div>
+                    <div class="p-bubble out">Yep! Leaving at 3:30 sharp</div>
+                    <div class="p-bubble in">
+                      Grab the chili lime chips too pls
+                      <span class="p-react" aria-hidden="true">&#x1F64C; 1</span>
+                    </div>
+                    <div class="p-bubble out p-bubble-live is-visible" data-phone-live>Already on the list &#x1F6D2;</div>
+                  </div>
+                  <div class="phone-composer" aria-hidden="true">
+                    <span>Message Katie...</span>
+                    <span class="p-send">Send</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- PANEL 2: CALENDAR -->
+            <!-- PANEL 2: CALENDAR (ANIMATED EVENT CREATION) -->
             <div class="showcase-panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" data-showcase-panel="calendar" hidden>
               <div class="app-window">
                 <div class="win-bar">
                   <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="win-title">Calendar &middot; Private &amp; Shared Schedules</div>
+                  <div class="win-title">Calendar &middot; Family &amp; Group Schedule</div>
                   <div class="win-status">
                     <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span>/apps/calendar</span>
+                    <span>America/Chicago</span>
                   </div>
                 </div>
-                <div class="shot-frame">
-                  <img class="app-shot" src="/assets/calendar-desktop.png" alt="Calendar app showing multi-day schedule grid with color-coded events and timezone selector" width="1360" height="774" loading="lazy" />
+
+                <div class="mock-cal-shell" data-cal-stage>
+                  <div class="mock-cal-bar">
+                    <div class="mock-cal-range">
+                      <strong>Oct 12 - 15</strong>
+                      <span class="mock-tag">4 Days</span>
+                      <span class="mock-tag cyan">Shared w/ Crew</span>
+                    </div>
+                    <button class="mock-cal-add" type="button" aria-label="Replay new event demo" data-cal-replay>
+                      <span aria-hidden="true">+</span>
+                      <span>New Event</span>
+                    </button>
+                  </div>
+
+                  <div class="mock-cal-grid">
+                    <div class="cal-col">
+                      <div class="cal-day">Mon 12</div>
+                      <div class="cal-slot">
+                        <div class="cal-evt cyan">
+                          <span class="cal-t">9:30 AM</span>
+                          <strong>Dentist Appt</strong>
+                        </div>
+                        <div class="cal-evt blue">
+                          <span class="cal-t">1:30 PM</span>
+                          <strong>Kitchen Reno Call</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="cal-col">
+                      <div class="cal-day">Tue 13</div>
+                      <div class="cal-slot">
+                        <div class="cal-evt amber">
+                          <span class="cal-t">12:00 PM</span>
+                          <strong>Lunch w/ Dan</strong>
+                        </div>
+                        <div class="cal-evt emerald">
+                          <span class="cal-t">4:00 PM</span>
+                          <strong>Kids Soccer</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="cal-col">
+                      <div class="cal-day">Wed 14</div>
+                      <div class="cal-slot">
+                        <div class="cal-evt blue">
+                          <span class="cal-t">10:30 AM</span>
+                          <strong>Coffee w/ Sarah</strong>
+                        </div>
+                        <div class="cal-evt cyan">
+                          <span class="cal-t">3:00 PM</span>
+                          <strong>Grocery Pickup</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="cal-col cal-col-today">
+                      <div class="cal-day today">Thu 15</div>
+                      <div class="cal-slot">
+                        <div class="cal-evt blue">
+                          <span class="cal-t">11:00 AM</span>
+                          <strong>Book Club Prep</strong>
+                        </div>
+                        <div class="cal-evt cal-evt-new is-created" data-cal-new-event>
+                          <span class="cal-t">4:30 PM</span>
+                          <strong>Lake House Kickoff</strong>
+                          <span class="cal-attendees" aria-hidden="true">
+                            <img src="/assets/avatar-mike.svg" alt="" width="16" height="16" />
+                            <img src="/assets/avatar-sarah.svg" alt="" width="16" height="16" />
+                            <img src="/assets/avatar-dan.svg" alt="" width="16" height="16" />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Animated quick-create popover -->
+                  <div class="cal-popover" data-cal-popover aria-hidden="true">
+                    <div class="cal-pop-k">Quick Create Event</div>
+                    <div class="cal-pop-input">
+                      <span class="cal-pop-typed">Lake House Kickoff</span>
+                      <span class="cal-caret"></span>
+                    </div>
+                    <div class="cal-pop-meta">
+                      <span>Thu Oct 15 &middot; 4:30 PM</span>
+                      <span class="cal-pop-save">Save</span>
+                    </div>
+                  </div>
+
+                  <div class="cal-toast is-visible" data-cal-toast>
+                    <span class="toast-dot" aria-hidden="true"></span>
+                    <span>Synced to Sarah, Dan &amp; Katie</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- PANEL 3: LATTICE (DOCS & WIKI) -->
+            <!-- PANEL 3: LATTICE DOCS (NOTES <-> ODF RICH-TEXT SWITCHER) -->
             <div class="showcase-panel" id="panel-lattice" role="tabpanel" aria-labelledby="tab-lattice" data-showcase-panel="lattice" hidden>
               <div class="app-window">
                 <div class="win-bar">
                   <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="win-title">Lattice &middot; Docs, Notes &amp; Web Publishing</div>
+                  <div class="win-title">Lattice &middot; Notes, ODF Rich Docs &amp; Web</div>
                   <div class="win-status">
                     <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span>/apps/lattice</span>
+                    <span>/docs/lake-house</span>
                   </div>
                 </div>
-                <div class="shot-frame">
-                  <img class="app-shot" src="/assets/lattice-desktop.png" alt="Lattice app showing folder tree, split Markdown editor, live preview, and published web pages" width="2720" height="1600" loading="lazy" />
+
+                <div class="mock-lattice-shell" data-lattice-stage data-mode="notes">
+                  <div class="mock-sidebar">
+                    <div class="mock-sb-label">Circle Vault</div>
+                    <button class="mock-sb-item mock-sb-btn active" type="button" aria-pressed="true" data-lattice-file="notes" data-lattice-mode="notes">
+                      <span class="file-badge md">MD</span>
+                      <span>Lake Packing.md</span>
+                    </button>
+                    <button class="mock-sb-item mock-sb-btn" type="button" aria-pressed="false" data-lattice-file="odf" data-lattice-mode="odf">
+                      <span class="file-badge odf">ODF</span>
+                      <span>Block Party.odt</span>
+                    </button>
+                    <div class="mock-sb-item">
+                      <span class="file-badge md">MD</span>
+                      <span>Chili Recipe.md</span>
+                    </div>
+                    <div class="mock-sb-label">Published Web</div>
+                    <div class="mock-sb-item">
+                      <span>Field Notes</span>
+                      <span class="live-badge">LIVE</span>
+                    </div>
+                  </div>
+
+                  <div class="mock-lattice-main">
+                    <div class="lattice-switch-bar">
+                      <div class="lattice-mode-group" role="group" aria-label="Document format preview">
+                        <button class="lattice-mode-btn active" type="button" aria-pressed="true" data-lattice-mode="notes">
+                          <span>Markdown Note (.md)</span>
+                        </button>
+                        <button class="lattice-mode-btn" type="button" aria-pressed="false" data-lattice-mode="odf">
+                          <span>ODF Rich Document (.odt)</span>
+                        </button>
+                      </div>
+                      <span class="mock-tag cyan" data-lattice-status>Offline Synced</span>
+                    </div>
+
+                    <div class="lattice-views">
+                      <!-- View A: Markdown Notes -->
+                      <div class="lattice-view lattice-notes is-active" data-lattice-view="notes">
+                        <div class="notes-header">
+                          <div class="notes-title"><span aria-hidden="true"># </span>Lake House Weekend</div>
+                          <span class="mock-tag">Shared w/ 5 members</span>
+                        </div>
+                        <p class="notes-p">Check-in starts <strong>Thursday at 4:00 PM</strong>. Gate and dock codes stay cached offline on every phone in our group.</p>
+                        <div class="notes-checks">
+                          <div class="note-chk done"><span class="chk-box" aria-hidden="true">&#x2713;</span><span>Mike bringing ribs, brisket &amp; propane</span></div>
+                          <div class="note-chk done"><span class="chk-box" aria-hidden="true">&#x2713;</span><span>Sarah bringing peach cobbler &amp; ice chest</span></div>
+                          <div class="note-chk done"><span class="chk-box" aria-hidden="true">&#x2713;</span><span>Dan bringing 4 lawn chairs &amp; cornhole</span></div>
+                          <div class="note-chk"><span class="chk-box" aria-hidden="true"></span><span>Pick up chili lime chips at Trader Joe&rsquo;s</span></div>
+                        </div>
+                      </div>
+
+                      <!-- View B: ODF Rich-Text Document -->
+                      <div class="lattice-view lattice-odf" data-lattice-view="odf">
+                        <div class="odf-toolbar" aria-hidden="true">
+                          <span class="odf-font">Georgia &middot; 12pt</span>
+                          <span class="odf-tool strong">B</span>
+                          <span class="odf-tool italic">I</span>
+                          <span class="odf-tool under">U</span>
+                          <span class="odf-tool">H1</span>
+                          <span class="odf-export">OpenDocument (.odt)</span>
+                        </div>
+                        <div class="odf-sheet">
+                          <div class="odf-doc-k">NEIGHBORHOOD INVITE &middot; OAK STREET</div>
+                          <div class="odf-title">Annual Fall Block Party</div>
+                          <p>Neighbors, join us on Saturday afternoon for BBQ, lawn games, and an outdoor movie once the sun goes down.</p>
+                          <div class="odf-table">
+                            <div class="odf-row"><strong>3:00 PM</strong><span>Kids chalk art &amp; cornhole bracket</span></div>
+                            <div class="odf-row"><strong>5:00 PM</strong><span>Grill opens (burgers, ribs &amp; potluck sides)</span></div>
+                            <div class="odf-row"><strong>7:30 PM</strong><span>Backyard projector movie on the lawn</span></div>
+                          </div>
+                          <div class="odf-signoff">Hosted by Sarah Jenkins &amp; Mike Callahan</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- PANEL 4: MAIL (AUSPEX) -->
-            <div class="showcase-panel" id="panel-mail" role="tabpanel" aria-labelledby="tab-mail" data-showcase-panel="mail" hidden>
+            <!-- PANEL 4: PRIVATE AI SHOWCASE (REPLACES MAIL) -->
+            <div class="showcase-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" data-showcase-panel="ai" hidden>
               <div class="app-window">
                 <div class="win-bar">
                   <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="win-title">Mail &middot; Peer-to-Peer Correspondence</div>
+                  <div class="win-title">Ask Jake &middot; Private AI on Your VM</div>
                   <div class="win-status">
                     <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                    <span>/apps/auspex</span>
+                    <span>Private Context</span>
                   </div>
                 </div>
-                <div class="shot-frame">
-                  <img class="app-shot" src="/assets/mail-desktop.png" alt="Peer-to-peer Mail app showing inbox labels, cryptographically verified messages, attachments, and reply thread" width="2720" height="1600" loading="lazy" />
+
+                <div class="mock-ai-shell" data-ai-stage>
+                  <div class="ai-header">
+                    <div class="ai-brand">
+                      <img class="mock-av" src="/assets/avatar-jake.svg" alt="" width="34" height="34" />
+                      <div>
+                        <strong>Ask Jake</strong>
+                        <span class="ai-sub">Reads only the docs, chats &amp; schedules you pick</span>
+                      </div>
+                    </div>
+                    <div class="ai-credits">
+                      <span class="ai-credit-dot" aria-hidden="true"></span>
+                      <span>$1 free inference included</span>
+                    </div>
+                  </div>
+
+                  <div class="ai-thread">
+                    <div class="ai-turn user">
+                      <img class="mock-av-sm" src="/assets/avatar-mike.svg" alt="You" width="28" height="28" />
+                      <div class="ai-bubble user">
+                        <div class="ai-question-box">
+                          <span class="ai-question-sizer" aria-hidden="true">Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.</span>
+                          <span class="ai-question-text" data-ai-question>Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ai-turn bot">
+                      <img class="mock-av-sm" src="/assets/avatar-jake.svg" alt="Ask Jake" width="28" height="28" />
+                      <div class="ai-bubble bot">
+                        <div class="ai-reply-box">
+                          <p class="ai-reply-sizer" aria-hidden="true">Here is your Lake House roundup from #weekend-plans: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.</p>
+                          <p class="ai-reply-text" data-ai-answer>Here is your Lake House roundup from #weekend-plans: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.</p>
+                        </div>
+                        <div class="ai-actions is-visible" data-ai-actions>
+                          <span class="ai-action-chip cyan">&#x2713; Drafted Calendar: Sat 6:30 PM</span>
+                          <span class="ai-action-chip amber">&#x2713; Linked Lake Packing.md</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ai-prompts" role="group" aria-label="Try another AI prompt">
+                    <button class="ai-prompt-chip active" type="button" aria-pressed="true" data-ai-prompt="0">Summarize lake weekend</button>
+                    <button class="ai-prompt-chip" type="button" aria-pressed="false" data-ai-prompt="1">Draft block party flyer</button>
+                    <button class="ai-prompt-chip" type="button" aria-pressed="false" data-ai-prompt="2">Check today&rsquo;s schedule</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 5: BITCOIN & CRYPTO WALLET (USDC UPCOMING) -->
+            <div class="showcase-panel" id="panel-bitcoin" role="tabpanel" aria-labelledby="tab-bitcoin" tabindex="0" data-showcase-panel="bitcoin" hidden>
+              <div class="app-window">
+                <div class="win-bar">
+                  <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="win-title">Bitcoin Wallet &middot; Self-Custodial Payments</div>
+                  <div class="win-status">
+                    <svg class="mini-ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                    <span>Your 12-Word Keys</span>
+                  </div>
+                </div>
+
+                <div class="mock-btc-shell" data-btc-stage>
+                  <div class="btc-top-grid">
+                    <div class="btc-balance-card">
+                      <div class="btc-k">SELF-CUSTODIAL BALANCE</div>
+                      <div class="btc-amount">0.0482 <span>BTC</span></div>
+                      <div class="btc-fiat">$4,218.50 USD &middot; On-Chain Bitcoin Wallet</div>
+                      <div class="btc-btn-row" aria-hidden="true">
+                        <span class="btc-pill amber">Send</span>
+                        <span class="btc-pill cyan">Receive</span>
+                        <span class="btc-pill">12-Word Backup</span>
+                      </div>
+                    </div>
+
+                    <div class="btc-assets-card">
+                      <div class="btc-k">SUPPORTED ASSETS</div>
+                      <div class="btc-asset-row active">
+                        <span class="asset-ico btc" aria-hidden="true">&#x20BF;</span>
+                        <div class="asset-info">
+                          <strong>Bitcoin (BTC)</strong>
+                          <span>Direct peer payments &amp; Taproot identity</span>
+                        </div>
+                        <span class="asset-badge live">Live</span>
+                      </div>
+                      <div class="btc-asset-row upcoming">
+                        <span class="asset-ico usdc" aria-hidden="true">$</span>
+                        <div class="asset-info">
+                          <strong>USDC Stablecoin</strong>
+                          <span>Dollar-denominated transfers</span>
+                        </div>
+                        <span class="asset-badge soon">Upcoming</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="btc-tx-list">
+                    <div class="btc-k">RECENT ACTIVITY</div>
+                    <div class="btc-tx btc-tx-live is-visible" data-btc-live>
+                      <img class="mock-av-sm" src="/assets/avatar-katie.svg" alt="" width="26" height="26" />
+                      <div class="btc-tx-info">
+                        <strong>From Katie</strong>
+                        <span>Trader Joe&rsquo;s chips &middot; Confirmed</span>
+                      </div>
+                      <div class="btc-tx-amt pos">+$18.50 <small>+21,100 sats</small></div>
+                    </div>
+                    <div class="btc-tx">
+                      <img class="mock-av-sm" src="/assets/avatar-dan.svg" alt="" width="26" height="26" />
+                      <div class="btc-tx-info">
+                        <strong>To Dan</strong>
+                        <span>Saturday golf tee time &middot; Confirmed</span>
+                      </div>
+                      <div class="btc-tx-amt">-$42.00 <small>-48,000 sats</small></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ALWAYS-VISIBLE CALENDAR, LATTICE & MAIL SCREENSHOT PREVIEW STRIP -->
-          <div class="preview-strip" aria-label="Additional included apps">
-            <button class="preview-card" type="button" data-showcase-target="calendar" aria-label="Open Calendar screenshot">
+          <!-- ALWAYS-VISIBLE INTERACTIVE PREVIEW STRIP (CALENDAR, LATTICE, AI, BITCOIN) -->
+          <div class="preview-strip" role="group" aria-label="Additional included apps">
+            <button class="preview-card" type="button" data-showcase-target="calendar" aria-label="Open Calendar preview">
               <span class="pv-head">
                 <span class="pv-label">Calendar</span>
-                <span class="pv-pill cyan">Multi-day &amp; Sync</span>
+                <span class="pv-pill cyan">Live Sync</span>
               </span>
-              <span class="pv-thumb">
-                <img src="/assets/calendar-desktop.png" alt="" width="1360" height="774" loading="lazy" />
+              <span class="pv-mini pv-cal" aria-hidden="true">
+                <span class="pv-cal-col">
+                  <span class="pv-bar b1"></span>
+                  <span class="pv-bar b2"></span>
+                </span>
+                <span class="pv-cal-col">
+                  <span class="pv-bar b3"></span>
+                </span>
+                <span class="pv-cal-col">
+                  <span class="pv-bar b1"></span>
+                  <span class="pv-bar b-pop">Lake Kickoff</span>
+                </span>
               </span>
             </button>
 
-            <button class="preview-card" type="button" data-showcase-target="lattice" aria-label="Open Lattice Docs screenshot">
+            <button class="preview-card" type="button" data-showcase-target="lattice" aria-label="Open Lattice Docs preview">
               <span class="pv-head">
                 <span class="pv-label">Lattice Docs</span>
-                <span class="pv-pill">Notes &amp; Web</span>
+                <span class="pv-pill">Notes &amp; ODF</span>
               </span>
-              <span class="pv-thumb">
-                <img src="/assets/lattice-desktop.png" alt="" width="2720" height="1600" loading="lazy" />
+              <span class="pv-mini pv-lat" aria-hidden="true">
+                <span class="pv-lat-card pv-lat-md">
+                  <span class="pv-lat-tag">MD</span>
+                  <span class="pv-line w80"></span>
+                  <span class="pv-line w60"></span>
+                </span>
+                <span class="pv-lat-card pv-lat-odf">
+                  <span class="pv-lat-tag odf">ODF</span>
+                  <span class="pv-line dark w75"></span>
+                  <span class="pv-line dark w55"></span>
+                </span>
               </span>
             </button>
 
-            <button class="preview-card" type="button" data-showcase-target="mail" aria-label="Open Mail screenshot">
+            <button class="preview-card" type="button" data-showcase-target="ai" aria-label="Open Private AI showcase">
               <span class="pv-head">
-                <span class="pv-label">Mail</span>
-                <span class="pv-pill">Signed P2P</span>
+                <span class="pv-label">Private AI</span>
+                <span class="pv-pill cyan">Ask Jake</span>
               </span>
-              <span class="pv-thumb">
-                <img src="/assets/mail-desktop.png" alt="" width="2720" height="1600" loading="lazy" />
+              <span class="pv-mini pv-ai" aria-hidden="true">
+                <span class="pv-ai-q">Summarize lake plans...</span>
+                <span class="pv-ai-a">
+                  <span class="pv-ai-spark"></span>
+                  <span class="pv-ai-lines">
+                    <span class="pv-line cyan w85"></span>
+                    <span class="pv-line w65"></span>
+                  </span>
+                </span>
+              </span>
+            </button>
+
+            <button class="preview-card" type="button" data-showcase-target="bitcoin" aria-label="Open Bitcoin and crypto preview">
+              <span class="pv-head">
+                <span class="pv-label">Bitcoin</span>
+                <span class="pv-pill amber">USDC Soon</span>
+              </span>
+              <span class="pv-mini pv-btc" aria-hidden="true">
+                <span class="pv-btc-top">
+                  <span class="pv-btc-bal">&#x20BF; 0.0482</span>
+                  <span class="pv-btc-in">+$18.50</span>
+                </span>
+                <span class="pv-btc-sub">Self-custody &middot; USDC upcoming</span>
               </span>
             </button>
           </div>

@@ -80,18 +80,383 @@
   }
   void hydrateStatusPill();
 
+  const reducedMotionQuery =
+    window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+
   /* =========================================================================
-     0b. HERO PRODUCT SHOWCASE SWITCHER (Chat+Video / Docs / Calendar / Photos)
+     0b. HERO PRODUCT SHOWCASE SWITCHER & INTERACTIVE ANIMATIONS
      ========================================================================= */
   function initProductShowcase() {
     const root = document.getElementById('product-showcase');
     if (!root) return;
+
     const tabs = Array.from(root.querySelectorAll('[data-showcase-tab]'));
     const panels = Array.from(root.querySelectorAll('[data-showcase-panel]'));
     const previewCards = Array.from(root.querySelectorAll('[data-showcase-target]'));
     if (tabs.length === 0 || panels.length === 0) return;
 
+    const activeTimers = new Set();
+    const activeIntervals = new Set();
+    const userTookOver = new Set();
+    const pauseBtn = root.querySelector('[data-showcase-pause]');
+    const pauseLabel = root.querySelector('[data-pause-label]');
+    let currentView = tabs[0].getAttribute('data-showcase-tab') || 'talon';
+    let inView = true;
+    let paused = false;
+
+    function schedule(fn, ms) {
+      const id = setTimeout(() => {
+        activeTimers.delete(id);
+        fn();
+      }, ms);
+      activeTimers.add(id);
+      return id;
+    }
+
+    function repeat(fn, ms) {
+      const id = setInterval(fn, ms);
+      activeIntervals.add(id);
+      return id;
+    }
+
+    function clearPanelTimers() {
+      for (const id of activeTimers) {
+        clearTimeout(id);
+      }
+      activeTimers.clear();
+      for (const id of activeIntervals) {
+        clearInterval(id);
+      }
+      activeIntervals.clear();
+    }
+
+    function isAnimationSuppressed() {
+      return prefersReduced || paused;
+    }
+
+    // Interactive emoji reactions inside Chat
+    const reactPills = Array.from(root.querySelectorAll('[data-react-pill]'));
+    for (const pill of reactPills) {
+      let bounceTimer = null;
+      pill.addEventListener('click', () => {
+        const isActive = pill.classList.toggle('active');
+        pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        const ctEl = pill.querySelector('.react-ct');
+        if (ctEl) {
+          const base = Number.parseInt(ctEl.textContent || '0', 10);
+          if (!Number.isNaN(base)) {
+            ctEl.textContent = String(Math.max(0, base + (isActive ? 1 : -1)));
+          }
+        }
+        pill.classList.remove('just-bounced');
+        void pill.offsetWidth;
+        pill.classList.add('just-bounced');
+        if (bounceTimer) clearTimeout(bounceTimer);
+        bounceTimer = setTimeout(() => {
+          pill.classList.remove('just-bounced');
+          bounceTimer = null;
+        }, 440);
+      });
+    }
+
+    // 1. Chat & Calls looping animation (live timer, speaker rotation, typing -> message -> reaction)
+    let callSeconds = 12 * 60 + 8;
+    let speakerIdx = 0;
+    const callTimerEl = document.getElementById('mock-call-timer');
+    const speakers = Array.from(root.querySelectorAll('[data-speaker]'));
+    const chatTypingEl = root.querySelector('[data-chat-typing]');
+    const chatIncomingEl = root.querySelector('[data-chat-incoming]');
+    const chatReactPopEl = root.querySelector('[data-chat-react-pop]');
+    const phoneLiveEl = root.querySelector('[data-phone-live]');
+
+    function setChatRestingState() {
+      if (chatTypingEl) chatTypingEl.classList.remove('is-visible');
+      if (chatIncomingEl) chatIncomingEl.classList.add('is-visible');
+      if (chatReactPopEl) chatReactPopEl.classList.add('is-popped');
+      if (phoneLiveEl) phoneLiveEl.classList.add('is-visible');
+    }
+
+    function startChatLoop() {
+      if (isAnimationSuppressed()) {
+        setChatRestingState();
+        return;
+      }
+      if (callTimerEl) {
+        repeat(() => {
+          callSeconds += 1;
+          const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+          const secs = String(callSeconds % 60).padStart(2, '0');
+          callTimerEl.textContent = `${mins}:${secs}`;
+        }, 1000);
+      }
+      if (speakers.length > 1) {
+        repeat(() => {
+          speakerIdx = (speakerIdx + 1) % speakers.length;
+          for (let i = 0; i < speakers.length; i++) {
+            speakers[i].classList.toggle('speaking', i === speakerIdx);
+          }
+        }, 2800);
+      }
+      function runChatCycle() {
+        if (chatIncomingEl) chatIncomingEl.classList.remove('is-visible');
+        if (chatReactPopEl) chatReactPopEl.classList.remove('is-popped');
+        if (phoneLiveEl) phoneLiveEl.classList.remove('is-visible');
+        if (chatTypingEl) chatTypingEl.classList.add('is-visible');
+
+        schedule(() => {
+          if (chatTypingEl) chatTypingEl.classList.remove('is-visible');
+          if (chatIncomingEl) chatIncomingEl.classList.add('is-visible');
+        }, 1500);
+
+        schedule(() => {
+          if (chatReactPopEl) chatReactPopEl.classList.add('is-popped');
+          if (phoneLiveEl) phoneLiveEl.classList.add('is-visible');
+        }, 2250);
+
+        schedule(runChatCycle, 6800);
+      }
+      schedule(runChatCycle, 900);
+    }
+
+    // 2. Calendar event creation animation (popover -> bouncy event pop -> synced toast)
+    const calReplayBtn = root.querySelector('[data-cal-replay]');
+    const calPopoverEl = root.querySelector('[data-cal-popover]');
+    const calNewEventEl = root.querySelector('[data-cal-new-event]');
+    const calToastEl = root.querySelector('[data-cal-toast]');
+
+    function setCalendarRestingState() {
+      if (calReplayBtn) calReplayBtn.classList.remove('is-pulsing');
+      if (calPopoverEl) calPopoverEl.classList.remove('is-open');
+      if (calNewEventEl) calNewEventEl.classList.add('is-created');
+      if (calToastEl) calToastEl.classList.add('is-visible');
+    }
+
+    function runCalendarCycle(loopAfter) {
+      if (calNewEventEl) calNewEventEl.classList.remove('is-created');
+      if (calToastEl) calToastEl.classList.remove('is-visible');
+      if (calReplayBtn) calReplayBtn.classList.add('is-pulsing');
+      if (calPopoverEl) calPopoverEl.classList.add('is-open');
+
+      schedule(() => {
+        if (calReplayBtn) calReplayBtn.classList.remove('is-pulsing');
+        if (calPopoverEl) calPopoverEl.classList.remove('is-open');
+        if (calNewEventEl) calNewEventEl.classList.add('is-created');
+      }, 1750);
+
+      schedule(() => {
+        if (calToastEl) calToastEl.classList.add('is-visible');
+      }, 2150);
+
+      if (loopAfter && !isAnimationSuppressed()) {
+        schedule(() => runCalendarCycle(true), 6200);
+      }
+    }
+
+    if (calReplayBtn) {
+      calReplayBtn.addEventListener('click', () => {
+        userTookOver.add('calendar');
+        clearPanelTimers();
+        if (isAnimationSuppressed()) {
+          if (calPopoverEl) calPopoverEl.classList.add('is-open');
+          schedule(() => setCalendarRestingState(), 1100);
+        } else {
+          runCalendarCycle(false);
+        }
+      });
+    }
+
+    // 3. Lattice Docs Notes <-> ODF Rich-Text switcher
+    const latticeStage = root.querySelector('[data-lattice-stage]');
+    const latticeModeBtns = Array.from(root.querySelectorAll('[data-lattice-mode]'));
+    const latticeViews = Array.from(root.querySelectorAll('[data-lattice-view]'));
+    const latticeStatusEl = root.querySelector('[data-lattice-status]');
+    let latticeMode = 'notes';
+
+    function setLatticeMode(mode) {
+      latticeMode = mode === 'odf' ? 'odf' : 'notes';
+      if (latticeStage) latticeStage.setAttribute('data-mode', latticeMode);
+      for (const btn of latticeModeBtns) {
+        const isMatch = btn.getAttribute('data-lattice-mode') === latticeMode;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      }
+      for (const viewEl of latticeViews) {
+        const isMatch = viewEl.getAttribute('data-lattice-view') === latticeMode;
+        viewEl.classList.toggle('is-active', isMatch);
+      }
+      if (latticeStatusEl) {
+        latticeStatusEl.textContent = latticeMode === 'odf' ? 'OpenDocument Format' : 'Offline Synced';
+      }
+    }
+
+    function scheduleLatticeCycle(delayMs) {
+      if (isAnimationSuppressed() || userTookOver.has('lattice')) return;
+      schedule(() => {
+        setLatticeMode(latticeMode === 'notes' ? 'odf' : 'notes');
+        scheduleLatticeCycle(4400);
+      }, delayMs);
+    }
+
+    for (const btn of latticeModeBtns) {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.getAttribute('data-lattice-mode');
+        if (!nextMode) return;
+        userTookOver.add('lattice');
+        setLatticeMode(nextMode);
+        if (currentView === 'lattice') {
+          clearPanelTimers();
+        }
+      });
+    }
+
+    // 4. Private AI ("Ask Jake") streaming showcase
+    const AI_SCENARIOS = [
+      {
+        question: 'Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.',
+        answer:
+          'Here is your Lake House roundup from #weekend-plans: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.',
+        chips: ['\u2713 Drafted Calendar: Sat 6:30 PM', '\u2713 Linked Lake Packing.md'],
+      },
+      {
+        question: 'Turn our Oak Street notes into a friendly block party invite in Lattice ODF.',
+        answer:
+          'Done! I created Block Party.odt in your Circle Vault with the 3:00 PM kids games, 5:00 PM grill schedule, and 7:30 PM backyard movie, formatted for printing or sharing with neighbors.',
+        chips: ['\u2713 Created Block Party.odt', '\u2713 Ready to print or publish'],
+      },
+      {
+        question: 'What is left on my calendar today before we head to the lake?',
+        answer:
+          'You have Book Club Prep at 11:00 AM, an open afternoon window to pack, and Lake House Kickoff at 4:30 PM with Sarah, Dan, and Katie. No conflicts found.',
+        chips: ['\u2713 Checked Family Calendar', '\u2713 0 schedule conflicts'],
+      },
+    ];
+    const aiQuestionEl = root.querySelector('[data-ai-question]');
+    const aiAnswerEl = root.querySelector('[data-ai-answer]');
+    const aiActionsEl = root.querySelector('[data-ai-actions]');
+    const aiActionChips = aiActionsEl ? Array.from(aiActionsEl.querySelectorAll('.ai-action-chip')) : [];
+    const aiPromptChips = Array.from(root.querySelectorAll('[data-ai-prompt]'));
+    let aiScenarioIdx = 0;
+
+    function runAiScenario(idx, autoAdvanceDelay) {
+      aiScenarioIdx = ((idx % AI_SCENARIOS.length) + AI_SCENARIOS.length) % AI_SCENARIOS.length;
+      const scenario = AI_SCENARIOS[aiScenarioIdx];
+
+      for (const chip of aiPromptChips) {
+        const isMatch = Number(chip.getAttribute('data-ai-prompt')) === aiScenarioIdx;
+        chip.classList.toggle('active', isMatch);
+        chip.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      }
+      if (aiQuestionEl) aiQuestionEl.textContent = scenario.question;
+      for (let i = 0; i < aiActionChips.length; i++) {
+        if (scenario.chips[i]) aiActionChips[i].textContent = scenario.chips[i];
+      }
+
+      if (isAnimationSuppressed() || !aiAnswerEl) {
+        if (aiAnswerEl) {
+          aiAnswerEl.classList.remove('is-streaming');
+          aiAnswerEl.textContent = scenario.answer;
+        }
+        if (aiActionsEl) aiActionsEl.classList.add('is-visible');
+        return;
+      }
+
+      if (aiActionsEl) aiActionsEl.classList.remove('is-visible');
+      aiAnswerEl.textContent = '';
+      aiAnswerEl.classList.add('is-streaming');
+
+      const words = scenario.answer.split(' ');
+      let cursor = 0;
+      function stepWord() {
+        cursor += 1;
+        aiAnswerEl.textContent = words.slice(0, cursor).join(' ');
+        if (cursor < words.length) {
+          schedule(stepWord, 34);
+        } else {
+          aiAnswerEl.classList.remove('is-streaming');
+          if (aiActionsEl) aiActionsEl.classList.add('is-visible');
+          if (autoAdvanceDelay > 0 && !userTookOver.has('ai')) {
+            schedule(() => runAiScenario(aiScenarioIdx + 1, 4400), autoAdvanceDelay);
+          }
+        }
+      }
+      schedule(stepWord, 180);
+    }
+
+    for (const chip of aiPromptChips) {
+      chip.addEventListener('click', () => {
+        const idx = Number(chip.getAttribute('data-ai-prompt'));
+        if (Number.isNaN(idx)) return;
+        userTookOver.add('ai');
+        clearPanelTimers();
+        runAiScenario(idx, 0);
+      });
+    }
+
+    // 5. Bitcoin Wallet incoming payment pulse
+    const btcLiveEl = root.querySelector('[data-btc-live]');
+    function startBitcoinLoop() {
+      if (!btcLiveEl) return;
+      if (isAnimationSuppressed()) {
+        btcLiveEl.classList.add('is-visible');
+        return;
+      }
+      function pulseTx() {
+        btcLiveEl.classList.remove('is-visible');
+        schedule(() => btcLiveEl.classList.add('is-visible'), 360);
+        schedule(pulseTx, 6000);
+      }
+      pulseTx();
+    }
+
+    function setAllRestingStates() {
+      setChatRestingState();
+      setCalendarRestingState();
+      setLatticeMode(latticeMode);
+      const scenario = AI_SCENARIOS[aiScenarioIdx];
+      if (aiAnswerEl) {
+        aiAnswerEl.classList.remove('is-streaming');
+        aiAnswerEl.textContent = scenario.answer;
+      }
+      if (aiActionsEl) aiActionsEl.classList.add('is-visible');
+      if (btcLiveEl) btcLiveEl.classList.add('is-visible');
+    }
+
+    function startActivePanel(view) {
+      clearPanelTimers();
+      if (isAnimationSuppressed()) {
+        setAllRestingStates();
+        return;
+      }
+      if (document.hidden || !inView) return;
+      if (view === 'talon') {
+        startChatLoop();
+      } else if (view === 'calendar') {
+        if (userTookOver.has('calendar')) setCalendarRestingState();
+        else runCalendarCycle(true);
+      } else if (view === 'lattice') {
+        setLatticeMode(latticeMode);
+        scheduleLatticeCycle(3200);
+      } else if (view === 'ai') {
+        runAiScenario(aiScenarioIdx, userTookOver.has('ai') ? 0 : 4400);
+      } else if (view === 'bitcoin') {
+        startBitcoinLoop();
+      }
+    }
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', () => {
+        paused = !paused;
+        root.classList.toggle('is-paused', paused);
+        pauseBtn.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
+        if (pauseLabel) pauseLabel.textContent = paused ? 'Play' : 'Pause';
+        startActivePanel(currentView);
+      });
+    }
+
     function activate(view, moveFocus) {
+      if (view === currentView && !moveFocus) return;
+      currentView = view;
       for (const tab of tabs) {
         const isMatch = tab.getAttribute('data-showcase-tab') === view;
         tab.classList.toggle('active', isMatch);
@@ -114,6 +479,7 @@
         const isMatch = card.getAttribute('data-showcase-target') === view;
         card.classList.toggle('active', isMatch);
       }
+      startActivePanel(view);
     }
 
     for (let i = 0; i < tabs.length; i++) {
@@ -142,6 +508,50 @@
         if (view) activate(view, false);
       });
     }
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const showcaseObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const nextInView = Boolean(entry.isIntersecting);
+            if (nextInView !== inView) {
+              inView = nextInView;
+              if (inView) {
+                startActivePanel(currentView);
+              } else {
+                clearPanelTimers();
+              }
+            }
+          }
+        },
+        { rootMargin: '120px 0px' },
+      );
+      showcaseObserver.observe(root);
+    }
+
+    if (typeof document.addEventListener === 'function') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          clearPanelTimers();
+        } else {
+          startActivePanel(currentView);
+        }
+      });
+    }
+
+    function onReducedMotionChange(e) {
+      prefersReduced = Boolean(e.matches);
+      startActivePanel(currentView);
+    }
+    if (reducedMotionQuery) {
+      if (typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', onReducedMotionChange);
+      } else if (typeof reducedMotionQuery.addListener === 'function') {
+        reducedMotionQuery.addListener(onReducedMotionChange);
+      }
+    }
+
+    startActivePanel(currentView);
   }
   initProductShowcase();
 
@@ -162,8 +572,6 @@
     return state;
   }
 
-  const prefersReduced =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pointer = {
     x: 0,
     y: 0,

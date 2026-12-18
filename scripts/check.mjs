@@ -19,23 +19,23 @@ const requiredFiles = [
   'styles.css',
   'app.js',
   'favicon.svg',
-  'assets/talon-desktop.png',
-  'assets/talon-mobile.png',
-  'assets/calendar-desktop.png',
-  'assets/lattice-desktop.png',
-  'assets/mail-desktop.png',
+  'assets/avatar-mike.svg',
+  'assets/avatar-sarah.svg',
+  'assets/avatar-dan.svg',
+  'assets/avatar-katie.svg',
+  'assets/avatar-tyler.svg',
+  'assets/avatar-jake.svg',
 ];
 for (const f of requiredFiles) {
   assert(existsSync(join(pub, f)), `Missing required file: public/${f}`);
 }
 
-// Validate PNG screenshot assets have valid PNG magic header
-const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-for (const f of requiredFiles.filter((name) => name.endsWith('.png'))) {
+// Validate required SVG avatar assets have valid <svg> markup and viewBox
+for (const f of requiredFiles.filter((name) => name.startsWith('assets/') && name.endsWith('.svg'))) {
   const full = join(pub, f);
   if (existsSync(full)) {
-    const buf = readFileSync(full);
-    assert(buf.length > 1024 && buf.subarray(0, 8).equals(pngMagic), `Invalid PNG screenshot asset: public/${f}`);
+    const svg = readFileSync(full, 'utf8');
+    assert(svg.includes('<svg') && /\bviewBox="[^"]+"/.test(svg), `Invalid SVG avatar asset: public/${f}`);
   }
 }
 
