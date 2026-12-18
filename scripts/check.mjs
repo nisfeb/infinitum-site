@@ -208,6 +208,22 @@ assert(js.includes('hydrateStatusPill'), 'public/app.js missing status pill hydr
 assert(js.includes('initProductShowcase'), 'public/app.js missing product showcase controller');
 assert(js.includes('initGooglePlayBadge'), 'public/app.js missing Google Play badge activation helper');
 
+const playUrlMatch = js.match(/const GOOGLE_PLAY_URL = '([^']*)';/);
+assert(playUrlMatch, 'public/app.js missing single-line GOOGLE_PLAY_URL constant');
+if (playUrlMatch && playUrlMatch[1]) {
+  let validPlayUrl = false;
+  try {
+    const u = new URL(playUrlMatch[1]);
+    validPlayUrl = u.protocol === 'https:' && u.hostname === 'play.google.com';
+  } catch {
+    validPlayUrl = false;
+  }
+  assert(
+    validPlayUrl,
+    `Invalid GOOGLE_PLAY_URL in public/app.js: "${playUrlMatch[1]}" (must be an https://play.google.com/... URL)`,
+  );
+}
+
 if (failures.length > 0) {
   console.error('Site validation failed:');
   for (const f of failures) console.error(`  - ${f}`);
