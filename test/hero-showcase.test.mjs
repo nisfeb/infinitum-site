@@ -178,6 +178,10 @@ test('CSS defines bouncy mockup animations, zero-shift stacking, pause support, 
   }
   assert.ok(stylesCss.includes('grid-area: 1 / 1;'), 'Lattice and AI views should stack in shared grid cells to prevent layout shift');
   assert.ok(stylesCss.includes('#product-showcase.is-paused *'), 'CSS should pause animations when .is-paused is active');
+  assert.ok(
+    stylesCss.includes('#product-showcase.is-paused .showcase-panel.active'),
+    'CSS must disable entrance animations when paused so newly selected panels never freeze at opacity 0',
+  );
   assert.ok(stylesCss.includes('@media (prefers-reduced-motion: reduce)'), 'Missing reduced-motion media query');
 });
 
@@ -353,8 +357,7 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
   const pauseLabel = createMockElement('span', { textContent: 'Pause' });
   const pauseBtn = createMockElement('button', {
     class: 'showcase-pause-btn',
-    'aria-pressed': 'false',
-    'aria-label': 'Pause preview animations',
+    'aria-label': 'Pause animations',
   });
 
   const reactCount = createMockElement('span', { class: 'react-ct', textContent: '4' });
@@ -721,7 +724,8 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   h.tabs[0].click();
   h.pauseBtn.click();
   assert.equal(h.showcaseRoot.classList.contains('is-paused'), true);
-  assert.equal(h.pauseBtn.getAttribute('aria-pressed'), 'true');
+  assert.equal(h.pauseBtn.hasAttribute('aria-pressed'), false);
+  assert.equal(h.pauseBtn.getAttribute('aria-label'), 'Play animations');
   assert.equal(h.pauseLabel.textContent, 'Play');
   assert.equal(h.clock.timers.size, 0);
   assert.equal(h.clock.intervals.size, 0);
@@ -729,7 +733,7 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
 
   h.pauseBtn.click();
   assert.equal(h.showcaseRoot.classList.contains('is-paused'), false);
-  assert.equal(h.pauseBtn.getAttribute('aria-pressed'), 'false');
+  assert.equal(h.pauseBtn.getAttribute('aria-label'), 'Pause animations');
   assert.equal(h.pauseLabel.textContent, 'Pause');
   assert.equal(h.clock.intervals.size, 2);
 

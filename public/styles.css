@@ -422,7 +422,7 @@ code, .mono { font-family: var(--mono); }
   color: #f8fafc;
   border-color: rgba(34, 211, 238, 0.45);
 }
-.showcase-pause-btn[aria-pressed="true"] {
+#product-showcase.is-paused .showcase-pause-btn {
   border-color: rgba(245, 158, 11, 0.55);
   background: rgba(245, 158, 11, 0.14);
   color: var(--amber-bright);
@@ -433,11 +433,16 @@ code, .mono { font-family: var(--mono); }
   border-radius: 50%;
   background: var(--emerald);
 }
-.showcase-pause-btn[aria-pressed="true"] .pause-dot {
+#product-showcase.is-paused .showcase-pause-btn .pause-dot {
   background: var(--amber-bright);
 }
 #product-showcase.is-paused * {
   animation-play-state: paused !important;
+}
+#product-showcase.is-paused .showcase-panel.active,
+#product-showcase.is-paused .lattice-view.is-active,
+#product-showcase.is-paused .react-pill.just-bounced {
+  animation: none;
 }
 .showcase-tab {
   appearance: none;
@@ -480,6 +485,7 @@ code, .mono { font-family: var(--mono); }
 
 .showcase-tab:focus-visible,
 .showcase-pause-btn:focus-visible,
+.showcase-panel:focus-visible,
 .preview-card:focus-visible,
 .react-pill:focus-visible,
 .mock-cal-add:focus-visible,
@@ -1721,14 +1727,18 @@ code, .mono { font-family: var(--mono); }
   border: 1px solid var(--ui-border);
   color: #e2e8f0;
 }
+.ai-question-box,
 .ai-reply-box {
   display: grid;
 }
+.ai-question-sizer,
+.ai-question-text,
 .ai-reply-sizer,
 .ai-reply-text {
   grid-area: 1 / 1;
   margin: 0;
 }
+.ai-question-sizer,
 .ai-reply-sizer {
   visibility: hidden;
   pointer-events: none;

@@ -317,7 +317,7 @@
       {
         question: 'What is left on my calendar today before we head to the lake?',
         answer:
-          'You have Book Club Prep at 11:00 AM, an open afternoon window to pack, and Lake House Kickoff at 4:30 PM with Mike, Sarah, and Dan. No conflicts found.',
+          'You have Book Club Prep at 11:00 AM, an open afternoon window to pack, and Lake House Kickoff at 4:30 PM with Sarah, Dan, and Katie. No conflicts found.',
         chips: ['\u2713 Checked Family Calendar', '\u2713 0 schedule conflicts'],
       },
     ];
@@ -438,11 +438,7 @@
       pauseBtn.addEventListener('click', () => {
         paused = !paused;
         root.classList.toggle('is-paused', paused);
-        pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        pauseBtn.setAttribute(
-          'aria-label',
-          paused ? 'Resume preview animations' : 'Pause preview animations',
-        );
+        pauseBtn.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
         if (pauseLabel) pauseLabel.textContent = paused ? 'Play' : 'Pause';
         startActivePanel(currentView);
       });
