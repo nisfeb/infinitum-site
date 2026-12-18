@@ -79,7 +79,8 @@ test('intro copy is tight, jargon-free, and concise', () => {
   const capWords = stripTags(capMatch[1]).split(' ').filter(Boolean);
   assert.ok(capWords.length <= 22, `Capabilities intro should stay concise (<= 22 words), got ${capWords.length}`);
 
-  assert.ok(!/\burbit\b/i.test(indexHtml), 'Must not contain forbidden term "urbit"');
+  const htmlOutsideFaq = indexHtml.replace(/<section id="faq"[^>]*>[\s\S]*?<\/section>/, '');
+  assert.ok(!/\burbit\b/i.test(htmlOutsideFaq), 'Must not contain "urbit" jargon outside #faq');
   assert.ok(!indexHtml.includes('&mdash;') && !indexHtml.includes('—'), 'Must not contain em-dashes');
 });
 

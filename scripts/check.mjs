@@ -53,6 +53,10 @@ try {
 }
 
 // 2. Enforce strict CSP compatibility & copy hygiene across all HTML pages
+const faqMatch = html.match(/<section id="faq"[^>]*>[\s\S]*?<\/section>/);
+assert(faqMatch, 'Missing #faq section in public/index.html');
+const htmlOutsideFaq = faqMatch ? html.replace(faqMatch[0], '') : html;
+
 for (const [name, pageHtml] of [
   ['index.html', html],
   ['privacy.html', privacyHtml],
@@ -61,13 +65,18 @@ for (const [name, pageHtml] of [
   assert(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(pageHtml), `Inline <script> tag found in public/${name}`);
   assert(!/\son[a-z]+\s*=/i.test(pageHtml), `Inline event handler attribute found in public/${name}`);
   assert(!/\sstyle\s*=/i.test(pageHtml), `Inline style attribute found in public/${name}`);
-  assert(!/\burbit\b/i.test(pageHtml), `Forbidden term "urbit" found in public/${name}`);
+  const urbitScope = name === 'index.html' ? htmlOutsideFaq : pageHtml;
+  assert(!/\burbit\b/i.test(urbitScope), `Unexpected "urbit" term outside #faq in public/${name}`);
   assert(!pageHtml.includes('&mdash;') && !pageHtml.includes('—'), `Em-dash found in public/${name}`);
   assert(!/\/\/\s*SYS\b/i.test(pageHtml), `Removed cyberpunk "// SYS" label found in public/${name}`);
   assert(!/\bMOD_?0?[1-9]\b/i.test(pageHtml), `Removed cyberpunk module prefix found in public/${name}`);
   assert(!/\bSTEP\s*\/\//i.test(pageHtml), `Removed cyberpunk step prefix found in public/${name}`);
   assert(!/\bSTATUS\s*\/\//i.test(pageHtml), `Removed cyberpunk status prefix found in public/${name}`);
   assert(!/\bno jargon\b|\bno fluff\b|\btake command\b/i.test(pageHtml), `Removed filler phrase found in public/${name}`);
+  assert(
+    !/\$15(?:\.00)?\b|\$39(?:\.00)?\b|one-time identity|identity fee|setup fee|Save \$15/i.test(pageHtml),
+    `Stale $15 identity setup fee reference found in public/${name}`,
+  );
 }
 
 // 2b. Validate SVG assets are CSP-clean
@@ -103,14 +112,30 @@ assert(
 );
 assert(css.includes('.hud-pill[hidden]'), 'public/styles.css must hide .hud-pill[hidden]');
 assert(
-  html.includes('href="https://join.infinitum.systems/join?plan=annual_72"'),
-  'Missing exact annual_72 checkout link',
+  html.includes('href="https://join.infinitum.systems/join?plan=monthly_10"'),
+  'Missing exact monthly_10 checkout link',
 );
 assert(
   html.includes('href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup"'),
   'Missing exact quarterly_18_plus_setup checkout link',
 );
-const allowedCheckoutPlans = new Set(['annual_72', 'quarterly_18_plus_setup']);
+assert(
+  html.includes('href="https://join.infinitum.systems/join?plan=annual_72"'),
+  'Missing exact annual_72 checkout link',
+);
+assert(
+  /7-day free trial/i.test(html) && /7-day free trial/i.test(termsHtml),
+  '7-day free trial must be highlighted in index.html and terms.html',
+);
+assert(
+  html.includes('class="compare-table"') && !html.includes('class="price-list"'),
+  'Pricing must use feature comparison table instead of bullet lists',
+);
+assert(
+  faqMatch && /personal computer/i.test(faqMatch[0]) && /Groundwire/i.test(faqMatch[0]) && /\bUrbit\b/.test(faqMatch[0]),
+  'FAQ must explain that Infinitum provides a personal computer running Groundwire, a fork of Urbit',
+);
+const allowedCheckoutPlans = new Set(['monthly_10', 'quarterly_18_plus_setup', 'annual_72']);
 for (const [name, pageHtml] of [
   ['index.html', html],
   ['privacy.html', privacyHtml],

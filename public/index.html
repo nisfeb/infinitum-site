@@ -43,8 +43,8 @@
           <h1>Your digital life, <span class="glow">under your control.</span></h1>
           <p class="hero-lead">Private chat, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine.</p>
           <div class="cta-row">
-            <a class="btn btn-amber" href="https://join.infinitum.systems/join?plan=annual_72">Get Started ($96/yr)</a>
-            <a class="btn btn-cyan" href="#pricing">Pricing</a>
+            <a class="btn btn-amber" href="https://join.infinitum.systems/join?plan=annual_72" aria-label="Start 7-day free trial (Annual plan, $96/year after trial)">Start 7-Day Free Trial</a>
+            <a class="btn btn-cyan" href="#pricing">See Plans</a>
           </div>
           <div class="hero-platforms" role="group" aria-label="Cross-platform app downloads">
             <div class="platforms-label">Mobile &amp; desktop apps</div>
@@ -406,38 +406,131 @@
         <div class="sec-head center">
           <div class="eyebrow">Pricing</div>
           <h2>A personal virtual machine, hosting included</h2>
-          <p>Pay by card. Export your VM anytime. All payments are final because signup mints a Bitcoin identity.</p>
+          <div class="trial-badge">
+            <span class="trial-dot" aria-hidden="true"></span>
+            <span>7-Day Free Trial &middot; $0 Due Today</span>
+          </div>
+          <p>Start your 7-day free trial ($0 due today; card required) and cancel before your 7-day trial ends to pay nothing. Subscriptions renew automatically; after your trial ends, all payments are final and non-refundable. Export your VM anytime.</p>
         </div>
+
         <div class="price-grid">
-          <div class="price-card featured">
+          <div class="price-card">
             <div>
-              <span class="price-tag">No setup fee</span>
-              <h3 class="price-name">Annual</h3>
-              <div class="price-amount">$96 <span>/ year</span></div>
-              <p class="price-sub">$8/mo billed annually.</p>
-              <ul class="price-list">
-                <li>Always-on personal VM with all apps</li>
-                <li>Bitcoin identity setup included ($15 value)</li>
-                <li>Nightly encrypted backups &amp; export anytime</li>
-              </ul>
+              <span class="price-tag cyan">Month-to-Month</span>
+              <h3 class="price-name">Monthly</h3>
+              <div class="price-amount">$10 <span>/ month</span></div>
+              <p class="price-sub">$0 due today. 7-day free trial, then $10/month billed monthly.</p>
             </div>
-            <a class="btn btn-amber btn-block" href="https://join.infinitum.systems/join?plan=annual_72">Start Annual Plan</a>
+            <a class="btn btn-cyan btn-block" href="https://join.infinitum.systems/join?plan=monthly_10" aria-label="Start 7-day free trial on the Monthly plan ($10/month)">Start 7-Day Free Trial</a>
           </div>
 
           <div class="price-card">
             <div>
-              <span class="price-tag cyan">Flexible</span>
+              <span class="price-tag cyan">Save 20% &middot; $8/mo</span>
               <h3 class="price-name">Quarterly</h3>
               <div class="price-amount">$24 <span>/ quarter</span></div>
-              <p class="price-sub">$39 today ($15 identity setup + 3 months), then $24/quarter.</p>
-              <ul class="price-list">
-                <li>Always-on personal VM with all apps</li>
-                <li>$15 one-time identity setup at signup</li>
-                <li>Nightly encrypted backups &amp; export anytime</li>
-              </ul>
+              <p class="price-sub">$0 due today. 7-day free trial, then $24 every 3 months.</p>
             </div>
-            <a class="btn btn-cyan btn-block" href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup">Start Quarterly Plan</a>
+            <a class="btn btn-cyan btn-block" href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup" aria-label="Start 7-day free trial on the Quarterly plan ($24/quarter)">Start 7-Day Free Trial</a>
           </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="price-tag">Best Value &middot; 12-Mo Lock</span>
+              <h3 class="price-name">Annual</h3>
+              <div class="price-amount">$96 <span>/ year</span></div>
+              <p class="price-sub">$0 due today. 7-day free trial, then $96/year ($8/mo locked for 12 months).</p>
+            </div>
+            <a class="btn btn-amber btn-block" href="https://join.infinitum.systems/join?plan=annual_72" aria-label="Start 7-day free trial on the Annual plan ($96/year)">Start 7-Day Free Trial</a>
+          </div>
+        </div>
+
+        <div class="compare-wrap" tabindex="0" role="region" aria-label="Hosting plan feature comparison">
+          <table class="compare-table">
+            <caption class="sr-only">Feature comparison across Monthly, Quarterly, and Annual hosting plans</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="compare-col-label">Included features</th>
+                <th scope="col">Monthly <span class="compare-col-price">$10/mo</span></th>
+                <th scope="col">Quarterly <span class="compare-col-price">$24/qtr</span></th>
+                <th scope="col" class="col-featured">Annual <span class="compare-col-price">$96/yr</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">7-day free trial</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Dedicated personal VM</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Permanent Bitcoin identity</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Chat, video &amp; mail apps</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Calendar, docs &amp; photos</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Mobile, desktop &amp; web login</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Nightly encrypted backups</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Full archive &amp; key export</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Group invite links</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Month-to-month billing</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td class="col-featured compare-blank"><span class="sr-only">Not included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">20% discount ($8/mo)</th>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">12-month rate lock</th>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="circle-banner">
@@ -458,25 +551,29 @@
           <h2>Common questions</h2>
         </div>
         <div class="faq-grid">
+          <div class="faq-item faq-lead">
+            <h3>What does Infinitum actually run?</h3>
+            <p>Infinitum provides a hosted personal computer (your dedicated personal virtual machine) running Groundwire, an open-source fork of Urbit with cryptographic identity anchored on Bitcoin Taproot. It stays online 24/7 and runs Talon chat and video calls, Lattice docs and web publishing, Auspex peer-to-peer mail, Calendar, and photo storage as one unified system you own.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How does the 7-day free trial work?</h3>
+            <p>Every plan (monthly, quarterly, and annual) starts with a 7-day free trial with $0 due today. A payment card is required via Stripe. Cancel anytime in your Member Portal before your 7-day trial ends and you will not be billed; trial hosting stops when the trial ends.</p>
+          </div>
           <div class="faq-item">
             <h3>Can I export and self-host later?</h3>
-            <p>Yes. Download your archive and 12-word Bitcoin recovery key from the Member Portal anytime to run at home or on any VPS.</p>
+            <p>Yes. Download your portable archive and 12-word Bitcoin recovery key from the Member Portal anytime to run on home hardware or your own VPS with your identity, apps, and history intact.</p>
           </div>
           <div class="faq-item">
             <h3>Is this regular email like Gmail?</h3>
-            <p>No. Included mail is direct peer-to-peer messaging between personal VMs, not SMTP email. Keep your usual email for external accounts.</p>
+            <p>No. Auspex mail is direct peer-to-peer messaging between personal virtual machines, not SMTP email. Keep your usual email for external accounts.</p>
           </div>
           <div class="faq-item">
             <h3>How private is managed hosting?</h3>
-            <p>We run no ads or trackers and never sell data. Because we host your virtual machine on our infrastructure, it is not zero-knowledge from us. Export and self-host anytime for full hardware custody.</p>
-          </div>
-          <div class="faq-item">
-            <h3>What runs under the hood?</h3>
-            <p>The open-source Groundwire runtime with identity anchored on Bitcoin Taproot, plus open-source apps (Groundwire/Talon, Lattice, Auspex, and Calendar). Each VM runs in an isolated Linux container on dedicated bare-metal hosts.</p>
+            <p>We run no ads or trackers and never sell data. Because we host your virtual machine on dedicated Linux infrastructure, it is not zero-knowledge from us. Export and self-host anytime for full hardware custody.</p>
           </div>
           <div class="faq-item">
             <h3>What happens if I cancel?</h3>
-            <p>All payments are final because signup mints an on-chain Bitcoin identity. Cancel renewal anytime. After your paid period and a 7-day grace window, we keep your encrypted archive for 90 days.</p>
+            <p>Cancel before your 7-day trial ends and you will not be charged. After your trial ends, processed payments are final and non-refundable, and you can cancel future renewals anytime. Paid virtual machines stay online through your paid period plus a 7-day grace window, and we hold your encrypted archive for 90 days.</p>
           </div>
         </div>
       </div>

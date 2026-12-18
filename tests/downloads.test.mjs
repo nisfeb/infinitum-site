@@ -109,7 +109,8 @@ test('download icons and copy follow strict CSP and brand hygiene rules', () => 
     assert.doesNotMatch(svgTag, /\sstyle\s*=/i, `Inline style found on SVG: ${svgTag}`);
   }
 
-  assert.doesNotMatch(html, /\burbit\b/i, 'Forbidden internal term found in HTML');
+  const htmlOutsideFaq = html.replace(/<section id="faq"[^>]*>[\s\S]*?<\/section>/, '');
+  assert.doesNotMatch(htmlOutsideFaq, /\burbit\b/i, 'Unexpected "urbit" term outside #faq in HTML');
   assert.ok(!html.includes('—') && !html.includes('&mdash;'), 'Em-dash found in HTML');
 });
 
