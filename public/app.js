@@ -70,8 +70,9 @@
   }
   void hydrateStatusPill();
 
-  const prefersReduced =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotionQuery =
+    window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let prefersReduced = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
 
   /* =========================================================================
      0b. HERO PRODUCT SHOWCASE SWITCHER & INTERACTIVE ANIMATIONS
@@ -79,50 +80,51 @@
   function initProductShowcase() {
     const root = document.getElementById('product-showcase');
     if (!root) return;
-    const q = (el, sel) => (el && typeof el.querySelector === 'function' ? el.querySelector(sel) : null);
-    const qa = (el, sel) => (el && typeof el.querySelectorAll === 'function' ? Array.from(el.querySelectorAll(sel)) : []);
 
-    const tabs = qa(root, '[data-showcase-tab]');
-    const panels = qa(root, '[data-showcase-panel]');
-    const previewCards = qa(root, '[data-showcase-target]');
+    const tabs = Array.from(root.querySelectorAll('[data-showcase-tab]'));
+    const panels = Array.from(root.querySelectorAll('[data-showcase-panel]'));
+    const previewCards = Array.from(root.querySelectorAll('[data-showcase-target]'));
     if (tabs.length === 0 || panels.length === 0) return;
 
-    const activeTimers = [];
-    const activeIntervals = [];
+    const activeTimers = new Set();
+    const activeIntervals = new Set();
     let currentView = tabs[0].getAttribute('data-showcase-tab') || 'talon';
+    let inView = true;
 
     function schedule(fn, ms) {
-      const id = setTimeout(fn, ms);
-      activeTimers.push(id);
+      const id = setTimeout(() => {
+        activeTimers.delete(id);
+        fn();
+      }, ms);
+      activeTimers.add(id);
       return id;
     }
 
     function repeat(fn, ms) {
-      if (typeof setInterval !== 'function') return null;
       const id = setInterval(fn, ms);
-      activeIntervals.push(id);
+      activeIntervals.add(id);
       return id;
     }
 
     function clearPanelTimers() {
-      while (activeTimers.length > 0) {
-        clearTimeout(activeTimers.pop());
+      for (const id of activeTimers) {
+        clearTimeout(id);
       }
-      if (typeof clearInterval === 'function') {
-        while (activeIntervals.length > 0) {
-          clearInterval(activeIntervals.pop());
-        }
+      activeTimers.clear();
+      for (const id of activeIntervals) {
+        clearInterval(id);
       }
+      activeIntervals.clear();
     }
 
     // Interactive emoji reactions inside Chat
-    const reactPills = qa(root, '[data-react-pill]');
+    const reactPills = Array.from(root.querySelectorAll('[data-react-pill]'));
     for (const pill of reactPills) {
       let bounceTimer = null;
       pill.addEventListener('click', () => {
         const isActive = pill.classList.toggle('active');
         pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        const ctEl = q(pill, '.react-ct');
+        const ctEl = pill.querySelector('.react-ct');
         if (ctEl) {
           const base = Number.parseInt(ctEl.textContent || '0', 10);
           if (!Number.isNaN(base)) {
@@ -144,11 +146,11 @@
     let callSeconds = 12 * 60 + 8;
     let speakerIdx = 0;
     const callTimerEl = document.getElementById('mock-call-timer');
-    const speakers = qa(root, '[data-speaker]');
-    const chatTypingEl = q(root, '[data-chat-typing]');
-    const chatIncomingEl = q(root, '[data-chat-incoming]');
-    const chatReactPopEl = q(root, '[data-chat-react-pop]');
-    const phoneLiveEl = q(root, '[data-phone-live]');
+    const speakers = Array.from(root.querySelectorAll('[data-speaker]'));
+    const chatTypingEl = root.querySelector('[data-chat-typing]');
+    const chatIncomingEl = root.querySelector('[data-chat-incoming]');
+    const chatReactPopEl = root.querySelector('[data-chat-react-pop]');
+    const phoneLiveEl = root.querySelector('[data-phone-live]');
 
     function setChatRestingState() {
       if (chatTypingEl) chatTypingEl.classList.remove('is-visible');
@@ -200,10 +202,10 @@
     }
 
     // 2. Calendar event creation animation (popover -> bouncy event pop -> synced toast)
-    const calReplayBtn = q(root, '[data-cal-replay]');
-    const calPopoverEl = q(root, '[data-cal-popover]');
-    const calNewEventEl = q(root, '[data-cal-new-event]');
-    const calToastEl = q(root, '[data-cal-toast]');
+    const calReplayBtn = root.querySelector('[data-cal-replay]');
+    const calPopoverEl = root.querySelector('[data-cal-popover]');
+    const calNewEventEl = root.querySelector('[data-cal-new-event]');
+    const calToastEl = root.querySelector('[data-cal-toast]');
 
     function setCalendarRestingState() {
       if (calReplayBtn) calReplayBtn.classList.remove('is-pulsing');
@@ -245,10 +247,10 @@
     }
 
     // 3. Lattice Docs Notes <-> ODF Rich-Text switcher
-    const latticeStage = q(root, '[data-lattice-stage]');
-    const latticeModeBtns = qa(root, '[data-lattice-mode]');
-    const latticeViews = qa(root, '[data-lattice-view]');
-    const latticeStatusEl = q(root, '[data-lattice-status]');
+    const latticeStage = root.querySelector('[data-lattice-stage]');
+    const latticeModeBtns = Array.from(root.querySelectorAll('[data-lattice-mode]'));
+    const latticeViews = Array.from(root.querySelectorAll('[data-lattice-view]'));
+    const latticeStatusEl = root.querySelector('[data-lattice-status]');
     let latticeMode = 'notes';
 
     function setLatticeMode(mode) {
@@ -257,9 +259,7 @@
       for (const btn of latticeModeBtns) {
         const isMatch = btn.getAttribute('data-lattice-mode') === latticeMode;
         btn.classList.toggle('active', isMatch);
-        if (btn.hasAttribute('aria-pressed')) {
-          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-        }
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
       }
       for (const viewEl of latticeViews) {
         const isMatch = viewEl.getAttribute('data-lattice-view') === latticeMode;
@@ -283,7 +283,7 @@
         const nextMode = btn.getAttribute('data-lattice-mode');
         if (!nextMode) return;
         setLatticeMode(nextMode);
-        if (currentView === 'lattice') {
+        if (currentView === 'lattice' && !document.hidden && inView) {
           clearPanelTimers();
           scheduleLatticeCycle(8000);
         }
@@ -305,17 +305,17 @@
         chips: ['\u2713 Created Block Party.odt', '\u2713 Ready to print or publish'],
       },
       {
-        question: 'What do I have tomorrow afternoon before we head to the lake?',
+        question: 'What is left on my calendar today before we head to the lake?',
         answer:
           'You have Book Club Prep at 11:00 AM, an open afternoon window to pack, and Lake House Kickoff at 4:30 PM with Mike, Sarah, and Dan. No conflicts found.',
         chips: ['\u2713 Checked Family Calendar', '\u2713 0 schedule conflicts'],
       },
     ];
-    const aiQuestionEl = q(root, '[data-ai-question]');
-    const aiAnswerEl = q(root, '[data-ai-answer]');
-    const aiActionsEl = q(root, '[data-ai-actions]');
-    const aiActionChips = qa(aiActionsEl, '.ai-action-chip');
-    const aiPromptChips = qa(root, '[data-ai-prompt]');
+    const aiQuestionEl = root.querySelector('[data-ai-question]');
+    const aiAnswerEl = root.querySelector('[data-ai-answer]');
+    const aiActionsEl = root.querySelector('[data-ai-actions]');
+    const aiActionChips = aiActionsEl ? Array.from(aiActionsEl.querySelectorAll('.ai-action-chip')) : [];
+    const aiPromptChips = Array.from(root.querySelectorAll('[data-ai-prompt]'));
     let aiScenarioIdx = 0;
 
     function runAiScenario(idx, autoAdvanceDelay) {
@@ -373,7 +373,7 @@
     }
 
     // 5. Bitcoin Wallet incoming payment pulse
-    const btcLiveEl = q(root, '[data-btc-live]');
+    const btcLiveEl = root.querySelector('[data-btc-live]');
     function startBitcoinLoop() {
       if (!btcLiveEl) return;
       if (prefersReduced) {
@@ -390,6 +390,7 @@
 
     function startActivePanel(view) {
       clearPanelTimers();
+      if (document.hidden || !inView) return;
       if (view === 'talon') {
         startChatLoop();
       } else if (view === 'calendar') {
@@ -459,6 +460,26 @@
       });
     }
 
+    if (typeof IntersectionObserver !== 'undefined') {
+      const showcaseObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const nextInView = Boolean(entry.isIntersecting);
+            if (nextInView !== inView) {
+              inView = nextInView;
+              if (inView) {
+                startActivePanel(currentView);
+              } else {
+                clearPanelTimers();
+              }
+            }
+          }
+        },
+        { rootMargin: '120px 0px' },
+      );
+      showcaseObserver.observe(root);
+    }
+
     if (typeof document.addEventListener === 'function') {
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
@@ -469,9 +490,14 @@
       });
     }
 
-    if (!document.hidden) {
-      startActivePanel(currentView);
+    if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
+      reducedMotionQuery.addEventListener('change', (e) => {
+        prefersReduced = Boolean(e.matches);
+        startActivePanel(currentView);
+      });
     }
+
+    startActivePanel(currentView);
   }
   initProductShowcase();
 
