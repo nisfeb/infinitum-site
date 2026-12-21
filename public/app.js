@@ -293,7 +293,9 @@
 
         schedule(runChatCycle, 6800);
       }
-      schedule(runChatCycle, 900);
+      if (chatTypingEl || chatIncomingEl || chatReactPopEl || phoneLiveEl) {
+        schedule(runChatCycle, 900);
+      }
     }
 
     // 2. Calendar event creation animation (real #modal -> Save click -> .blk pop -> #toast)
@@ -312,6 +314,7 @@
     }
 
     function runCalendarCycle(loopAfter) {
+      if (!calPopoverEl && !calNewEventEl && !calToastEl) return;
       if (calNewEventEl) calNewEventEl.classList.remove('is-created');
       if (calToastEl) calToastEl.classList.remove('is-visible');
       if (calSaveEl) calSaveEl.classList.remove('is-clicking');
@@ -384,7 +387,7 @@
     }
 
     function scheduleLatticeCycle(delayMs) {
-      if (isAnimationSuppressed() || userTookOver.has('lattice')) return;
+      if (isAnimationSuppressed() || userTookOver.has('lattice') || latticeViews.length === 0) return;
       schedule(() => {
         setLatticeMode(latticeMode === 'notes' ? 'odf' : 'notes');
         scheduleLatticeCycle(4400);
@@ -1554,13 +1557,15 @@
     }
   }
   function scheduleFrame() {
-    if (!rafId) {
+    if (!rafId && (rHero || rCore || rCipher)) {
       rafId = requestAnimationFrame(frame);
     }
   }
-  motionStateListeners.push(() => {
+  if (rHero || rCore || rCipher) {
+    motionStateListeners.push(() => {
+      scheduleFrame();
+    });
+    window.addEventListener('resize', scheduleFrame, { passive: true });
     scheduleFrame();
-  });
-  window.addEventListener('resize', scheduleFrame, { passive: true });
-  scheduleFrame();
+  }
 })();

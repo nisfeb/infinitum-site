@@ -5,6 +5,7 @@ Public static marketing website for [infinitum.systems](https://infinitum.system
 ## Structure
 
 - `public/index.html`: Landing page markup with interactive hero showcase, pricing comparison table, and FAQ (strict CSP compatible; no inline scripts or inline styles)
+- `public/light/index.html` & `public/light.css`: Parallel light-grayscale A/B marketing variant served at `/light` (coexists with `/`, strict CSP compatible, WCAG AA contrast, large accessible controls)
 - `public/privacy.html` & `public/terms.html`: Managed-hosting Privacy Policy and Terms of Service
 - `public/styles.css`: Page styles, animated background gradient wave, showcase mockup animations, and responsive rules
 - `public/app.js`: Interactive hero showcase controller, WebGL shaders and 3D topology transition, Google Play badge activation, and live availability pill hydration via `https://join.infinitum.systems/api/public-status`
