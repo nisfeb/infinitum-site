@@ -296,14 +296,16 @@
       schedule(runChatCycle, 900);
     }
 
-    // 2. Calendar event creation animation (popover -> bouncy event pop -> synced toast)
+    // 2. Calendar event creation animation (real #modal -> Save click -> .blk pop -> #toast)
     const calReplayBtn = root.querySelector('[data-cal-replay]');
     const calPopoverEl = root.querySelector('[data-cal-popover]');
+    const calSaveEl = root.querySelector('[data-cal-save]');
     const calNewEventEl = root.querySelector('[data-cal-new-event]');
     const calToastEl = root.querySelector('[data-cal-toast]');
 
     function setCalendarRestingState() {
       if (calReplayBtn) calReplayBtn.classList.remove('is-pulsing');
+      if (calSaveEl) calSaveEl.classList.remove('is-clicking');
       if (calPopoverEl) calPopoverEl.classList.remove('is-open');
       if (calNewEventEl) calNewEventEl.classList.add('is-created');
       if (calToastEl) calToastEl.classList.add('is-visible');
@@ -312,11 +314,17 @@
     function runCalendarCycle(loopAfter) {
       if (calNewEventEl) calNewEventEl.classList.remove('is-created');
       if (calToastEl) calToastEl.classList.remove('is-visible');
+      if (calSaveEl) calSaveEl.classList.remove('is-clicking');
       if (calReplayBtn) calReplayBtn.classList.add('is-pulsing');
       if (calPopoverEl) calPopoverEl.classList.add('is-open');
 
       schedule(() => {
+        if (calSaveEl) calSaveEl.classList.add('is-clicking');
+      }, 1450);
+
+      schedule(() => {
         if (calReplayBtn) calReplayBtn.classList.remove('is-pulsing');
+        if (calSaveEl) calSaveEl.classList.remove('is-clicking');
         if (calPopoverEl) calPopoverEl.classList.remove('is-open');
         if (calNewEventEl) calNewEventEl.classList.add('is-created');
       }, 1750);
@@ -343,11 +351,13 @@
       });
     }
 
-    // 3. Lattice Docs Notes <-> ODF Rich-Text switcher
+    // 3. Lattice Docs Markdown Split <-> <lat-writer> ODF Rich-Text switcher
     const latticeStage = root.querySelector('[data-lattice-stage]');
     const latticeModeBtns = Array.from(root.querySelectorAll('[data-lattice-mode]'));
     const latticeViews = Array.from(root.querySelectorAll('[data-lattice-view]'));
     const latticeStatusEl = root.querySelector('[data-lattice-status]');
+    const latticePathEl = root.querySelector('[data-lattice-path]');
+    const latticeKindEl = root.querySelector('[data-lattice-kind]');
     let latticeMode = 'notes';
 
     function setLatticeMode(mode) {
@@ -362,8 +372,14 @@
         const isMatch = viewEl.getAttribute('data-lattice-view') === latticeMode;
         viewEl.classList.toggle('is-active', isMatch);
       }
+      if (latticePathEl) {
+        latticePathEl.textContent = latticeMode === 'odf' ? 'circle/block-party' : 'circle/lake-packing';
+      }
+      if (latticeKindEl) {
+        latticeKindEl.textContent = latticeMode === 'odf' ? 'fodt \u25BE' : 'md \u25BE';
+      }
       if (latticeStatusEl) {
-        latticeStatusEl.textContent = latticeMode === 'odf' ? 'OpenDocument Format' : 'Offline Synced';
+        latticeStatusEl.textContent = latticeMode === 'odf' ? 'OpenDocument Format' : 'md \u00B7 rev 12';
       }
     }
 
@@ -387,33 +403,62 @@
       });
     }
 
-    // 4. Private AI ("Ask Jake") streaming showcase
+    // 4. Real Talon Built-In AI Assistant (ToolTimelineCard -> streaming Markdown -> AnswerCard/ConfirmCard)
     const AI_SCENARIOS = [
       {
         question: 'Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.',
         answer:
-          'Here is your Lake House roundup from #weekend-plans: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.',
+          'Here is your Lake House roundup from Lake House Crew: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.',
+        toolsRunning: 'Running search_history...',
+        toolsDone: 'Used 2 tools \u00B7 156ms',
+        stepsRunning: ['\u2192 search_history...', '\u2192 calendar_list...'],
+        stepsDone: ['\u2713 search_history \u00B7 94ms', '\u2713 calendar_list \u00B7 62ms'],
         chips: ['\u2713 Drafted Calendar: Sat 6:30 PM', '\u2713 Linked Lake Packing.md'],
       },
       {
         question: 'Turn our Oak Street notes into a friendly block party invite in Lattice ODF.',
         answer:
-          'Done! I created Block Party.odt in your Circle Vault with the 3:00 PM kids games, 5:00 PM grill schedule, and 7:30 PM backyard movie, formatted for printing or sharing with neighbors.',
-        chips: ['\u2713 Created Block Party.odt', '\u2713 Ready to print or publish'],
+          'Done! I created Block Party.fodt in your circle folder with the 3:00 PM kids games, 5:00 PM grill schedule, and 7:30 PM backyard movie, ready to edit in Writer or export to .odt.',
+        toolsRunning: 'Running lattice_read...',
+        toolsDone: 'Used 2 tools \u00B7 184ms',
+        stepsRunning: ['\u2192 lattice_read...', '\u2192 writer_draft...'],
+        stepsDone: ['\u2713 lattice_read \u00B7 72ms', '\u2713 writer_draft \u00B7 112ms'],
+        chips: ['\u2713 Created Block Party.fodt', '\u2713 Exportable as .odt'],
       },
       {
         question: 'What is left on my calendar today before we head to the lake?',
         answer:
           'You have Book Club Prep at 11:00 AM, an open afternoon window to pack, and Lake House Kickoff at 4:30 PM with Sarah, Dan, and Katie. No conflicts found.',
+        toolsRunning: 'Running calendar_window...',
+        toolsDone: 'Used 2 tools \u00B7 118ms',
+        stepsRunning: ['\u2192 calendar_window...', '\u2192 check_conflicts...'],
+        stepsDone: ['\u2713 calendar_window \u00B7 68ms', '\u2713 check_conflicts \u00B7 50ms'],
         chips: ['\u2713 Checked Family Calendar', '\u2713 0 schedule conflicts'],
       },
     ];
     const aiQuestionEl = root.querySelector('[data-ai-question]');
     const aiAnswerEl = root.querySelector('[data-ai-answer]');
     const aiActionsEl = root.querySelector('[data-ai-actions]');
+    const aiToolsEl = root.querySelector('[data-ai-tools]');
+    const aiToolLabelEl = root.querySelector('[data-ai-tool-label]');
+    const aiToolSteps = Array.from(root.querySelectorAll('[data-ai-tool-step]'));
     const aiActionChips = aiActionsEl ? Array.from(aiActionsEl.querySelectorAll('.ai-action-chip')) : [];
     const aiPromptChips = Array.from(root.querySelectorAll('[data-ai-prompt]'));
     let aiScenarioIdx = 0;
+
+    function setAiToolsState(scenario, running) {
+      if (aiToolsEl) {
+        aiToolsEl.classList.toggle('is-running', running);
+        aiToolsEl.classList.toggle('is-done', !running);
+      }
+      if (aiToolLabelEl) {
+        aiToolLabelEl.textContent = running ? scenario.toolsRunning : scenario.toolsDone;
+      }
+      const steps = running ? scenario.stepsRunning : scenario.stepsDone;
+      for (let i = 0; i < aiToolSteps.length; i++) {
+        if (steps[i]) aiToolSteps[i].textContent = steps[i];
+      }
+    }
 
     function runAiScenario(idx, autoAdvanceDelay) {
       aiScenarioIdx = ((idx % AI_SCENARIOS.length) + AI_SCENARIOS.length) % AI_SCENARIOS.length;
@@ -430,6 +475,7 @@
       }
 
       if (isAnimationSuppressed() || !aiAnswerEl) {
+        setAiToolsState(scenario, false);
         if (aiAnswerEl) {
           aiAnswerEl.classList.remove('is-streaming');
           aiAnswerEl.textContent = scenario.answer;
@@ -439,6 +485,7 @@
       }
 
       if (aiActionsEl) aiActionsEl.classList.remove('is-visible');
+      setAiToolsState(scenario, true);
       aiAnswerEl.textContent = '';
       aiAnswerEl.classList.add('is-streaming');
 
@@ -457,7 +504,10 @@
           }
         }
       }
-      schedule(stepWord, 180);
+      schedule(() => {
+        setAiToolsState(scenario, false);
+        stepWord();
+      }, 420);
     }
 
     for (const chip of aiPromptChips) {
@@ -470,20 +520,121 @@
       });
     }
 
-    // 5. Bitcoin Wallet incoming payment pulse
+    // 5. Real Gevolut SPV Bitcoin Wallet (Contact Send modal -> address request -> broadcast -> Activity)
     const btcLiveEl = root.querySelector('[data-btc-live]');
+    const gvSendReplayBtn = root.querySelector('[data-gv-send-replay]');
+    const gvSendModalEl = root.querySelector('[data-gv-send-modal]');
+    const gvSendStatusEl = root.querySelector('[data-gv-send-status]');
+    const gvSyncEl = root.querySelector('[data-gv-sync]');
+    const gvTabBtns = Array.from(root.querySelectorAll('[data-gv-tab]'));
+    const gvPanels = Array.from(root.querySelectorAll('[data-gv-panel]'));
+
+    function setGevolutTab(tab) {
+      const target = tab === 'addresses' ? 'addresses' : 'activity';
+      for (const btn of gvTabBtns) {
+        const isMatch = btn.getAttribute('data-gv-tab') === target;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      }
+      for (const panel of gvPanels) {
+        const isMatch = panel.getAttribute('data-gv-panel') === target;
+        panel.classList.toggle('is-active', isMatch);
+      }
+    }
+
+    for (const btn of gvTabBtns) {
+      btn.addEventListener('click', () => {
+        const nextTab = btn.getAttribute('data-gv-tab');
+        if (!nextTab) return;
+        userTookOver.add('bitcoin');
+        clearPanelTimers();
+        setGevolutRestingState();
+        setGevolutTab(nextTab);
+      });
+    }
+
+    function setGevolutRestingState() {
+      if (gvSendReplayBtn) gvSendReplayBtn.classList.remove('is-pulsing');
+      if (gvSendModalEl) gvSendModalEl.classList.remove('is-open');
+      if (gvSyncEl) gvSyncEl.classList.remove('spinning');
+      if (gvSendStatusEl) {
+        gvSendStatusEl.classList.remove('is-success');
+        gvSendStatusEl.textContent = 'Requesting address from Katie...';
+      }
+      if (btcLiveEl) btcLiveEl.classList.add('is-visible');
+    }
+
+    function runGevolutCycle(loopAfter) {
+      setGevolutTab('activity');
+      if (btcLiveEl) btcLiveEl.classList.remove('is-visible');
+      if (gvSyncEl) gvSyncEl.classList.remove('spinning');
+      if (gvSendReplayBtn) gvSendReplayBtn.classList.add('is-pulsing');
+      if (gvSendStatusEl) {
+        gvSendStatusEl.classList.remove('is-success');
+        gvSendStatusEl.textContent = 'Requesting address from Katie...';
+      }
+      if (gvSendModalEl) gvSendModalEl.classList.add('is-open');
+
+      schedule(() => {
+        if (gvSendStatusEl) gvSendStatusEl.textContent = 'Building & broadcasting to Katie...';
+      }, 900);
+
+      schedule(() => {
+        if (gvSendStatusEl) {
+          gvSendStatusEl.textContent = 'Transaction broadcast!';
+          gvSendStatusEl.classList.add('is-success');
+        }
+      }, 1700);
+
+      schedule(() => {
+        if (gvSendReplayBtn) gvSendReplayBtn.classList.remove('is-pulsing');
+        if (gvSendModalEl) gvSendModalEl.classList.remove('is-open');
+        if (gvSyncEl) gvSyncEl.classList.add('spinning');
+        if (btcLiveEl) btcLiveEl.classList.add('is-visible');
+      }, 2400);
+
+      schedule(() => {
+        if (gvSyncEl) gvSyncEl.classList.remove('spinning');
+      }, 3300);
+
+      if (loopAfter && !isAnimationSuppressed()) {
+        schedule(() => runGevolutCycle(true), 6800);
+      }
+    }
+
+    if (gvSendReplayBtn) {
+      gvSendReplayBtn.addEventListener('click', () => {
+        userTookOver.add('bitcoin');
+        clearPanelTimers();
+        if (isAnimationSuppressed()) {
+          if (gvSendModalEl) gvSendModalEl.classList.add('is-open');
+          schedule(() => setGevolutRestingState(), 1100);
+        } else {
+          runGevolutCycle(false);
+        }
+      });
+    }
+
     function startBitcoinLoop() {
       if (!btcLiveEl) return;
       if (isAnimationSuppressed()) {
-        btcLiveEl.classList.add('is-visible');
+        setGevolutRestingState();
         return;
       }
-      function pulseTx() {
-        btcLiveEl.classList.remove('is-visible');
-        schedule(() => btcLiveEl.classList.add('is-visible'), 360);
-        schedule(pulseTx, 6000);
+      if (!gvSendModalEl) {
+        function pulseTx() {
+          btcLiveEl.classList.remove('is-visible');
+          schedule(() => btcLiveEl.classList.add('is-visible'), 360);
+          schedule(pulseTx, 6000);
+        }
+        pulseTx();
+        return;
       }
-      pulseTx();
+      if (userTookOver.has('bitcoin')) {
+        setGevolutRestingState();
+        return;
+      }
+      runGevolutCycle(true);
     }
 
     function setAllRestingStates() {
@@ -491,12 +642,13 @@
       setCalendarRestingState();
       setLatticeMode(latticeMode);
       const scenario = AI_SCENARIOS[aiScenarioIdx];
+      setAiToolsState(scenario, false);
       if (aiAnswerEl) {
         aiAnswerEl.classList.remove('is-streaming');
         aiAnswerEl.textContent = scenario.answer;
       }
       if (aiActionsEl) aiActionsEl.classList.add('is-visible');
-      if (btcLiveEl) btcLiveEl.classList.add('is-visible');
+      setGevolutRestingState();
     }
 
     function startActivePanel(view) {

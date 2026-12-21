@@ -107,7 +107,6 @@ test('all public HTML pages are free of placeholder names and showcase uses Amer
     'assets/avatar-dan.svg',
     'assets/avatar-katie.svg',
     'assets/avatar-tyler.svg',
-    'assets/avatar-jake.svg',
   ];
   for (const rel of expectedAvatars) {
     assert.ok(showcaseHtml.includes(`src="/${rel}"`), `Expected avatar reference /${rel} in showcase`);
@@ -395,7 +394,9 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
   const calToast = createMockElement('div', { class: 'is-visible' });
 
   const latticeStage = createMockElement('div', { 'data-mode': 'notes' });
-  const latticeStatus = createMockElement('span', { textContent: 'Offline Synced' });
+  const latticeStatus = createMockElement('span', { textContent: 'md · rev 12' });
+  const latticePath = createMockElement('span', { textContent: 'circle/lake-packing' });
+  const latticeKind = createMockElement('span', { textContent: 'md ▾' });
   const latticeBtns = ['notes', 'odf'].map((m, idx) =>
     createMockElement('button', {
       class: idx === 0 ? 'active' : '',
@@ -409,6 +410,9 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
 
   const aiQuestion = createMockElement('div');
   const aiAnswer = createMockElement('p');
+  const aiTools = createMockElement('div', { class: 'is-done' });
+  const aiToolLabel = createMockElement('span');
+  const aiToolSteps = ['0', '1'].map((i) => createMockElement('span', { 'data-ai-tool-step': i }));
   const aiChip1 = createMockElement('span', { class: 'ai-action-chip' });
   const aiChip2 = createMockElement('span', { class: 'ai-action-chip' });
   const aiActions = createMockElement('div', {}, { '.ai-action-chip': [aiChip1, aiChip2] });
@@ -421,6 +425,20 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
   );
 
   const btcLive = createMockElement('div', { class: 'is-visible' });
+  const gvSendReplay = createMockElement('button');
+  const gvSendModal = createMockElement('div');
+  const gvSendStatus = createMockElement('div');
+  const gvSync = createMockElement('span');
+  const gvTabs = ['activity', 'addresses'].map((t, idx) =>
+    createMockElement('button', {
+      class: idx === 0 ? 'active' : '',
+      'aria-pressed': idx === 0 ? 'true' : 'false',
+      'data-gv-tab': t,
+    }),
+  );
+  const gvPanels = ['activity', 'addresses'].map((t, idx) =>
+    createMockElement('div', { class: idx === 0 ? 'is-active' : '', 'data-gv-panel': t }),
+  );
   const copyYear = createMockElement('span');
   const joinLink = createMockElement('a', { href: 'https://join.infinitum.systems/join?plan=annual_72' });
 
@@ -452,13 +470,24 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
       '[data-cal-toast]': [calToast],
       '[data-lattice-stage]': [latticeStage],
       '[data-lattice-status]': [latticeStatus],
+      '[data-lattice-path]': [latticePath],
+      '[data-lattice-kind]': [latticeKind],
       '[data-lattice-mode]': latticeBtns,
       '[data-lattice-view]': latticeViews,
       '[data-ai-question]': [aiQuestion],
       '[data-ai-answer]': [aiAnswer],
+      '[data-ai-tools]': [aiTools],
+      '[data-ai-tool-label]': [aiToolLabel],
+      '[data-ai-tool-step]': aiToolSteps,
       '[data-ai-actions]': [aiActions],
       '[data-ai-prompt]': aiPrompts,
       '[data-btc-live]': [btcLive],
+      '[data-gv-send-replay]': [gvSendReplay],
+      '[data-gv-send-modal]': [gvSendModal],
+      '[data-gv-send-status]': [gvSendStatus],
+      '[data-gv-sync]': [gvSync],
+      '[data-gv-tab]': gvTabs,
+      '[data-gv-panel]': gvPanels,
     },
   );
 
@@ -673,15 +702,25 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     calToast,
     latticeStage,
     latticeStatus,
+    latticePath,
+    latticeKind,
     latticeBtns,
     latticeViews,
     aiQuestion,
     aiAnswer,
+    aiTools,
+    aiToolLabel,
     aiActions,
     aiChip1,
     aiChip2,
     aiPrompts,
     btcLive,
+    gvSendReplay,
+    gvSendModal,
+    gvSendStatus,
+    gvSync,
+    gvTabs,
+    gvPanels,
     joinLink,
     setHidden(val) {
       docObj.hidden = val;
@@ -735,12 +774,13 @@ test('reduced motion shows resting states with zero looping timers and allows in
   assert.equal(h.aiActions.classList.contains('is-visible'), true);
   assert.equal(h.clock.timers.size, 0);
 
-  // Clicking AI prompt chip #1 updates Ask Jake's question, answer, and action chips
+  // Clicking AI conversation #1 updates Talon Assistant's question, answer, tools, and action chips
   h.aiPrompts[1].click();
   assert.equal(h.aiPrompts[1].getAttribute('aria-pressed'), 'true');
   assert.match(h.aiQuestion.textContent, /Oak Street/);
-  assert.match(h.aiAnswer.textContent, /Block Party\.odt/);
-  assert.match(h.aiChip1.textContent, /Block Party\.odt/);
+  assert.match(h.aiAnswer.textContent, /Block Party\.fodt/);
+  assert.match(h.aiChip1.textContent, /Block Party\.fodt/);
+  assert.equal(h.aiTools.classList.contains('is-done'), true);
 
   // Keyboard ArrowRight from AI (index 3) moves to Bitcoin (index 4) and focuses it
   let prevented = false;
@@ -763,7 +803,15 @@ test('reduced motion shows resting states with zero looping timers and allows in
   assert.equal(h.latticeBtns[1].getAttribute('aria-pressed'), 'true');
   assert.equal(h.latticeViews[1].classList.contains('is-active'), true);
   assert.equal(h.latticeViews[0].classList.contains('is-active'), false);
+  assert.equal(h.latticePath.textContent, 'circle/block-party');
+  assert.equal(h.latticeKind.textContent, 'fodt ▾');
   assert.equal(h.latticeStatus.textContent, 'OpenDocument Format');
+
+  // Clicking Gevolut Addresses tab toggles between Activity and Addresses
+  h.gvTabs[1].click();
+  assert.equal(h.gvTabs[1].getAttribute('aria-pressed'), 'true');
+  assert.equal(h.gvPanels[1].classList.contains('is-active'), true);
+  assert.equal(h.gvPanels[0].classList.contains('is-active'), false);
 
   // Clicking emoji reaction pill toggles count and pressed state
   h.reactPill.click();
@@ -854,27 +902,39 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   h.clock.advance(10000);
   assert.equal(h.latticeStage.getAttribute('data-mode'), 'notes');
 
-  // 4. AI streams words incrementally without leaking timer IDs (exactly 1 auto-advance timer left)
+  // 4. AI runs real ToolTimelineCard then streams words without leaking timer IDs (1 auto-advance timer left)
   h.tabs[3].click();
+  assert.equal(h.aiTools.classList.contains('is-running'), true);
   assert.equal(h.aiAnswer.classList.contains('is-streaming'), true);
   assert.equal(h.aiActions.classList.contains('is-visible'), false);
-  h.clock.advance(2500);
+  h.clock.advance(2800);
+  assert.equal(h.aiTools.classList.contains('is-done'), true);
   assert.equal(h.aiAnswer.classList.contains('is-streaming'), false);
   assert.equal(h.aiActions.classList.contains('is-visible'), true);
   assert.match(h.aiAnswer.textContent, /Lake House roundup/);
   assert.equal(h.clock.timers.size, 1);
 
-  // Clicking an AI prompt chip streams that prompt and stops auto-advance
+  // Clicking an AI conversation card streams that prompt and stops auto-advance
   h.aiPrompts[2].click();
-  h.clock.advance(2500);
+  h.clock.advance(2800);
   assert.match(h.aiQuestion.textContent, /calendar today/);
   assert.equal(h.clock.timers.size, 0);
 
-  // 5. Bitcoin incoming payment row animates in
+  // 5. Gevolut opens peer-to-peer Contact Send modal, broadcasts, then animates Activity row
   h.tabs[4].click();
+  assert.equal(h.gvSendModal.classList.contains('is-open'), true);
   assert.equal(h.btcLive.classList.contains('is-visible'), false);
-  h.clock.advance(400);
+  assert.match(h.gvSendStatus.textContent, /Requesting address/);
+  h.clock.advance(950);
+  assert.match(h.gvSendStatus.textContent, /Building & broadcasting/);
+  h.clock.advance(800);
+  assert.match(h.gvSendStatus.textContent, /Transaction broadcast/);
+  h.clock.advance(700);
+  assert.equal(h.gvSendModal.classList.contains('is-open'), false);
   assert.equal(h.btcLive.classList.contains('is-visible'), true);
+  assert.equal(h.gvSync.classList.contains('spinning'), true);
+  h.clock.advance(1000);
+  assert.equal(h.gvSync.classList.contains('spinning'), false);
 
   // 6. Pause toggle button pauses all animations (showcase, background wave, WebGL), draws off-screen canvases once as a still frame, then resumes
   h.tabs[0].click();
