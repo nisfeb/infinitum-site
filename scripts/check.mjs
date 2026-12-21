@@ -291,7 +291,9 @@ assert(/7-day free trial/i.test(lightHtml), '7-day free trial must be highlighte
 assert(!/you own the server/i.test(lightHtml), 'public/light/index.html must not imply physical server ownership');
 assert(!/Apple App Store/i.test(lightHtml), 'Forbidden "Apple App Store" phrasing in public/light/index.html');
 assert(
-  !/<a\b[^>]*\bhref="(?:https:\/\/infinitum\.systems)?\/(?:#[^"]*|index\.html[^"]*)?"/i.test(lightHtml),
+  !/<a\b[^>]*\bhref="(?:https?:\/\/(?:www\.)?infinitum\.systems(?:\/(?:[?#][^"]*|index\.html[^"]*)?|[?#][^"]*)?|\/(?:[?#][^"]*|index\.html[^"]*)?)"/i.test(
+    lightHtml,
+  ),
   'public/light/index.html should not leak variant-B visitors to / mid-session',
 );
 assert(

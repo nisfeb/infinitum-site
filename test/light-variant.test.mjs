@@ -78,7 +78,7 @@ test('/light files coexist with untouched /, preserve A/B isolation, and serve l
   assert.match(lightHtml, /<link rel="canonical" href="https:\/\/infinitum\.systems\/"\s*\/>/);
   assert.doesNotMatch(
     lightHtml,
-    /<a\b[^>]*\bhref="(?:https:\/\/infinitum\.systems)?\/(?:#[^"]*|index\.html[^"]*)?"/i,
+    /<a\b[^>]*\bhref="(?:https?:\/\/(?:www\.)?infinitum\.systems(?:\/(?:[?#][^"]*|index\.html[^"]*)?|[?#][^"]*)?|\/(?:[?#][^"]*|index\.html[^"]*)?)"/i,
     '/light must not link directly to / mid-session and contaminate A/B attribution',
   );
   assert.ok(lightHtml.includes('href="/privacy.html?variant=light"'), '/light Privacy link must preserve variant=light');
