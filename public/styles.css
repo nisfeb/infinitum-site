@@ -2950,10 +2950,10 @@ section.alt {
 /* Dedicated AI Product Category */
 .ai-category {
   margin-top: 24px;
-  padding: 28px 26px;
-  border-radius: 10px;
-  border: 1px solid rgba(245, 158, 11, 0.28);
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(11, 16, 26, 0.92) 56%);
+  padding: 26px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 28px;
@@ -2977,9 +2977,8 @@ section.alt {
   gap: 12px;
 }
 .ai-point {
-  background: rgba(6, 10, 18, 0.8);
+  background: rgba(6, 10, 18, 0.72);
   border: 1px solid var(--line);
-  border-left: 2px solid var(--amber);
   border-radius: 6px;
   padding: 13px 15px;
   display: flex;
@@ -3443,6 +3442,8 @@ footer {
 }
 
 @media (max-width: 560px) {
+  .win-bar { grid-template-columns: auto 1fr; }
+  .win-title { text-align: left; }
   .rcal-head-row,
   .rcal-allday-row,
   .rcal-grid { grid-template-columns: 32px repeat(2, minmax(0, 1fr)); }

@@ -48,7 +48,11 @@ test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), and A
 
   // Extraneous AI-style decorative chrome removed from hero
   for (const chromeClass of ['hero-glow', 'hero-meta', 'win-status', 'pv-pill', 'pause-dot']) {
-    assert.ok(!heroRegion.includes(`class="${chromeClass}`), `Extraneous hero chrome .${chromeClass} should be removed`);
+    assert.doesNotMatch(
+      heroRegion,
+      new RegExp(`class="[^"]*\\b${chromeClass}\\b`),
+      `Extraneous hero chrome .${chromeClass} should be removed`,
+    );
   }
 
   // Interactive tabs and panels for Chat, Calendar, Lattice, and AI Assistant
@@ -188,6 +192,11 @@ test('CSS defines bouncy mockup animations, zero-shift stacking, pause support, 
     'CSS must disable entrance animations when paused so newly selected panels never freeze at opacity 0',
   );
   assert.ok(stylesCss.includes('.showcase-stage {\n  position: relative;\n  scroll-margin-top: 76px;\n}'), 'Showcase stage should set scroll-margin-top so sticky header does not cover title bar');
+  assert.match(
+    stylesCss,
+    /@media\s*\(max-width:\s*560px\)\s*\{[^}]*\.win-bar\s*\{\s*grid-template-columns:\s*auto\s+1fr;\s*\}/,
+    'Mobile .win-bar below 560px must collapse right spacer column so window titles do not truncate prematurely',
+  );
   assert.match(
     stylesCss,
     /@media\s*\(max-width:\s*374px\)\s*\{[^}]*\.nav-links\s+a:not\(\.nav-cta\)\s*\{\s*display:\s*none;\s*\}/,
