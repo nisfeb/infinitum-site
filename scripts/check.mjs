@@ -176,11 +176,22 @@ for (const [name, pageHtml] of [
   ['privacy.html', privacyHtml],
   ['terms.html', termsHtml],
 ]) {
-  for (const m of pageHtml.matchAll(/href="https:\/\/join\.infinitum\.systems\/join\?plan=([^"&]+)(?:&(?:amp;)?[^"]*)?"/g)) {
-    assert(
-      allowedCheckoutPlans.has(m[1]),
-      `Unexpected checkout plan ID "${m[1]}" in public/${name} (expected one of: ${[...allowedCheckoutPlans].join(', ')})`,
-    );
+  for (const m of pageHtml.matchAll(/href="(https:\/\/join\.infinitum\.systems\/join[^"]*)"/g)) {
+    const decodedHref = m[1].replace(/&amp;/g, '&');
+    let parsed;
+    try {
+      parsed = new URL(decodedHref);
+    } catch {
+      failures.push(`Invalid checkout URL "${decodedHref}" in public/${name}`);
+      continue;
+    }
+    const plan = parsed.searchParams.get('plan');
+    if (plan !== null) {
+      assert(
+        allowedCheckoutPlans.has(plan),
+        `Unexpected checkout plan ID "${plan}" in public/${name} (expected one of: ${[...allowedCheckoutPlans].join(', ')})`,
+      );
+    }
   }
   for (const m of pageHtml.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/gi)) {
     assert(
@@ -279,7 +290,10 @@ for (const m of lightHtml.matchAll(/href="(https:\/\/join\.infinitum\.systems\/j
 assert(/7-day free trial/i.test(lightHtml), '7-day free trial must be highlighted in public/light/index.html');
 assert(!/you own the server/i.test(lightHtml), 'public/light/index.html must not imply physical server ownership');
 assert(!/Apple App Store/i.test(lightHtml), 'Forbidden "Apple App Store" phrasing in public/light/index.html');
-assert(!/href="\/"/.test(lightHtml), 'public/light/index.html should not leak variant-B visitors to / mid-session');
+assert(
+  !/<a\b[^>]*\bhref="(?:https:\/\/infinitum\.systems)?\/(?:#[^"]*|index\.html[^"]*)?"/i.test(lightHtml),
+  'public/light/index.html should not leak variant-B visitors to / mid-session',
+);
 assert(
   lightFaqMatch &&
     /personal computer/i.test(lightFaqMatch[0]) &&
@@ -290,8 +304,26 @@ assert(
 assert(lightHtml.includes('https://apps.apple.com/app/id6789777641'), 'Missing App Store link in public/light/index.html');
 assert(lightHtml.includes('src="/assets/badge-app-store.svg"'), 'Missing App Store badge in public/light/index.html');
 assert(lightHtml.includes('https://portal.infinitum.systems/portal'), 'Missing Portal link in public/light/index.html');
-assert(lightHtml.includes('href="/privacy.html"'), 'Missing Privacy link in public/light/index.html');
-assert(lightHtml.includes('href="/terms.html"'), 'Missing Terms link in public/light/index.html');
+assert(
+  lightHtml.includes('href="/privacy.html?variant=light"'),
+  'public/light/index.html Privacy link must preserve variant=light attribution',
+);
+assert(
+  lightHtml.includes('href="/terms.html?variant=light"'),
+  'public/light/index.html Terms link must preserve variant=light attribution',
+);
+for (const m of lightHtml.matchAll(/href="(\/[^"#?]+\.html(?:\?[^"]*)?)"/g)) {
+  const relPath = m[1].split('?')[0].replace(/^\//, '');
+  const linkedHtml = existsSync(join(pub, relPath)) ? readFileSync(join(pub, relPath), 'utf8') : '';
+  assert(
+    m[1].includes('variant=light'),
+    `Internal HTML link from /light must carry variant=light: ${m[1]}`,
+  );
+  assert(
+    linkedHtml.includes('class="legal-body"') && linkedHtml.includes('src="/app.js"'),
+    `Page linked from /light (public/${relPath}) must support returning to /light/ via app.js`,
+  );
+}
 assert(lightHtml.includes('mailto:support@infinitum.systems'), 'Missing Support email link in public/light/index.html');
 assert(html.includes('href="/privacy.html"'), 'Missing Privacy link');
 assert(html.includes('href="/terms.html"'), 'Missing Terms link');

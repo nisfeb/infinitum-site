@@ -5,8 +5,37 @@
   }
 
   /* =========================================================================
-     0a. ZERO-COOKIE ATTRIBUTION FORWARDING (?ref / ?utm_*) -> join links
+     0a. ZERO-COOKIE ATTRIBUTION & VARIANT FORWARDING -> join & legal links
      ========================================================================= */
+  function propagateLightVariant() {
+    const incoming = new URLSearchParams(window.location.search);
+    if (incoming.get('variant') !== 'light') return;
+    if (!document.body || !document.body.classList || !document.body.classList.contains('legal-body')) return;
+
+    const links = document.querySelectorAll('a[href]');
+    for (const link of links) {
+      const rawHref = link.getAttribute('href') || '';
+      if (rawHref === '/') {
+        link.setAttribute('href', '/light/');
+      } else if (rawHref.startsWith('/#')) {
+        link.setAttribute('href', `/light/${rawHref.slice(1)}`);
+      } else if (rawHref === '/privacy.html' || rawHref === '/terms.html') {
+        link.setAttribute('href', `${rawHref}?variant=light`);
+      } else if (rawHref.startsWith('https://join.infinitum.systems/')) {
+        try {
+          const u = new URL(link.href || rawHref);
+          if (!u.searchParams.has('variant')) {
+            u.searchParams.set('variant', 'light');
+            link.href = u.toString();
+          }
+        } catch {
+          // Ignore malformed links
+        }
+      }
+    }
+  }
+  propagateLightVariant();
+
   function propagateAttribution() {
     const incoming = new URLSearchParams(window.location.search);
     const keys = ['ref', 'utm_source', 'utm_medium', 'utm_campaign'];
@@ -701,15 +730,6 @@
     lastX: 0,
     lastY: 0,
   };
-
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
-      pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
-    },
-    { passive: true },
-  );
 
   function compileShader(gl, type, src) {
     const sh = gl.createShader(type);
@@ -1443,6 +1463,14 @@
     }
   }
   if (rHero || rCore || rCipher) {
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
+        pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
+      },
+      { passive: true },
+    );
     motionStateListeners.push(() => {
       scheduleFrame();
     });

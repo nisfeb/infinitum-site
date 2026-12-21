@@ -8,6 +8,7 @@ import vm from 'node:vm';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = join(root, 'public');
 const indexHtml = readFileSync(join(pub, 'index.html'), 'utf8');
+const lightHtml = readFileSync(join(pub, 'light/index.html'), 'utf8');
 const stylesCss = readFileSync(join(pub, 'styles.css'), 'utf8');
 const appJs = readFileSync(join(pub, 'app.js'), 'utf8');
 
@@ -46,12 +47,17 @@ test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), and A
   assert.doesNotMatch(stylesCss, /\bgevolut\b|\bgevulot\b/i, 'Gevulot/Gevolut must be removed from styles.css');
   assert.doesNotMatch(appJs, /\bgevolut\b|\bgevulot\b/i, 'Gevulot/Gevolut must be removed from app.js');
 
-  // Extraneous AI-style decorative chrome removed from hero
-  for (const chromeClass of ['hero-glow', 'hero-meta', 'win-status', 'pv-pill', 'pause-dot']) {
+  // Extraneous AI-style decorative chrome removed from hero across / and /light
+  for (const chromeClass of ['hero-glow', 'hero-meta', 'win-status', 'frame-addr', 'pv-pill', 'pause-dot']) {
     assert.doesNotMatch(
       heroRegion,
       new RegExp(`class="[^"]*\\b${chromeClass}\\b`),
       `Extraneous hero chrome .${chromeClass} should be removed`,
+    );
+    assert.doesNotMatch(
+      lightHtml,
+      new RegExp(`class="[^"]*\\b${chromeClass}\\b`),
+      `Extraneous hero chrome .${chromeClass} should be removed from /light`,
     );
   }
 

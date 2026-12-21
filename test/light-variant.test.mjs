@@ -76,7 +76,13 @@ test('/light files coexist with untouched /, preserve A/B isolation, and serve l
   assert.ok(lightHtml.includes('href="/light.css"'), '/light must load its own /light.css');
   assert.ok(!lightHtml.includes('/styles.css'), '/light must stay visually independent from dark /styles.css');
   assert.match(lightHtml, /<link rel="canonical" href="https:\/\/infinitum\.systems\/"\s*\/>/);
-  assert.doesNotMatch(lightHtml, /href="\/"/, '/light must not link directly to / mid-session and contaminate A/B attribution');
+  assert.doesNotMatch(
+    lightHtml,
+    /<a\b[^>]*\bhref="(?:https:\/\/infinitum\.systems)?\/(?:#[^"]*|index\.html[^"]*)?"/i,
+    '/light must not link directly to / mid-session and contaminate A/B attribution',
+  );
+  assert.ok(lightHtml.includes('href="/privacy.html?variant=light"'), '/light Privacy link must preserve variant=light');
+  assert.ok(lightHtml.includes('href="/terms.html?variant=light"'), '/light Terms link must preserve variant=light');
 
   const routes = new Map([
     ['/', ['index.html', 'text/html; charset=utf-8']],
@@ -273,6 +279,14 @@ test('/light preserves variant-tagged 7-day free trial checkout links, compariso
   assert.ok(!lightHtml.includes('data-showcase-tab="bitcoin"') && !lightHtml.includes('id="panel-bitcoin"'), 'Bitcoin/Gevolut preview tab must be removed from /light');
   assert.match(lightHtml, /class="ai-category"/, 'AI should be separated into its own feature category in /light');
   assert.doesNotMatch(lightHtml, /Docs &amp; Optional AI/i, 'Docs & Web card must not bundle AI in /light');
+  assert.ok(lightHtml.includes('Best Value &middot; 12-Mo Lock'), 'Annual plan badge should match / copy');
+  for (const chromeClass of ['hero-glow', 'hero-meta', 'win-status', 'frame-addr', 'pv-pill', 'pause-dot']) {
+    assert.doesNotMatch(
+      lightHtml,
+      new RegExp(`class="[^"]*\\b${chromeClass}\\b`),
+      `Extraneous hero chrome .${chromeClass} should be removed from /light`,
+    );
+  }
   assert.doesNotMatch(lightHtml, /Apple App Store/i, 'Use "App Store" per Apple marketing guidelines');
   assert.doesNotMatch(lightHtml, /\$15(?:\.00)?\b|setup fee|identity fee/i, 'Must not contain stale setup fee copy');
   assert.doesNotMatch(lightHtml, /before day 7/i, 'Use consistent "before your 7-day trial ends" phrasing');
@@ -538,4 +552,88 @@ test('/light markup integrates cleanly with app.js: attribution, status pill, Go
   assert.equal(panels[0].classList.contains('active'), true);
   assert.equal(activeTimeouts.size, 0, 'Wrapping back to Chat tab must not schedule background timeouts');
   assert.equal(activeIntervals.size, 0, 'Wrapping back to Chat tab must not schedule background intervals');
+});
+
+test('legal pages preserve variant=light return links and checkout attribution when opened from /light', () => {
+  for (const page of ['privacy.html', 'terms.html']) {
+    const pageHtml = readFileSync(join(pub, page), 'utf8');
+    const createLink = (attrs) => {
+      const attrMap = new Map(Object.entries(attrs));
+      return {
+        get href() {
+          return attrMap.get('href') || '';
+        },
+        set href(v) {
+          attrMap.set('href', String(v));
+        },
+        getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
+        setAttribute: (k, v) => attrMap.set(k, String(v)),
+      };
+    };
+
+    const runLegal = (search) => {
+      const allLinks = [...pageHtml.matchAll(/<a\b[^>]*\bhref="[^"]*"[^>]*>/g)].map(([tag]) =>
+        createLink(parseTagAttributes(tag)),
+      );
+      const joinLinks = allLinks.filter((l) => l.href.startsWith('https://join.infinitum.systems/'));
+      const winEvents = [];
+      const sandbox = {
+        URL,
+        URLSearchParams,
+        Set,
+        Date,
+        String,
+        window: {
+          location: { search },
+          matchMedia: () => ({ matches: false }),
+          addEventListener: (type) => winEvents.push(type),
+        },
+        document: {
+          body: { classList: { contains: (c) => c === 'legal-body' } },
+          hidden: false,
+          addEventListener: () => {},
+          getElementById: () => null,
+          querySelectorAll: (sel) => {
+            if (sel === 'a[href]') return allLinks;
+            if (sel === 'a[href^="https://join.infinitum.systems/"]') return joinLinks;
+            return [];
+          },
+        },
+        performance: { now: () => 0 },
+        fetch: () => Promise.resolve({ ok: false }),
+      };
+      vm.runInNewContext(appJs, sandbox, { filename: 'public/app.js' });
+      return { allLinks, joinLinks, winEvents };
+    };
+
+    // With ?variant=light&ref=hn, all navigation returns to /light and keeps attribution
+    const lightRun = runLegal('?variant=light&ref=hn');
+    const hrefs = lightRun.allLinks.map((l) => l.getAttribute('href'));
+    assert.ok(!hrefs.includes('/'), `${page} with variant=light must rewrite / to /light/`);
+    assert.ok(!hrefs.some((h) => h.startsWith('/#')), `${page} with variant=light must rewrite /# anchors to /light/#`);
+    assert.ok(hrefs.includes('/light/'), `${page} with variant=light must link back to /light/`);
+    assert.ok(hrefs.includes('/light/#pricing'), `${page} with variant=light must link to /light/#pricing`);
+    assert.ok(hrefs.includes('/light/#faq'), `${page} with variant=light must link to /light/#faq`);
+    assert.ok(hrefs.includes('/privacy.html?variant=light'), `${page} with variant=light must keep variant on privacy link`);
+    assert.ok(hrefs.includes('/terms.html?variant=light'), `${page} with variant=light must keep variant on terms link`);
+    for (const jl of lightRun.joinLinks) {
+      const u = new URL(jl.href);
+      assert.equal(u.searchParams.get('variant'), 'light');
+      assert.equal(u.searchParams.get('ref'), 'hn');
+    }
+    assert.ok(
+      !lightRun.winEvents.includes('pointermove'),
+      `Non-WebGL page ${page} should not register global pointermove listener`,
+    );
+
+    // Without variant=light (control / visitor), legal links stay pointed at /
+    const controlRun = runLegal('');
+    const controlHrefs = controlRun.allLinks.map((l) => l.getAttribute('href'));
+    assert.ok(controlHrefs.includes('/'), `${page} without variant must keep / links`);
+    assert.ok(controlHrefs.includes('/#pricing'), `${page} without variant must keep /#pricing`);
+    for (const jl of controlRun.joinLinks) {
+      const u = new URL(jl.href);
+      assert.equal(u.searchParams.get('variant'), null);
+    }
+  }
 });
