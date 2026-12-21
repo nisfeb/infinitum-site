@@ -75,7 +75,6 @@
             <button class="preview-tab" type="button" role="tab" id="tab-calendar" aria-selected="false" aria-controls="panel-calendar" tabindex="-1" data-showcase-tab="calendar">Calendar</button>
             <button class="preview-tab" type="button" role="tab" id="tab-lattice" aria-selected="false" aria-controls="panel-lattice" tabindex="-1" data-showcase-tab="lattice">Docs</button>
             <button class="preview-tab" type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" tabindex="-1" data-showcase-tab="ai">AI Assistant</button>
-            <button class="preview-tab" type="button" role="tab" id="tab-bitcoin" aria-selected="false" aria-controls="panel-bitcoin" tabindex="-1" data-showcase-tab="bitcoin">Gevolut</button>
           </div>
 
           <div class="preview-frame">
@@ -223,36 +222,6 @@
                 </div>
               </div>
             </div>
-
-            <div class="preview-panel" id="panel-bitcoin" role="tabpanel" aria-labelledby="tab-bitcoin" tabindex="0" data-showcase-panel="bitcoin" hidden>
-              <div class="frame-bar">
-                <span class="frame-title">Gevolut &middot; Bitcoin SPV Wallet</span>
-                <span class="frame-addr">12-Word Recovery Key</span>
-              </div>
-              <div class="mock-wallet-layout">
-                <div class="mock-wallet-balance">
-                  <div class="mock-sidebar-label">Total Balance</div>
-                  <div class="mock-wallet-sats">4,820,000 sats</div>
-                  <div class="mock-wallet-fiat">$4,218.50 &middot; Peer-to-peer contact send &middot; USDC upcoming</div>
-                </div>
-                <div class="mock-wallet-list">
-                  <div class="mock-tx">
-                    <div>
-                      <strong>Katie</strong>
-                      <span>Trader Joe&rsquo;s chips &middot; Block 891402</span>
-                    </div>
-                    <strong class="mock-tx-amt">+21,100 sats</strong>
-                  </div>
-                  <div class="mock-tx">
-                    <div>
-                      <strong>Dan</strong>
-                      <span>Saturday golf tee time &middot; Block 891388</span>
-                    </div>
-                    <strong class="mock-tx-amt">-48,000 sats</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -287,8 +256,8 @@
             <span class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.5 3h7.5l4 4v12.5A1.5 1.5 0 0 1 16.5 21h-10A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.5 11.5h7M8.5 15h7M8.5 18h4"/></svg>
             </span>
-            <h3>Docs &amp; Optional AI</h3>
-            <p>Markdown and OpenDocument files, simple web publishing, plus optional pay-as-you-go AI.</p>
+            <h3>Docs &amp; Web</h3>
+            <p>Markdown and OpenDocument files, local sync, and simple web publishing.</p>
           </article>
 
           <article class="feature-card">
@@ -299,6 +268,24 @@
             <p>Private photo albums, cloud file storage, and a portable Bitcoin identity you control.</p>
           </article>
         </div>
+
+        <article class="ai-category" id="ai">
+          <div class="ai-category-copy">
+            <p class="eyebrow">AI</p>
+            <h3>AI Assistant</h3>
+            <p>Optional pay-as-you-go assistant built into Groundwire for chat summaries, calendar checks, and Lattice drafts.</p>
+          </div>
+          <div class="ai-category-points">
+            <div class="ai-point">
+              <strong>Selective context</strong>
+              <span>Nothing leaves your VM unless you invoke it.</span>
+            </div>
+            <div class="ai-point">
+              <strong>Explicit approval</strong>
+              <span>Review every write before changes are saved.</span>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -570,7 +557,7 @@
           <details class="faq-item" open>
             <summary>What does Infinitum actually run?</summary>
             <div class="faq-answer">
-              <p>Infinitum provides a hosted personal computer (your dedicated personal virtual machine) running Groundwire, an open-source fork of Urbit with cryptographic identity anchored on Bitcoin Taproot. It stays online 24/7 and runs Groundwire chat and video calls, Lattice docs and web publishing, Auspex peer-to-peer mail, Calendar, and photo storage as one portable personal virtual machine.</p>
+              <p>Infinitum provides a hosted personal computer (your dedicated personal virtual machine) running Groundwire, an open-source fork of Urbit. It stays online 24/7 and runs Groundwire chat and video calls, Lattice docs and web publishing, Auspex peer-to-peer mail, Calendar, photo storage, and an optional AI assistant as one portable personal virtual machine.</p>
             </div>
           </details>
 

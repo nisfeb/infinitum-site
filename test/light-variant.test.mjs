@@ -228,7 +228,7 @@ test('/light provides accessible landmarks, heading outline, focusable tabpanels
   );
   assert.doesNotMatch(showcaseSlice, /<h[1-6]\b/i, 'Mockup previews in hero must not leak headings into page outline');
   const panelTags = [...showcaseSlice.matchAll(/<div\b[^>]*role="tabpanel"[^>]*>/g)];
-  assert.equal(panelTags.length, 5, 'Expected 5 role="tabpanel" elements');
+  assert.equal(panelTags.length, 4, 'Expected 4 role="tabpanel" elements (Chat, Calendar, Docs, AI Assistant)');
   for (const [tag] of panelTags) {
     assert.match(tag, /\btabindex="0"/, `Tabpanel should be keyboard-focusable: ${tag}`);
   }
@@ -267,8 +267,12 @@ test('/light preserves variant-tagged 7-day free trial checkout links, compariso
   );
   assert.doesNotMatch(visibleOutsideFaq, /\burbit\b/i, 'Must not mention Urbit outside #faq');
   assert.ok(!lightHtml.includes('—') && !lightHtml.includes('&mdash;'), 'Must not contain em-dashes');
-  assert.ok(!lightHtml.includes('&#x0E3F;') && !lightHtml.includes('฿'), 'Must not use Thai Baht glyph for sats/BTC');
-  assert.match(lightHtml, /4,820,000 sats/, 'Gevolut mock should label satoshi amounts clearly');
+  assert.ok(!lightHtml.includes('&#x0E3F;') && !lightHtml.includes('฿'), 'Must not use Thai Baht glyph');
+  assert.doesNotMatch(lightHtml, /\bgevolut\b|\bgevulot\b/i, 'Gevolut/Gevulot must be removed from /light');
+  assert.doesNotMatch(lightHtml, /\btaproot\b/i, 'Taproot claim must be removed from /light');
+  assert.ok(!lightHtml.includes('data-showcase-tab="bitcoin"') && !lightHtml.includes('id="panel-bitcoin"'), 'Bitcoin/Gevolut preview tab must be removed from /light');
+  assert.match(lightHtml, /class="ai-category"/, 'AI should be separated into its own feature category in /light');
+  assert.doesNotMatch(lightHtml, /Docs &amp; Optional AI/i, 'Docs & Web card must not bundle AI in /light');
   assert.doesNotMatch(lightHtml, /Apple App Store/i, 'Use "App Store" per Apple marketing guidelines');
   assert.doesNotMatch(lightHtml, /\$15(?:\.00)?\b|setup fee|identity fee/i, 'Must not contain stale setup fee copy');
   assert.doesNotMatch(lightHtml, /before day 7/i, 'Use consistent "before your 7-day trial ends" phrasing');
@@ -348,8 +352,8 @@ test('/light markup integrates cleanly with app.js: attribution, status pill, Go
 
   const tabMatches = [...lightHtml.matchAll(/<button\b[^>]*\bdata-showcase-tab="[^"]+"[^>]*>/g)];
   const panelMatches = [...lightHtml.matchAll(/<div\b[^>]*\bdata-showcase-panel="[^"]+"[^>]*>/g)];
-  assert.equal(tabMatches.length, 5, 'Expected 5 showcase tabs in public/light/index.html');
-  assert.equal(panelMatches.length, 5, 'Expected 5 showcase panels in public/light/index.html');
+  assert.equal(tabMatches.length, 4, 'Expected 4 showcase tabs in public/light/index.html');
+  assert.equal(panelMatches.length, 4, 'Expected 4 showcase panels in public/light/index.html');
 
   const tabs = tabMatches.map(([tag]) => createElFromAttrs(parseTagAttributes(tag)));
   const panels = panelMatches.map(([tag]) => createElFromAttrs(parseTagAttributes(tag)));

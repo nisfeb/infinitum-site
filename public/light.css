@@ -732,67 +732,6 @@ ul {
   font-weight: 500;
 }
 
-/* Preview: Wallet */
-.mock-wallet-layout {
-  padding: 32px;
-  min-height: 360px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 24px;
-}
-
-.mock-wallet-balance {
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-.mock-wallet-sats {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.mock-wallet-fiat {
-  margin-top: 6px;
-  font-size: 0.9375rem;
-  color: var(--ink-muted);
-}
-
-.mock-wallet-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.mock-tx {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
-  border-radius: 14px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-}
-
-.mock-tx strong {
-  display: block;
-  font-size: 1rem;
-}
-
-.mock-tx span {
-  display: block;
-  font-size: 0.875rem;
-  color: var(--ink-muted);
-}
-
-.mock-tx-amt {
-  font-family: var(--mono);
-  white-space: nowrap;
-}
-
 /* Section Bands */
 .band {
   padding: 96px 0;
@@ -878,6 +817,59 @@ ul {
 .feature-card p {
   margin-bottom: 0;
   font-size: 1rem;
+  color: var(--ink-secondary);
+}
+
+.ai-category {
+  margin-top: 24px;
+  padding: 36px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.ai-category-copy h3 {
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ai-category-copy p:last-child {
+  margin-bottom: 0;
+  font-size: 1rem;
+  color: var(--ink-secondary);
+}
+
+.ai-category-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ai-point {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.ai-point strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.ai-point span {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
@@ -1411,7 +1403,8 @@ ul {
   }
 
   .contrast-grid,
-  .pillars-grid {
+  .pillars-grid,
+  .ai-category {
     grid-template-columns: 1fr;
   }
 }
@@ -1434,6 +1427,7 @@ ul {
   }
 
   .feature-grid,
+  .ai-category-points,
   .downloads-grid,
   .price-grid,
   .mock-cal-grid {
@@ -1450,6 +1444,7 @@ ul {
   }
 
   .feature-card,
+  .ai-category,
   .contrast-card,
   .dl-card,
   .price-card,
@@ -1459,7 +1454,6 @@ ul {
 
   .mock-doc-page,
   .mock-ai-layout,
-  .mock-wallet-layout,
   .mock-chat-main {
     padding: 20px;
   }
