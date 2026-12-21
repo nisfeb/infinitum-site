@@ -9,7 +9,7 @@ Public static marketing website for [infinitum.systems](https://infinitum.system
 - `public/styles.css`: Page styles, animated background gradient wave, showcase mockup animations, and responsive rules
 - `public/app.js`: Interactive hero showcase controller, WebGL shaders and 3D topology transition, Google Play badge activation, and live availability pill hydration via `https://join.infinitum.systems/api/public-status`
 - `public/favicon.svg`: Site icon
-- `public/assets/`: Official store badge SVGs (`badge-app-store.svg`, `badge-google-play.svg`) and CSP-clean persona avatar SVGs
+- `public/assets/`: Official store badge SVGs (`badge-app-store.svg`, `badge-google-play.svg`) and realistic WebP persona profile pictures (`avatar-*.webp`)
 - `scripts/check.mjs`: Zero-dependency CI validator (HTML/JS syntax, CSP hygiene, anchors, local assets, and outbound links)
 - `test/` & `tests/`: Node test runner suites covering copy/status pill, hero showcase animations, pricing/FAQ, and download badges
 
