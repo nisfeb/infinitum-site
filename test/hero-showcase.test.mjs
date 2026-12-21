@@ -8,6 +8,7 @@ import vm from 'node:vm';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = join(root, 'public');
 const indexHtml = readFileSync(join(pub, 'index.html'), 'utf8');
+const lightHtml = readFileSync(join(pub, 'light/index.html'), 'utf8');
 const stylesCss = readFileSync(join(pub, 'styles.css'), 'utf8');
 const appJs = readFileSync(join(pub, 'app.js'), 'utf8');
 
@@ -27,7 +28,7 @@ function getButtonAccessibleName(buttonHtml) {
   return stripTags(withImgLabels);
 }
 
-test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), Private AI, and Bitcoin (with USDC upcoming)', () => {
+test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), and AI Assistant without Gevulot or extraneous AI chrome', () => {
   const capStart = indexHtml.indexOf('<section id="capabilities">');
   assert.ok(capStart > 0, 'Expected #capabilities section');
   const heroRegion = indexHtml.slice(0, capStart);
@@ -36,20 +37,38 @@ test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), Priva
   assert.ok(heroRegion.includes('class="phone-frame"'), 'Hero should include overlapping mobile phone frame');
   assert.ok(heroRegion.includes('data-showcase-pause'), 'Hero showcase should include a Pause animations control');
 
-  // Mail showcase tab/panel/preview card must be replaced by AI
-  assert.ok(!heroRegion.includes('data-showcase-tab="mail"'), 'Mail tab must be replaced by AI');
-  assert.ok(!heroRegion.includes('data-showcase-panel="mail"'), 'Mail panel must be replaced by AI');
-  assert.ok(!heroRegion.includes('data-showcase-target="mail"'), 'Mail preview card must be replaced by AI');
+  // Mail and Gevulot/Bitcoin wallet showcase tabs/panels/preview cards must not be present
+  for (const removed of ['mail', 'bitcoin']) {
+    assert.ok(!heroRegion.includes(`data-showcase-tab="${removed}"`), `Removed tab ${removed} must not be present`);
+    assert.ok(!heroRegion.includes(`data-showcase-panel="${removed}"`), `Removed panel ${removed} must not be present`);
+    assert.ok(!heroRegion.includes(`data-showcase-target="${removed}"`), `Removed preview card ${removed} must not be present`);
+  }
+  assert.doesNotMatch(indexHtml, /\bgevolut\b|\bgevulot\b/i, 'Gevulot/Gevolut must be removed from index.html');
+  assert.doesNotMatch(stylesCss, /\bgevolut\b|\bgevulot\b/i, 'Gevulot/Gevolut must be removed from styles.css');
+  assert.doesNotMatch(appJs, /\bgevolut\b|\bgevulot\b/i, 'Gevulot/Gevolut must be removed from app.js');
 
-  // Interactive tabs and panels for Chat, Calendar, Lattice, Private AI, and Bitcoin
-  for (const view of ['talon', 'calendar', 'lattice', 'ai', 'bitcoin']) {
+  // Extraneous AI-style decorative chrome removed from hero across / and /light
+  for (const chromeClass of ['hero-glow', 'hero-meta', 'win-status', 'frame-addr', 'pv-pill', 'pause-dot']) {
+    assert.doesNotMatch(
+      heroRegion,
+      new RegExp(`class="[^"]*\\b${chromeClass}\\b`),
+      `Extraneous hero chrome .${chromeClass} should be removed`,
+    );
+    assert.doesNotMatch(
+      lightHtml,
+      new RegExp(`class="[^"]*\\b${chromeClass}\\b`),
+      `Extraneous hero chrome .${chromeClass} should be removed from /light`,
+    );
+  }
+
+  // Interactive tabs and panels for Chat, Calendar, Lattice, and AI Assistant
+  for (const view of ['talon', 'calendar', 'lattice', 'ai']) {
     assert.ok(heroRegion.includes(`data-showcase-tab="${view}"`), `Missing showcase tab for ${view}`);
     assert.ok(heroRegion.includes(`data-showcase-panel="${view}"`), `Missing showcase panel for ${view}`);
   }
 
-  // Always-visible preview strip covers Calendar, Lattice, Private AI, and Bitcoin
-  let bitcoinPreviewHtml = '';
-  for (const preview of ['calendar', 'lattice', 'ai', 'bitcoin']) {
+  // Always-visible preview strip covers Calendar, Lattice, and AI Assistant
+  for (const preview of ['calendar', 'lattice', 'ai']) {
     const btnMatch = heroRegion.match(
       new RegExp(`<button\\b[^>]*data-showcase-target="${preview}"[^>]*>([\\s\\S]*?)<\\/button>`),
     );
@@ -62,11 +81,7 @@ test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), Priva
       !/<div\b/i.test(btnMatch[1]),
       `Preview card button for ${preview} must only contain phrasing content (no <div> children)`,
     );
-    if (preview === 'bitcoin') bitcoinPreviewHtml = btnMatch[0];
   }
-
-  // Bitcoin preview card specifically notes USDC as upcoming/soon
-  assert.match(bitcoinPreviewHtml, /USDC[\s\S]*?(?:Upcoming|Soon)/i, 'Bitcoin preview card must note USDC as upcoming');
 
   // Lattice Notes <-> ODF rich-text mode controls
   assert.ok(heroRegion.includes('data-lattice-mode="notes"'), 'Lattice should include Notes mode');
@@ -83,7 +98,7 @@ test('above-the-fold hero showcases Chat, Calendar, Lattice (Notes + ODF), Priva
   assert.ok(!heroRegion.includes('class="topo-stage"'), '.topo-stage must be moved below the fold');
 });
 
-test('all public HTML pages are free of placeholder names and showcase uses American personas, fun avatars, and emoji reactions', () => {
+test('all public HTML pages are free of placeholder names and showcase uses realistic WebP profile pictures and emoji reactions', () => {
   const htmlFiles = readdirSync(pub).filter((f) => f.endsWith('.html'));
   for (const file of htmlFiles) {
     const content = readFileSync(join(pub, file), 'utf8');
@@ -101,20 +116,22 @@ test('all public HTML pages are free of placeholder names and showcase uses Amer
     assert.ok(showcaseHtml.includes(name), `Showcase should include realistic persona "${name}"`);
   }
 
+  assert.doesNotMatch(showcaseHtml, /\/assets\/avatar-[^"]+\.svg/, 'Flat SVG profile icons must be replaced with realistic profile pictures');
+
   const expectedAvatars = [
-    'assets/avatar-mike.svg',
-    'assets/avatar-sarah.svg',
-    'assets/avatar-dan.svg',
-    'assets/avatar-katie.svg',
-    'assets/avatar-tyler.svg',
+    'assets/avatar-mike.webp',
+    'assets/avatar-sarah.webp',
+    'assets/avatar-dan.webp',
+    'assets/avatar-katie.webp',
+    'assets/avatar-tyler.webp',
   ];
   for (const rel of expectedAvatars) {
     assert.ok(showcaseHtml.includes(`src="/${rel}"`), `Expected avatar reference /${rel} in showcase`);
     const abs = join(pub, rel);
     assert.ok(existsSync(abs), `Missing avatar asset public/${rel}`);
-    const svg = readFileSync(abs, 'utf8');
-    assert.ok(svg.includes('<svg') && /\bviewBox="[^"]+"/.test(svg), `Invalid SVG avatar public/${rel}`);
-    assert.ok(!/<script/i.test(svg) && !/\son[a-z]+\s*=/i.test(svg) && !/\sstyle\s*=/i.test(svg), `CSP violation in public/${rel}`);
+    const buf = readFileSync(abs);
+    assert.equal(buf.subarray(0, 4).toString('ascii'), 'RIFF', `Invalid WebP RIFF header in public/${rel}`);
+    assert.equal(buf.subarray(8, 12).toString('ascii'), 'WEBP', `Invalid WebP format tag in public/${rel}`);
   }
 
   // Interactive emoji reaction pills present
@@ -171,7 +188,6 @@ test('CSS defines bouncy mockup animations, zero-shift stacking, pause support, 
     '@keyframes miniCalPop',
     '@keyframes miniLatMd',
     '@keyframes miniLatOdf',
-    '@keyframes btcBounce',
   ]) {
     assert.ok(stylesCss.includes(keyframe), `Missing CSS animation ${keyframe}`);
   }
@@ -182,6 +198,11 @@ test('CSS defines bouncy mockup animations, zero-shift stacking, pause support, 
     'CSS must disable entrance animations when paused so newly selected panels never freeze at opacity 0',
   );
   assert.ok(stylesCss.includes('.showcase-stage {\n  position: relative;\n  scroll-margin-top: 76px;\n}'), 'Showcase stage should set scroll-margin-top so sticky header does not cover title bar');
+  assert.match(
+    stylesCss,
+    /@media\s*\(max-width:\s*560px\)\s*\{[^}]*\.win-bar\s*\{\s*grid-template-columns:\s*auto\s+1fr;\s*\}/,
+    'Mobile .win-bar below 560px must collapse right spacer column so window titles do not truncate prematurely',
+  );
   assert.match(
     stylesCss,
     /@media\s*\(max-width:\s*374px\)\s*\{[^}]*\.nav-links\s+a:not\(\.nav-cta\)\s*\{\s*display:\s*none;\s*\}/,
@@ -345,7 +366,7 @@ function createFakeClock() {
 
 function createShowcaseHarness({ reducedMotion = false, search = '', withIntersectionObserver = true } = {}) {
   const clock = createFakeClock();
-  const views = ['talon', 'calendar', 'lattice', 'ai', 'bitcoin'];
+  const views = ['talon', 'calendar', 'lattice', 'ai'];
   const tabs = views.map((v, idx) =>
     createMockElement('button', {
       class: idx === 0 ? 'showcase-tab active' : 'showcase-tab',
@@ -361,7 +382,7 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
       ...(idx !== 0 ? { hidden: '' } : {}),
     }),
   );
-  const previewCards = ['calendar', 'lattice', 'ai', 'bitcoin'].map((v) =>
+  const previewCards = ['calendar', 'lattice', 'ai'].map((v) =>
     createMockElement('button', { class: 'preview-card', 'data-showcase-target': v }),
   );
 
@@ -424,21 +445,6 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     }),
   );
 
-  const btcLive = createMockElement('div', { class: 'is-visible' });
-  const gvSendReplay = createMockElement('button');
-  const gvSendModal = createMockElement('div');
-  const gvSendStatus = createMockElement('div');
-  const gvSync = createMockElement('span');
-  const gvTabs = ['activity', 'addresses'].map((t, idx) =>
-    createMockElement('button', {
-      class: idx === 0 ? 'active' : '',
-      'aria-pressed': idx === 0 ? 'true' : 'false',
-      'data-gv-tab': t,
-    }),
-  );
-  const gvPanels = ['activity', 'addresses'].map((t, idx) =>
-    createMockElement('div', { class: idx === 0 ? 'is-active' : '', 'data-gv-panel': t }),
-  );
   const copyYear = createMockElement('span');
   const joinLink = createMockElement('a', { href: 'https://join.infinitum.systems/join?plan=annual_72' });
 
@@ -481,13 +487,6 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
       '[data-ai-tool-step]': aiToolSteps,
       '[data-ai-actions]': [aiActions],
       '[data-ai-prompt]': aiPrompts,
-      '[data-btc-live]': [btcLive],
-      '[data-gv-send-replay]': [gvSendReplay],
-      '[data-gv-send-modal]': [gvSendModal],
-      '[data-gv-send-status]': [gvSendStatus],
-      '[data-gv-sync]': [gvSync],
-      '[data-gv-tab]': gvTabs,
-      '[data-gv-panel]': gvPanels,
     },
   );
 
@@ -714,13 +713,6 @@ function createShowcaseHarness({ reducedMotion = false, search = '', withInterse
     aiChip1,
     aiChip2,
     aiPrompts,
-    btcLive,
-    gvSendReplay,
-    gvSendModal,
-    gvSendStatus,
-    gvSync,
-    gvTabs,
-    gvPanels,
     joinLink,
     setHidden(val) {
       docObj.hidden = val;
@@ -782,7 +774,7 @@ test('reduced motion shows resting states with zero looping timers and allows in
   assert.match(h.aiChip1.textContent, /Block Party\.fodt/);
   assert.equal(h.aiTools.classList.contains('is-done'), true);
 
-  // Keyboard ArrowRight from AI (index 3) moves to Bitcoin (index 4) and focuses it
+  // Keyboard ArrowRight from AI (index 3) wraps cleanly to Chat & Calls (index 0) and focuses it
   let prevented = false;
   h.tabs[3].dispatchEvent({
     type: 'keydown',
@@ -792,10 +784,10 @@ test('reduced motion shows resting states with zero looping timers and allows in
     },
   });
   assert.equal(prevented, true);
-  assert.equal(h.tabs[4].getAttribute('aria-selected'), 'true');
-  assert.equal(h.tabs[4].focused, true);
-  assert.equal(h.panels[4].hasAttribute('hidden'), false);
-  assert.equal(h.previewCards[3].classList.contains('active'), true);
+  assert.equal(h.tabs[0].getAttribute('aria-selected'), 'true');
+  assert.equal(h.tabs[0].focused, true);
+  assert.equal(h.panels[0].hasAttribute('hidden'), false);
+  assert.equal(h.previewCards.some((c) => c.classList.contains('active')), false);
 
   // Clicking Lattice ODF mode button switches from Notes to ODF rich-text document
   h.latticeBtns[1].click();
@@ -807,12 +799,6 @@ test('reduced motion shows resting states with zero looping timers and allows in
   assert.equal(h.latticeKind.textContent, 'fodt ▾');
   assert.equal(h.latticeStatus.textContent, 'OpenDocument Format');
 
-  // Clicking Gevolut Addresses tab toggles between Activity and Addresses
-  h.gvTabs[1].click();
-  assert.equal(h.gvTabs[1].getAttribute('aria-pressed'), 'true');
-  assert.equal(h.gvPanels[1].classList.contains('is-active'), true);
-  assert.equal(h.gvPanels[0].classList.contains('is-active'), false);
-
   // Clicking emoji reaction pill toggles count and pressed state
   h.reactPill.click();
   assert.equal(h.reactPill.getAttribute('aria-pressed'), 'false');
@@ -821,8 +807,13 @@ test('reduced motion shows resting states with zero looping timers and allows in
   assert.equal(h.reactPill.getAttribute('aria-pressed'), 'true');
   assert.equal(h.reactCount.textContent, '4');
 
-  // Keyboard Home returns to Chat & Calls and clears preview card highlight
-  h.tabs[4].dispatchEvent({ type: 'keydown', key: 'Home', preventDefault: () => {} });
+  // Keyboard End moves to AI Assistant (index 3) and Home returns to Chat & Calls
+  h.tabs[0].dispatchEvent({ type: 'keydown', key: 'End', preventDefault: () => {} });
+  assert.equal(h.tabs[3].getAttribute('aria-selected'), 'true');
+  assert.equal(h.panels[3].hasAttribute('hidden'), false);
+  assert.equal(h.previewCards[2].classList.contains('active'), true);
+
+  h.tabs[3].dispatchEvent({ type: 'keydown', key: 'Home', preventDefault: () => {} });
   assert.equal(h.tabs[0].getAttribute('aria-selected'), 'true');
   assert.equal(h.panels[0].hasAttribute('hidden'), false);
   assert.equal(h.previewCards.some((c) => c.classList.contains('active')), false);
@@ -920,23 +911,7 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   assert.match(h.aiQuestion.textContent, /calendar today/);
   assert.equal(h.clock.timers.size, 0);
 
-  // 5. Gevolut opens peer-to-peer Contact Send modal, broadcasts, then animates Activity row
-  h.tabs[4].click();
-  assert.equal(h.gvSendModal.classList.contains('is-open'), true);
-  assert.equal(h.btcLive.classList.contains('is-visible'), false);
-  assert.match(h.gvSendStatus.textContent, /Requesting address/);
-  h.clock.advance(950);
-  assert.match(h.gvSendStatus.textContent, /Building & broadcasting/);
-  h.clock.advance(800);
-  assert.match(h.gvSendStatus.textContent, /Transaction broadcast/);
-  h.clock.advance(700);
-  assert.equal(h.gvSendModal.classList.contains('is-open'), false);
-  assert.equal(h.btcLive.classList.contains('is-visible'), true);
-  assert.equal(h.gvSync.classList.contains('spinning'), true);
-  h.clock.advance(1000);
-  assert.equal(h.gvSync.classList.contains('spinning'), false);
-
-  // 6. Pause toggle button pauses all animations (showcase, background wave, WebGL), draws off-screen canvases once as a still frame, then resumes
+  // 5. Pause toggle button pauses all animations (showcase, background wave, WebGL), draws off-screen canvases once as a still frame, then resumes
   h.tabs[0].click();
   h.flushRaf();
   const heroBeforePause = h.getHeroGlDraws();
@@ -1014,8 +989,8 @@ test('looping animations, pause control, user takeover, visibility/viewport gati
   assert.ok(h.rafQueue.length > 0, 'WebGL rAF should keep running after reduced motion turns off');
 
   // 7b. Preview card updates aria-pressed state and scrolls off-screen stage into view
-  h.previewCards[3].click();
-  assert.equal(h.previewCards[3].getAttribute('aria-pressed'), 'true');
+  h.previewCards[2].click();
+  assert.equal(h.previewCards[2].getAttribute('aria-pressed'), 'true');
   assert.equal(h.previewCards[0].getAttribute('aria-pressed'), 'false');
   assert.equal(h.scrollCalls.length, 1, 'Off-screen showcase stage should scroll into view on preview card tap');
   assert.equal(h.scrollCalls[0].block, 'start');

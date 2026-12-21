@@ -14,17 +14,18 @@ function assert(cond, msg) {
 
 const requiredFiles = [
   'index.html',
+  'light/index.html',
   'privacy.html',
   'terms.html',
   'styles.css',
+  'light.css',
   'app.js',
   'favicon.svg',
-  'assets/avatar-mike.svg',
-  'assets/avatar-sarah.svg',
-  'assets/avatar-dan.svg',
-  'assets/avatar-katie.svg',
-  'assets/avatar-tyler.svg',
-  'assets/avatar-jake.svg',
+  'assets/avatar-mike.webp',
+  'assets/avatar-sarah.webp',
+  'assets/avatar-dan.webp',
+  'assets/avatar-katie.webp',
+  'assets/avatar-tyler.webp',
   'assets/badge-app-store.svg',
   'assets/badge-google-play.svg',
 ];
@@ -32,19 +33,34 @@ for (const f of requiredFiles) {
   assert(existsSync(join(pub, f)), `Missing required file: public/${f}`);
 }
 
-// Validate required SVG avatar assets have valid <svg> markup and viewBox
+// Validate required WebP avatar assets have valid RIFF/WEBP headers
+for (const f of requiredFiles.filter((name) => name.startsWith('assets/avatar-') && name.endsWith('.webp'))) {
+  const full = join(pub, f);
+  if (existsSync(full)) {
+    const buf = readFileSync(full);
+    const isWebp =
+      buf.length >= 12 &&
+      buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
+      buf.subarray(8, 12).toString('ascii') === 'WEBP';
+    assert(isWebp, `Invalid WebP avatar asset: public/${f}`);
+  }
+}
+
+// Validate required SVG assets have valid <svg> markup and viewBox
 for (const f of requiredFiles.filter((name) => name.startsWith('assets/') && name.endsWith('.svg'))) {
   const full = join(pub, f);
   if (existsSync(full)) {
     const svg = readFileSync(full, 'utf8');
-    assert(svg.includes('<svg') && /\bviewBox="[^"]+"/.test(svg), `Invalid SVG avatar asset: public/${f}`);
+    assert(svg.includes('<svg') && /\bviewBox="[^"]+"/.test(svg), `Invalid SVG asset: public/${f}`);
   }
 }
 
 const html = readFileSync(join(pub, 'index.html'), 'utf8');
+const lightHtml = readFileSync(join(pub, 'light/index.html'), 'utf8');
 const privacyHtml = readFileSync(join(pub, 'privacy.html'), 'utf8');
 const termsHtml = readFileSync(join(pub, 'terms.html'), 'utf8');
 const css = readFileSync(join(pub, 'styles.css'), 'utf8');
+const lightCss = readFileSync(join(pub, 'light.css'), 'utf8');
 const js = readFileSync(join(pub, 'app.js'), 'utf8');
 
 // 1. Validate JS syntax via `node --check`
@@ -59,15 +75,21 @@ const faqMatch = html.match(/<section id="faq"[^>]*>[\s\S]*?<\/section>/);
 assert(faqMatch, 'Missing #faq section in public/index.html');
 const htmlOutsideFaq = faqMatch ? html.replace(faqMatch[0], '') : html;
 
+const lightFaqMatch = lightHtml.match(/<section\b[^>]*\bid="faq"[^>]*>[\s\S]*?<\/section>/);
+assert(lightFaqMatch, 'Missing #faq section in public/light/index.html');
+const lightHtmlOutsideFaq = lightFaqMatch ? lightHtml.replace(lightFaqMatch[0], '') : lightHtml;
+
 for (const [name, pageHtml] of [
   ['index.html', html],
+  ['light/index.html', lightHtml],
   ['privacy.html', privacyHtml],
   ['terms.html', termsHtml],
 ]) {
   assert(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(pageHtml), `Inline <script> tag found in public/${name}`);
   assert(!/\son[a-z]+\s*=/i.test(pageHtml), `Inline event handler attribute found in public/${name}`);
   assert(!/\sstyle\s*=/i.test(pageHtml), `Inline style attribute found in public/${name}`);
-  const urbitScope = name === 'index.html' ? htmlOutsideFaq : pageHtml;
+  const urbitScope =
+    name === 'index.html' ? htmlOutsideFaq : name === 'light/index.html' ? lightHtmlOutsideFaq : pageHtml;
   assert(!/\burbit\b/i.test(urbitScope), `Unexpected "urbit" term outside #faq in public/${name}`);
   assert(!pageHtml.includes('&mdash;') && !pageHtml.includes('—'), `Em-dash found in public/${name}`);
   assert(!/\/\/\s*SYS\b/i.test(pageHtml), `Removed cyberpunk "// SYS" label found in public/${name}`);
@@ -79,12 +101,15 @@ for (const [name, pageHtml] of [
     !/\$15(?:\.00)?\b|\$39(?:\.00)?\b|one-time identity|identity fee|setup fee|Save \$15/i.test(pageHtml),
     `Stale $15 identity setup fee reference found in public/${name}`,
   );
+  assert(!/\bgevolut\b|\bgevulot\b/i.test(pageHtml), `Removed Gevulot/Gevolut reference found in public/${name}`);
+  assert(!/\btaproot\b/i.test(pageHtml), `Removed Taproot reference found in public/${name}`);
 }
 
-// 2b. Validate SVG assets are CSP-clean
+// 2b. Validate SVG assets are CSP-clean and no stale flat avatar SVGs remain
 const assetsDir = join(pub, 'assets');
 if (existsSync(assetsDir)) {
   for (const file of readdirSync(assetsDir).filter((f) => f.endsWith('.svg'))) {
+    assert(!file.startsWith('avatar-'), `Stale flat SVG avatar found in public/assets/${file}`);
     const svg = readFileSync(join(assetsDir, file), 'utf8');
     assert(/<svg\b[^>]*\bviewBox="[^"]+"/i.test(svg), `Invalid SVG or missing viewBox in public/assets/${file}`);
     assert(!/<script/i.test(svg), `Script tag found in public/assets/${file}`);
@@ -98,6 +123,11 @@ if (existsSync(assetsDir)) {
 assert(html.includes('Your digital life,'), 'Missing hero heading text');
 assert(html.includes('under your control.'), 'Missing hero highlight text');
 assert(html.includes('id="product-showcase"'), 'Missing hero product showcase container');
+assert(!html.includes('data-showcase-tab="bitcoin"') && !html.includes('id="panel-bitcoin"'), 'Gevulot/Bitcoin wallet showcase must be removed');
+assert(!lightHtml.includes('data-showcase-tab="bitcoin"') && !lightHtml.includes('id="panel-bitcoin"'), 'Gevulot/Bitcoin wallet showcase must be removed from public/light/index.html');
+assert(!/\bgevolut\b|\bgevulot\b/i.test(js) && !/\bgevolut\b|\bgevulot\b/i.test(css) && !/\bgevolut\b|\bgevulot\b/i.test(lightCss), 'Gevulot/Gevolut code and styles must be removed from app.js, styles.css, and light.css');
+assert(html.includes('class="ai-category"'), 'AI must be separated into its own product/feature category');
+assert(lightHtml.includes('class="ai-category"'), 'AI must be separated into its own product/feature category in public/light/index.html');
 assert(html.includes('id="hero-gl"'), 'Missing #hero-gl canvas');
 assert(html.includes('id="core-gl"'), 'Missing #core-gl canvas');
 assert(html.includes('id="cipher-gl"'), 'Missing #cipher-gl canvas');
@@ -142,14 +172,26 @@ assert(
 const allowedCheckoutPlans = new Set(['monthly_10', 'quarterly_18_plus_setup', 'annual_72']);
 for (const [name, pageHtml] of [
   ['index.html', html],
+  ['light/index.html', lightHtml],
   ['privacy.html', privacyHtml],
   ['terms.html', termsHtml],
 ]) {
-  for (const m of pageHtml.matchAll(/href="https:\/\/join\.infinitum\.systems\/join\?plan=([^"&]+)"/g)) {
-    assert(
-      allowedCheckoutPlans.has(m[1]),
-      `Unexpected checkout plan ID "${m[1]}" in public/${name} (expected one of: ${[...allowedCheckoutPlans].join(', ')})`,
-    );
+  for (const m of pageHtml.matchAll(/href="(https:\/\/join\.infinitum\.systems\/join[^"]*)"/g)) {
+    const decodedHref = m[1].replace(/&amp;/g, '&');
+    let parsed;
+    try {
+      parsed = new URL(decodedHref);
+    } catch {
+      failures.push(`Invalid checkout URL "${decodedHref}" in public/${name}`);
+      continue;
+    }
+    const plan = parsed.searchParams.get('plan');
+    if (plan !== null) {
+      assert(
+        allowedCheckoutPlans.has(plan),
+        `Unexpected checkout plan ID "${plan}" in public/${name} (expected one of: ${[...allowedCheckoutPlans].join(', ')})`,
+      );
+    }
   }
   for (const m of pageHtml.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/gi)) {
     assert(
@@ -190,19 +232,101 @@ assert(
   'Missing Lattice desktop releases download link',
 );
 
-// Verify all external download links open safely in a new tab
-for (const m of html.matchAll(/<a\b[^>]*data-download-platform="[^"]+"[^>]*>/g)) {
-  const tag = m[0];
-  const hrefMatch = tag.match(/\bhref="([^"]+)"/);
-  assert(hrefMatch, `Download link missing href: ${tag}`);
-  if (hrefMatch && hrefMatch[1].startsWith('https://')) {
-    assert(tag.includes('target="_blank"'), `External download link missing target="_blank": ${hrefMatch[1]}`);
-    assert(
-      /\brel="[^"]*\bnoopener\b[^"]*\bnoreferrer\b[^"]*"/.test(tag),
-      `External download link missing rel="noopener noreferrer": ${hrefMatch[1]}`,
-    );
+// Verify all external download links open safely in a new tab across landing variants
+for (const [name, pageHtml] of [
+  ['index.html', html],
+  ['light/index.html', lightHtml],
+]) {
+  for (const m of pageHtml.matchAll(/<a\b[^>]*data-download-platform="[^"]+"[^>]*>/g)) {
+    const tag = m[0];
+    const hrefMatch = tag.match(/\bhref="([^"]+)"/);
+    assert(hrefMatch, `Download link missing href in public/${name}: ${tag}`);
+    if (hrefMatch && hrefMatch[1].startsWith('https://')) {
+      assert(tag.includes('target="_blank"'), `External download link missing target="_blank" in public/${name}: ${hrefMatch[1]}`);
+      assert(
+        /\brel="[^"]*\bnoopener\b[^"]*\bnoreferrer\b[^"]*"/.test(tag),
+        `External download link missing rel="noopener noreferrer" in public/${name}: ${hrefMatch[1]}`,
+      );
+    }
   }
 }
+
+// 3b. Verify /light alternative marketing page invariants
+assert(lightHtml.includes('href="/light.css"'), 'public/light/index.html must load /light.css');
+assert(lightHtml.includes('src="/app.js"'), 'public/light/index.html must load /app.js');
+assert(lightHtml.includes('id="product-showcase"'), 'Missing #product-showcase in public/light/index.html');
+assert(lightHtml.includes('id="status-pill-text"'), 'Missing #status-pill-text in public/light/index.html');
+assert(lightHtml.includes('id="mobile-dl-note"'), 'Missing #mobile-dl-note in public/light/index.html');
+assert(lightHtml.includes('id="store-trademarks"'), 'Missing #store-trademarks in public/light/index.html');
+assert(lightHtml.includes('id="copy-year"'), 'Missing #copy-year in public/light/index.html');
+assert(
+  lightHtml.includes('data-store-badge-slot="google-play"'),
+  'Missing Google Play badge slot in public/light/index.html',
+);
+assert(
+  /<span\b[^>]*id="status-pill"[^>]*\bhidden\b[^>]*>/.test(lightHtml),
+  '#status-pill must be hidden by default in public/light/index.html',
+);
+assert(lightCss.includes('.status-pill[hidden]'), 'public/light.css must hide .status-pill[hidden]');
+assert(lightCss.includes('prefers-reduced-motion: reduce'), 'public/light.css missing reduced-motion fallback');
+assert(
+  lightHtml.includes('href="https://join.infinitum.systems/join?plan=monthly_10&amp;variant=light"'),
+  'Missing exact monthly_10 checkout link with variant=light in public/light/index.html',
+);
+assert(
+  lightHtml.includes('href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup&amp;variant=light"'),
+  'Missing exact quarterly_18_plus_setup checkout link with variant=light in public/light/index.html',
+);
+assert(
+  lightHtml.includes('href="https://join.infinitum.systems/join?plan=annual_72&amp;variant=light"'),
+  'Missing exact annual_72 checkout link with variant=light in public/light/index.html',
+);
+for (const m of lightHtml.matchAll(/href="(https:\/\/join\.infinitum\.systems\/join[^"]*)"/g)) {
+  assert(
+    /(?:\?|&(?:amp;)?)variant=light\b/.test(m[1]),
+    `Join link missing variant=light attribution in public/light/index.html: ${m[1]}`,
+  );
+}
+assert(/7-day free trial/i.test(lightHtml), '7-day free trial must be highlighted in public/light/index.html');
+assert(!/you own the server/i.test(lightHtml), 'public/light/index.html must not imply physical server ownership');
+assert(!/Apple App Store/i.test(lightHtml), 'Forbidden "Apple App Store" phrasing in public/light/index.html');
+assert(
+  !/<a\b[^>]*\bhref="(?:https?:\/\/(?:www\.)?infinitum\.systems(?:\/(?:[?#][^"]*|index\.html[^"]*)?|[?#][^"]*)?|\/(?:[?#][^"]*|index\.html[^"]*)?)"/i.test(
+    lightHtml,
+  ),
+  'public/light/index.html should not leak variant-B visitors to / mid-session',
+);
+assert(
+  lightFaqMatch &&
+    /personal computer/i.test(lightFaqMatch[0]) &&
+    /Groundwire/i.test(lightFaqMatch[0]) &&
+    /\bUrbit\b/.test(lightFaqMatch[0]),
+  'public/light/index.html FAQ must explain Groundwire, a fork of Urbit',
+);
+assert(lightHtml.includes('https://apps.apple.com/app/id6789777641'), 'Missing App Store link in public/light/index.html');
+assert(lightHtml.includes('src="/assets/badge-app-store.svg"'), 'Missing App Store badge in public/light/index.html');
+assert(lightHtml.includes('https://portal.infinitum.systems/portal'), 'Missing Portal link in public/light/index.html');
+assert(
+  lightHtml.includes('href="/privacy.html?variant=light"'),
+  'public/light/index.html Privacy link must preserve variant=light attribution',
+);
+assert(
+  lightHtml.includes('href="/terms.html?variant=light"'),
+  'public/light/index.html Terms link must preserve variant=light attribution',
+);
+for (const m of lightHtml.matchAll(/href="(\/[^"#?]+\.html(?:\?[^"]*)?)"/g)) {
+  const relPath = m[1].split('?')[0].replace(/^\//, '');
+  const linkedHtml = existsSync(join(pub, relPath)) ? readFileSync(join(pub, relPath), 'utf8') : '';
+  assert(
+    m[1].includes('variant=light'),
+    `Internal HTML link from /light must carry variant=light: ${m[1]}`,
+  );
+  assert(
+    linkedHtml.includes('class="legal-body"') && linkedHtml.includes('src="/app.js"'),
+    `Page linked from /light (public/${relPath}) must support returning to /light/ via app.js`,
+  );
+}
+assert(lightHtml.includes('mailto:support@infinitum.systems'), 'Missing Support email link in public/light/index.html');
 assert(html.includes('href="/privacy.html"'), 'Missing Privacy link');
 assert(html.includes('href="/terms.html"'), 'Missing Terms link');
 assert(html.includes('mailto:support@infinitum.systems'), 'Missing Support email link');
@@ -218,10 +342,14 @@ assert(architectureIdx > capabilitiesIdx, '#architecture section must appear bel
 assert(coreGlIdx > architectureIdx, '#core-gl topology animation must be placed below the fold in #architecture');
 assert(heroGlIdx > architectureIdx, '#hero-gl WebGL backdrop must be placed below the fold in #architecture');
 
-// 5. Verify internal #anchor links resolve to IDs in index.html
+// 5. Verify internal #anchor links resolve to IDs in index.html and light/index.html
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 for (const m of html.matchAll(/href="#([^"]+)"/g)) {
   assert(ids.has(m[1]), `Broken anchor link: #${m[1]}`);
+}
+const lightIds = new Set([...lightHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+for (const m of lightHtml.matchAll(/href="#([^"]+)"/g)) {
+  assert(lightIds.has(m[1]), `Broken anchor link in public/light/index.html: #${m[1]}`);
 }
 for (const [name, pageHtml] of [
   ['privacy.html', privacyHtml],
@@ -235,11 +363,13 @@ for (const [name, pageHtml] of [
 // 6. Verify local asset references exist in public/
 for (const [name, pageHtml] of [
   ['index.html', html],
+  ['light/index.html', lightHtml],
   ['privacy.html', privacyHtml],
   ['terms.html', termsHtml],
 ]) {
   for (const m of pageHtml.matchAll(/(?:href|src)="\/([^"#?]+)"/g)) {
-    assert(existsSync(join(pub, m[1])), `Referenced local asset missing from public/${name}: public/${m[1]}`);
+    const target = m[1].endsWith('/') ? join(pub, m[1], 'index.html') : join(pub, m[1]);
+    assert(existsSync(target), `Referenced local asset missing from public/${name}: public/${m[1]}`);
   }
 }
 

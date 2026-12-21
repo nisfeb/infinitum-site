@@ -5,13 +5,14 @@ Public static marketing website for [infinitum.systems](https://infinitum.system
 ## Structure
 
 - `public/index.html`: Landing page markup with interactive hero showcase, pricing comparison table, and FAQ (strict CSP compatible; no inline scripts or inline styles)
+- `public/light/index.html` & `public/light.css`: Parallel light-grayscale A/B marketing variant served at `/light` (coexists with `/`, strict CSP compatible, WCAG AA contrast, large accessible controls)
 - `public/privacy.html` & `public/terms.html`: Managed-hosting Privacy Policy and Terms of Service
 - `public/styles.css`: Page styles, animated background gradient wave, showcase mockup animations, and responsive rules
 - `public/app.js`: Interactive hero showcase controller, WebGL shaders and 3D topology transition, Google Play badge activation, and live availability pill hydration via `https://join.infinitum.systems/api/public-status`
 - `public/favicon.svg`: Site icon
-- `public/assets/`: Official store badge SVGs (`badge-app-store.svg`, `badge-google-play.svg`) and CSP-clean persona avatar SVGs
+- `public/assets/`: Official store badge SVGs (`badge-app-store.svg`, `badge-google-play.svg`) and synthetic AI-generated WebP persona profile pictures (`avatar-*.webp`, created specifically for the marketing showcase mockups with no real-person likeness or third-party stock license)
 - `scripts/check.mjs`: Zero-dependency CI validator (HTML/JS syntax, CSP hygiene, anchors, local assets, and outbound links)
-- `test/` & `tests/`: Node test runner suites covering copy/status pill, hero showcase animations, pricing/FAQ, and download badges
+- `test/` & `tests/`: Node test runner suites covering copy/status pill, hero showcase animations, `/light` variant (`test/light-variant.test.mjs`), pricing/FAQ, and download badges
 
 ## Local Development
 
