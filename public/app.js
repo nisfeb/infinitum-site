@@ -520,123 +520,6 @@
       });
     }
 
-    // 5. Real Gevolut SPV Bitcoin Wallet (Contact Send modal -> address request -> broadcast -> Activity)
-    const btcLiveEl = root.querySelector('[data-btc-live]');
-    const gvSendReplayBtn = root.querySelector('[data-gv-send-replay]');
-    const gvSendModalEl = root.querySelector('[data-gv-send-modal]');
-    const gvSendStatusEl = root.querySelector('[data-gv-send-status]');
-    const gvSyncEl = root.querySelector('[data-gv-sync]');
-    const gvTabBtns = Array.from(root.querySelectorAll('[data-gv-tab]'));
-    const gvPanels = Array.from(root.querySelectorAll('[data-gv-panel]'));
-
-    function setGevolutTab(tab) {
-      const target = tab === 'addresses' ? 'addresses' : 'activity';
-      for (const btn of gvTabBtns) {
-        const isMatch = btn.getAttribute('data-gv-tab') === target;
-        btn.classList.toggle('active', isMatch);
-        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-      }
-      for (const panel of gvPanels) {
-        const isMatch = panel.getAttribute('data-gv-panel') === target;
-        panel.classList.toggle('is-active', isMatch);
-      }
-    }
-
-    for (const btn of gvTabBtns) {
-      btn.addEventListener('click', () => {
-        const nextTab = btn.getAttribute('data-gv-tab');
-        if (!nextTab) return;
-        userTookOver.add('bitcoin');
-        clearPanelTimers();
-        setGevolutRestingState();
-        setGevolutTab(nextTab);
-      });
-    }
-
-    function setGevolutRestingState() {
-      if (gvSendReplayBtn) gvSendReplayBtn.classList.remove('is-pulsing');
-      if (gvSendModalEl) gvSendModalEl.classList.remove('is-open');
-      if (gvSyncEl) gvSyncEl.classList.remove('spinning');
-      if (gvSendStatusEl) {
-        gvSendStatusEl.classList.remove('is-success');
-        gvSendStatusEl.textContent = 'Requesting address from Katie...';
-      }
-      if (btcLiveEl) btcLiveEl.classList.add('is-visible');
-    }
-
-    function runGevolutCycle(loopAfter) {
-      setGevolutTab('activity');
-      if (btcLiveEl) btcLiveEl.classList.remove('is-visible');
-      if (gvSyncEl) gvSyncEl.classList.remove('spinning');
-      if (gvSendReplayBtn) gvSendReplayBtn.classList.add('is-pulsing');
-      if (gvSendStatusEl) {
-        gvSendStatusEl.classList.remove('is-success');
-        gvSendStatusEl.textContent = 'Requesting address from Katie...';
-      }
-      if (gvSendModalEl) gvSendModalEl.classList.add('is-open');
-
-      schedule(() => {
-        if (gvSendStatusEl) gvSendStatusEl.textContent = 'Building & broadcasting to Katie...';
-      }, 900);
-
-      schedule(() => {
-        if (gvSendStatusEl) {
-          gvSendStatusEl.textContent = 'Transaction broadcast!';
-          gvSendStatusEl.classList.add('is-success');
-        }
-      }, 1700);
-
-      schedule(() => {
-        if (gvSendReplayBtn) gvSendReplayBtn.classList.remove('is-pulsing');
-        if (gvSendModalEl) gvSendModalEl.classList.remove('is-open');
-        if (gvSyncEl) gvSyncEl.classList.add('spinning');
-        if (btcLiveEl) btcLiveEl.classList.add('is-visible');
-      }, 2400);
-
-      schedule(() => {
-        if (gvSyncEl) gvSyncEl.classList.remove('spinning');
-      }, 3300);
-
-      if (loopAfter && !isAnimationSuppressed()) {
-        schedule(() => runGevolutCycle(true), 6800);
-      }
-    }
-
-    if (gvSendReplayBtn) {
-      gvSendReplayBtn.addEventListener('click', () => {
-        userTookOver.add('bitcoin');
-        clearPanelTimers();
-        if (isAnimationSuppressed()) {
-          if (gvSendModalEl) gvSendModalEl.classList.add('is-open');
-          schedule(() => setGevolutRestingState(), 1100);
-        } else {
-          runGevolutCycle(false);
-        }
-      });
-    }
-
-    function startBitcoinLoop() {
-      if (!btcLiveEl) return;
-      if (isAnimationSuppressed()) {
-        setGevolutRestingState();
-        return;
-      }
-      if (!gvSendModalEl) {
-        function pulseTx() {
-          btcLiveEl.classList.remove('is-visible');
-          schedule(() => btcLiveEl.classList.add('is-visible'), 360);
-          schedule(pulseTx, 6000);
-        }
-        pulseTx();
-        return;
-      }
-      if (userTookOver.has('bitcoin')) {
-        setGevolutRestingState();
-        return;
-      }
-      runGevolutCycle(true);
-    }
-
     function setAllRestingStates() {
       setChatRestingState();
       setCalendarRestingState();
@@ -648,7 +531,6 @@
         aiAnswerEl.textContent = scenario.answer;
       }
       if (aiActionsEl) aiActionsEl.classList.add('is-visible');
-      setGevolutRestingState();
     }
 
     function startActivePanel(view) {
@@ -668,8 +550,6 @@
         scheduleLatticeCycle(3200);
       } else if (view === 'ai') {
         runAiScenario(aiScenarioIdx, userTookOver.has('ai') ? 0 : 4400);
-      } else if (view === 'bitcoin') {
-        startBitcoinLoop();
       }
     }
 

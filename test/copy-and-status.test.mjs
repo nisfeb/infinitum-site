@@ -233,3 +233,17 @@ test('AI filler copy is stripped and pricing clearly explains personal VM with h
     `Main landing page copy outside interactive mockups should stay tight and stripped of filler (<= 800 words), got ${words.length}`,
   );
 });
+
+test('AI is separated into its own product/feature category outside Docs & Web', () => {
+  const capSection = indexHtml.slice(
+    indexHtml.indexOf('<section id="capabilities">'),
+    indexHtml.indexOf('<section id="architecture"'),
+  );
+  const docsCardMatch = capSection.match(/<div class="app-card">\s*<h3>Docs &amp; Web<\/h3>[\s\S]*?<\/div>/);
+  assert.ok(docsCardMatch, 'Expected Docs & Web app card inside #capabilities');
+  assert.doesNotMatch(docsCardMatch[0], /\bAI\b/i, 'Docs & Web card must not bundle AI');
+
+  const aiCatMatch = capSection.match(/<div class="ai-category"[^>]*>[\s\S]*?<\/section>/);
+  assert.ok(aiCatMatch, 'Expected dedicated .ai-category container inside #capabilities');
+  assert.match(aiCatMatch[0], /<h3>AI Assistant<\/h3>/, 'Dedicated AI category should feature AI Assistant heading');
+});

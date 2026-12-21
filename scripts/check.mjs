@@ -19,12 +19,11 @@ const requiredFiles = [
   'styles.css',
   'app.js',
   'favicon.svg',
-  'assets/avatar-mike.svg',
-  'assets/avatar-sarah.svg',
-  'assets/avatar-dan.svg',
-  'assets/avatar-katie.svg',
-  'assets/avatar-tyler.svg',
-  'assets/avatar-jake.svg',
+  'assets/avatar-mike.webp',
+  'assets/avatar-sarah.webp',
+  'assets/avatar-dan.webp',
+  'assets/avatar-katie.webp',
+  'assets/avatar-tyler.webp',
   'assets/badge-app-store.svg',
   'assets/badge-google-play.svg',
 ];
@@ -32,12 +31,25 @@ for (const f of requiredFiles) {
   assert(existsSync(join(pub, f)), `Missing required file: public/${f}`);
 }
 
-// Validate required SVG avatar assets have valid <svg> markup and viewBox
+// Validate required WebP avatar assets have valid RIFF/WEBP headers
+for (const f of requiredFiles.filter((name) => name.startsWith('assets/avatar-') && name.endsWith('.webp'))) {
+  const full = join(pub, f);
+  if (existsSync(full)) {
+    const buf = readFileSync(full);
+    const isWebp =
+      buf.length >= 12 &&
+      buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
+      buf.subarray(8, 12).toString('ascii') === 'WEBP';
+    assert(isWebp, `Invalid WebP avatar asset: public/${f}`);
+  }
+}
+
+// Validate required SVG assets have valid <svg> markup and viewBox
 for (const f of requiredFiles.filter((name) => name.startsWith('assets/') && name.endsWith('.svg'))) {
   const full = join(pub, f);
   if (existsSync(full)) {
     const svg = readFileSync(full, 'utf8');
-    assert(svg.includes('<svg') && /\bviewBox="[^"]+"/.test(svg), `Invalid SVG avatar asset: public/${f}`);
+    assert(svg.includes('<svg') && /\bviewBox="[^"]+"/.test(svg), `Invalid SVG asset: public/${f}`);
   }
 }
 
@@ -79,12 +91,15 @@ for (const [name, pageHtml] of [
     !/\$15(?:\.00)?\b|\$39(?:\.00)?\b|one-time identity|identity fee|setup fee|Save \$15/i.test(pageHtml),
     `Stale $15 identity setup fee reference found in public/${name}`,
   );
+  assert(!/\bgevolut\b|\bgevulot\b/i.test(pageHtml), `Removed Gevulot/Gevolut reference found in public/${name}`);
+  assert(!/\btaproot\b/i.test(pageHtml), `Removed Taproot reference found in public/${name}`);
 }
 
-// 2b. Validate SVG assets are CSP-clean
+// 2b. Validate SVG assets are CSP-clean and no stale flat avatar SVGs remain
 const assetsDir = join(pub, 'assets');
 if (existsSync(assetsDir)) {
   for (const file of readdirSync(assetsDir).filter((f) => f.endsWith('.svg'))) {
+    assert(!file.startsWith('avatar-'), `Stale flat SVG avatar found in public/assets/${file}`);
     const svg = readFileSync(join(assetsDir, file), 'utf8');
     assert(/<svg\b[^>]*\bviewBox="[^"]+"/i.test(svg), `Invalid SVG or missing viewBox in public/assets/${file}`);
     assert(!/<script/i.test(svg), `Script tag found in public/assets/${file}`);
@@ -98,6 +113,9 @@ if (existsSync(assetsDir)) {
 assert(html.includes('Your digital life,'), 'Missing hero heading text');
 assert(html.includes('under your control.'), 'Missing hero highlight text');
 assert(html.includes('id="product-showcase"'), 'Missing hero product showcase container');
+assert(!html.includes('data-showcase-tab="bitcoin"') && !html.includes('id="panel-bitcoin"'), 'Gevulot/Bitcoin wallet showcase must be removed');
+assert(!/\bgevolut\b|\bgevulot\b/i.test(js) && !/\bgevolut\b|\bgevulot\b/i.test(css), 'Gevulot/Gevolut code and styles must be removed from app.js and styles.css');
+assert(html.includes('class="ai-category"'), 'AI must be separated into its own product/feature category');
 assert(html.includes('id="hero-gl"'), 'Missing #hero-gl canvas');
 assert(html.includes('id="core-gl"'), 'Missing #core-gl canvas');
 assert(html.includes('id="cipher-gl"'), 'Missing #cipher-gl canvas');

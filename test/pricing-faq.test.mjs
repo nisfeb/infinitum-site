@@ -204,12 +204,21 @@ test('FAQ section directly explains that Infinitum provides a personal computer 
   const items = [...faq.matchAll(/<div class="faq-item[^"]*">([\s\S]*?)<\/div>/g)];
   assert.ok(items.length >= 6, `Expected at least 6 FAQ items, got ${items.length}`);
 
-  // Lead FAQ directly answers what the service actually runs
+  // Lead FAQ directly answers what the service actually runs without Taproot claim
   const firstItem = stripTags(items[0][1]);
   assert.match(firstItem, /What does Infinitum actually run\?/i);
   assert.match(firstItem, /personal computer/i);
   assert.match(firstItem, /Groundwire/);
   assert.match(firstItem, /fork of Urbit/i);
+  assert.doesNotMatch(firstItem, /taproot/i, 'FAQ must not include the removed Taproot reference or claim');
+
+  for (const [name, pageHtml] of [
+    ['index.html', indexHtml],
+    ['terms.html', termsHtml],
+    ['privacy.html', privacyHtml],
+  ]) {
+    assert.doesNotMatch(pageHtml, /\btaproot\b/i, `Taproot reference must be removed from public/${name}`);
+  }
 
   // FAQ also covers the 7-day free trial
   assert.match(faq, /7-day free trial/i);
