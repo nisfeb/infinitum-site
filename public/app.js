@@ -276,6 +276,7 @@
         }, 2800);
       }
       function runChatCycle() {
+        if (!chatTypingEl && !chatIncomingEl && !chatReactPopEl && !phoneLiveEl) return;
         if (chatIncomingEl) chatIncomingEl.classList.remove('is-visible');
         if (chatReactPopEl) chatReactPopEl.classList.remove('is-popped');
         if (phoneLiveEl) phoneLiveEl.classList.remove('is-visible');

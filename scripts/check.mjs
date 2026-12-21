@@ -156,7 +156,7 @@ for (const [name, pageHtml] of [
   ['privacy.html', privacyHtml],
   ['terms.html', termsHtml],
 ]) {
-  for (const m of pageHtml.matchAll(/href="https:\/\/join\.infinitum\.systems\/join\?plan=([^"&]+)"/g)) {
+  for (const m of pageHtml.matchAll(/href="https:\/\/join\.infinitum\.systems\/join\?plan=([^"&]+)(?:&(?:amp;)?[^"]*)?"/g)) {
     assert(
       allowedCheckoutPlans.has(m[1]),
       `Unexpected checkout plan ID "${m[1]}" in public/${name} (expected one of: ${[...allowedCheckoutPlans].join(', ')})`,
@@ -223,6 +223,15 @@ for (const [name, pageHtml] of [
 // 3b. Verify /light alternative marketing page invariants
 assert(lightHtml.includes('href="/light.css"'), 'public/light/index.html must load /light.css');
 assert(lightHtml.includes('src="/app.js"'), 'public/light/index.html must load /app.js');
+assert(lightHtml.includes('id="product-showcase"'), 'Missing #product-showcase in public/light/index.html');
+assert(lightHtml.includes('id="status-pill-text"'), 'Missing #status-pill-text in public/light/index.html');
+assert(lightHtml.includes('id="mobile-dl-note"'), 'Missing #mobile-dl-note in public/light/index.html');
+assert(lightHtml.includes('id="store-trademarks"'), 'Missing #store-trademarks in public/light/index.html');
+assert(lightHtml.includes('id="copy-year"'), 'Missing #copy-year in public/light/index.html');
+assert(
+  lightHtml.includes('data-store-badge-slot="google-play"'),
+  'Missing Google Play badge slot in public/light/index.html',
+);
 assert(
   /<span\b[^>]*id="status-pill"[^>]*\bhidden\b[^>]*>/.test(lightHtml),
   '#status-pill must be hidden by default in public/light/index.html',
@@ -230,19 +239,27 @@ assert(
 assert(lightCss.includes('.status-pill[hidden]'), 'public/light.css must hide .status-pill[hidden]');
 assert(lightCss.includes('prefers-reduced-motion: reduce'), 'public/light.css missing reduced-motion fallback');
 assert(
-  lightHtml.includes('href="https://join.infinitum.systems/join?plan=monthly_10"'),
-  'Missing exact monthly_10 checkout link in public/light/index.html',
+  lightHtml.includes('href="https://join.infinitum.systems/join?plan=monthly_10&amp;variant=light"'),
+  'Missing exact monthly_10 checkout link with variant=light in public/light/index.html',
 );
 assert(
-  lightHtml.includes('href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup"'),
-  'Missing exact quarterly_18_plus_setup checkout link in public/light/index.html',
+  lightHtml.includes('href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup&amp;variant=light"'),
+  'Missing exact quarterly_18_plus_setup checkout link with variant=light in public/light/index.html',
 );
 assert(
-  lightHtml.includes('href="https://join.infinitum.systems/join?plan=annual_72"'),
-  'Missing exact annual_72 checkout link in public/light/index.html',
+  lightHtml.includes('href="https://join.infinitum.systems/join?plan=annual_72&amp;variant=light"'),
+  'Missing exact annual_72 checkout link with variant=light in public/light/index.html',
 );
+for (const m of lightHtml.matchAll(/href="(https:\/\/join\.infinitum\.systems\/join[^"]*)"/g)) {
+  assert(
+    /(?:\?|&(?:amp;)?)variant=light\b/.test(m[1]),
+    `Join link missing variant=light attribution in public/light/index.html: ${m[1]}`,
+  );
+}
 assert(/7-day free trial/i.test(lightHtml), '7-day free trial must be highlighted in public/light/index.html');
 assert(!/you own the server/i.test(lightHtml), 'public/light/index.html must not imply physical server ownership');
+assert(!/Apple App Store/i.test(lightHtml), 'Forbidden "Apple App Store" phrasing in public/light/index.html');
+assert(!/href="\/"/.test(lightHtml), 'public/light/index.html should not leak variant-B visitors to / mid-session');
 assert(
   lightFaqMatch &&
     /personal computer/i.test(lightFaqMatch[0]) &&
