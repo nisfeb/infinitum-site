@@ -207,6 +207,11 @@ test('/light provides accessible landmarks, heading outline, focusable tabpanels
   assert.match(lightHtml, /<nav class="nav" aria-label="Primary">/);
   assert.match(lightCss, /scroll-padding-top:\s*96px;/, 'Sticky header must set scroll-padding-top');
   assert.match(lightCss, /:focus-visible\s*\{[^}]*outline:/);
+  assert.match(
+    lightCss,
+    /\.preview-panel:focus-visible\s*\{[^}]*outline-offset:\s*-4px;/,
+    'Focusable tabpanel must use an inset focus outline so .preview-frame overflow: hidden does not clip it',
+  );
   assert.match(lightCss, /\.btn-lg\s*\{[^}]*min-height:\s*54px;/);
   assert.match(lightCss, /\.nav-link\s*\{[^}]*min-height:\s*44px;/);
   assert.match(lightCss, /\.preview-tab\s*\{[^}]*min-height:\s*44px;/);
@@ -432,7 +437,7 @@ test('/light markup integrates cleanly with app.js: attribution, status pill, Go
         json: () => Promise.resolve({ instantReady: false }),
       }),
     window: {
-      location: { search: '?ref=hn&utm_campaign=launch' },
+      location: { search: '?ref=hn&utm_campaign=launch&variant=other&plan=tampered' },
       matchMedia: () => ({ matches: false }),
       addEventListener: () => {},
       innerWidth: 1280,

@@ -406,6 +406,12 @@ ul {
   display: none;
 }
 
+.preview-panel:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: -4px;
+  border-radius: var(--radius-lg);
+}
+
 .frame-bar {
   display: flex;
   flex-wrap: wrap;
