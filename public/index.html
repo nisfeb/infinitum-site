@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Infinitum Systems &middot; Personal Virtual Machines</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="description" content="Private chat, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine." />
+  <meta name="description" content="Private chat, built-in AI, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -40,7 +40,7 @@
             </span>
           </div>
           <h1>Your digital life, <span class="glow">under your control.</span></h1>
-          <p class="hero-lead">Private chat, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine.</p>
+          <p class="hero-lead">Private chat, built-in AI, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine.</p>
           <div class="cta-row">
             <a class="btn btn-amber" href="https://join.infinitum.systems/join?plan=annual_72" aria-label="Start 7-day free trial (Annual plan, $96/year after trial)">Start 7-Day Free Trial</a>
             <a class="btn btn-cyan" href="#pricing">See Plans</a>
@@ -82,6 +82,10 @@
                 <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h7A2.5 2.5 0 0 1 16 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3H6.5A2.5 2.5 0 0 1 4 10.5v-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                 <span>Chat &amp; Calls</span>
               </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" tabindex="-1" data-showcase-tab="ai">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c.9 4.2 3.3 6.6 7.5 7.5-4.2.9-6.6 3.3-7.5 7.5-.9-4.2-3.3-6.6-7.5-7.5 4.2-.9 6.6-3.3 7.5-7.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                <span>AI Assistant</span>
+              </button>
               <button class="showcase-tab" type="button" role="tab" id="tab-calendar" aria-selected="false" aria-controls="panel-calendar" tabindex="-1" data-showcase-tab="calendar">
                 <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                 <span>Calendar</span>
@@ -89,10 +93,6 @@
               <button class="showcase-tab" type="button" role="tab" id="tab-lattice" aria-selected="false" aria-controls="panel-lattice" tabindex="-1" data-showcase-tab="lattice">
                 <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h6l3 3v10.5A1.5 1.5 0 0 1 13 18H5.5A1.5 1.5 0 0 1 4 16.5v-12A1.5 1.5 0 0 1 5.5 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9.5h5M7.5 12.5h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
                 <span>Lattice Docs</span>
-              </button>
-              <button class="showcase-tab" type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" tabindex="-1" data-showcase-tab="ai">
-                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c.9 4.2 3.3 6.6 7.5 7.5-4.2.9-6.6 3.3-7.5 7.5-.9-4.2-3.3-6.6-7.5-7.5 4.2-.9 6.6-3.3 7.5-7.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                <span>AI Assistant</span>
               </button>
             </div>
             <button class="showcase-pause-btn" type="button" aria-label="Pause animations" data-showcase-pause>
@@ -400,6 +400,137 @@
               </div>
             </div>
 
+            <!-- PANEL 4: REAL TALON BUILT-IN AI ASSISTANT UI -->
+            <div class="showcase-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" data-showcase-panel="ai" hidden>
+              <div class="app-window app-window-talon">
+                <div class="win-bar win-bar-talon">
+                  <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="win-title">Groundwire &middot; Assistant</div>
+                </div>
+
+                <div class="tla-shell" data-ai-stage>
+                  <!-- Same Talon Left Rail with Sparkle Assistant Active -->
+                  <div class="tl-rail" aria-hidden="true">
+                    <span class="tl-rail-ico">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/></svg>
+                    </span>
+                    <span class="tl-rail-ico">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2 8 5 8-5"/></svg>
+                    </span>
+                    <span class="tl-rail-ico">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 10h18M8 2v4M16 2v4"/></svg>
+                    </span>
+                    <span class="tl-rail-ico active">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3c1.1 4.8 3.9 7.6 8.8 8.8-4.9 1.2-7.7 4-8.8 8.8-1.1-4.8-3.9-7.6-8.8-8.8 4.9-1.2 7.7-4 8.8-8.8Z"/></svg>
+                    </span>
+                    <span class="tl-rail-ico tl-rail-foot">
+                      <span class="tl-ship-mark">&infin;</span>
+                    </span>
+                  </div>
+
+                  <!-- Real Talon AssistantSidebar (Conversations | Jobs) -->
+                  <div class="tla-sidebar">
+                    <div class="tla-sb-head">
+                      <strong>Assistant</strong>
+                      <span class="tla-sb-new" aria-hidden="true">+ New</span>
+                    </div>
+                    <div class="tl-subtabs" aria-hidden="true">
+                      <span class="tl-subtab active">Conversations</span>
+                      <span class="tl-subtab">Jobs</span>
+                    </div>
+                    <div class="tla-convo-list" role="group" aria-label="Try another AI conversation">
+                      <button class="tla-convo-card active" type="button" aria-pressed="true" data-ai-prompt="0">
+                        <span class="tla-convo-title">Summarize lake weekend</span>
+                        <span class="tla-convo-meta">2m ago &middot; 2 turns</span>
+                      </button>
+                      <button class="tla-convo-card" type="button" aria-pressed="false" data-ai-prompt="1">
+                        <span class="tla-convo-title">Draft block party flyer</span>
+                        <span class="tla-convo-meta">18m ago &middot; 3 turns</span>
+                      </button>
+                      <button class="tla-convo-card" type="button" aria-pressed="false" data-ai-prompt="2">
+                        <span class="tla-convo-title">Check today&rsquo;s schedule</span>
+                        <span class="tla-convo-meta">1h ago &middot; 1 turn</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Real Talon Assistant Detail Pane -->
+                  <div class="tla-main">
+                    <div class="tla-topbar">
+                      <strong>Assistant</strong>
+                      <div class="tla-top-pills" aria-hidden="true">
+                        <span class="tla-model-pill">OpenRouter &middot; Claude &#x25BE;</span>
+                        <span class="tla-usage-pill">1.8k tok &middot; $0.002</span>
+                      </div>
+                    </div>
+                    <div class="tla-mcp-strip" aria-hidden="true">
+                      <span>Node tools: 14 available &middot; 3 resources</span>
+                      <span class="tla-inspect">Inspect</span>
+                    </div>
+
+                    <div class="tla-transcript">
+                      <!-- Real Line.You (#78350F primaryContainer, right-aligned) -->
+                      <div class="tla-you-row">
+                        <div class="tla-you-bubble">
+                          <div class="ai-question-box">
+                            <span class="ai-question-sizer" aria-hidden="true">Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.</span>
+                            <span class="ai-question-text" data-ai-question>Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Real ToolTimelineCard (#27232F 70%, monospace) -->
+                      <div class="tla-tool-card is-done" data-ai-tools>
+                        <div class="tla-tool-head">
+                          <span class="tla-tool-dot" aria-hidden="true"></span>
+                          <span class="tla-tool-title" data-ai-tool-label>Used 2 tools &middot; 156ms</span>
+                        </div>
+                        <div class="tla-tool-steps">
+                          <span class="tla-tool-step" data-ai-tool-step="0">&#x2713; search_history &middot; 94ms</span>
+                          <span class="tla-tool-step" data-ai-tool-step="1">&#x2713; calendar_list &middot; 62ms</span>
+                        </div>
+                      </div>
+
+                      <!-- Real Line.Said (unboxed streaming MarkdownText) -->
+                      <div class="tla-said">
+                        <div class="ai-reply-box">
+                          <p class="ai-reply-sizer" aria-hidden="true">Here is your Lake House roundup from Lake House Crew: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.</p>
+                          <p class="ai-reply-text" data-ai-answer>Here is your Lake House roundup from Lake House Crew: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.</p>
+                        </div>
+                      </div>
+
+                      <!-- Real Glanceable AnswerCard + ConfirmCard Write Gate -->
+                      <div class="tla-confirm-card ai-actions is-visible" data-ai-actions>
+                        <div class="tla-ans-bar" aria-hidden="true"></div>
+                        <div class="tla-confirm-body">
+                          <div class="tla-confirm-k">Allow this action?</div>
+                          <div class="tla-confirm-chips">
+                            <span class="ai-action-chip cyan">&#x2713; Drafted Calendar: Sat 6:30 PM</span>
+                            <span class="ai-action-chip amber">&#x2713; Linked Lake Packing.md</span>
+                          </div>
+                        </div>
+                        <div class="tla-confirm-btns" aria-hidden="true">
+                          <span class="tla-allow-btn">Allow</span>
+                          <span class="tla-deny-btn">Deny</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Real Talon Assistant Composer Dock -->
+                    <div class="tla-dock" aria-hidden="true">
+                      <div class="tla-input-pill">
+                        <span>Ask or tell your assistant...</span>
+                        <span class="tla-dock-btns">
+                          <span class="tla-sec-btn">Voice</span>
+                          <span class="tla-sec-btn">Brief me</span>
+                          <span class="tla-send-btn">Send</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
             <!-- PANEL 2: REAL CALENDAR WEB APP + GOOGLE-CALENDAR-STYLE EVENT DIALOG -->
             <div class="showcase-panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" data-showcase-panel="calendar" hidden>
               <div class="app-window app-window-cal">
@@ -698,141 +829,25 @@
               </div>
             </div>
 
-            <!-- PANEL 4: REAL TALON BUILT-IN AI ASSISTANT UI -->
-            <div class="showcase-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" data-showcase-panel="ai" hidden>
-              <div class="app-window app-window-talon">
-                <div class="win-bar win-bar-talon">
-                  <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="win-title">Groundwire &middot; Assistant</div>
-                </div>
-
-                <div class="tla-shell" data-ai-stage>
-                  <!-- Same Talon Left Rail with Sparkle Assistant Active -->
-                  <div class="tl-rail" aria-hidden="true">
-                    <span class="tl-rail-ico">
-                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/></svg>
-                    </span>
-                    <span class="tl-rail-ico">
-                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2 8 5 8-5"/></svg>
-                    </span>
-                    <span class="tl-rail-ico">
-                      <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 10h18M8 2v4M16 2v4"/></svg>
-                    </span>
-                    <span class="tl-rail-ico active">
-                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3c1.1 4.8 3.9 7.6 8.8 8.8-4.9 1.2-7.7 4-8.8 8.8-1.1-4.8-3.9-7.6-8.8-8.8 4.9-1.2 7.7-4 8.8-8.8Z"/></svg>
-                    </span>
-                    <span class="tl-rail-ico tl-rail-foot">
-                      <span class="tl-ship-mark">&infin;</span>
-                    </span>
-                  </div>
-
-                  <!-- Real Talon AssistantSidebar (Conversations | Jobs) -->
-                  <div class="tla-sidebar">
-                    <div class="tla-sb-head">
-                      <strong>Assistant</strong>
-                      <span class="tla-sb-new" aria-hidden="true">+ New</span>
-                    </div>
-                    <div class="tl-subtabs" aria-hidden="true">
-                      <span class="tl-subtab active">Conversations</span>
-                      <span class="tl-subtab">Jobs</span>
-                    </div>
-                    <div class="tla-convo-list" role="group" aria-label="Try another AI conversation">
-                      <button class="tla-convo-card active" type="button" aria-pressed="true" data-ai-prompt="0">
-                        <span class="tla-convo-title">Summarize lake weekend</span>
-                        <span class="tla-convo-meta">2m ago &middot; 2 turns</span>
-                      </button>
-                      <button class="tla-convo-card" type="button" aria-pressed="false" data-ai-prompt="1">
-                        <span class="tla-convo-title">Draft block party flyer</span>
-                        <span class="tla-convo-meta">18m ago &middot; 3 turns</span>
-                      </button>
-                      <button class="tla-convo-card" type="button" aria-pressed="false" data-ai-prompt="2">
-                        <span class="tla-convo-title">Check today&rsquo;s schedule</span>
-                        <span class="tla-convo-meta">1h ago &middot; 1 turn</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Real Talon Assistant Detail Pane -->
-                  <div class="tla-main">
-                    <div class="tla-topbar">
-                      <strong>Assistant</strong>
-                      <div class="tla-top-pills" aria-hidden="true">
-                        <span class="tla-model-pill">OpenRouter &middot; Claude &#x25BE;</span>
-                        <span class="tla-usage-pill">1.8k tok &middot; $0.002</span>
-                      </div>
-                    </div>
-                    <div class="tla-mcp-strip" aria-hidden="true">
-                      <span>Node tools: 14 available &middot; 3 resources</span>
-                      <span class="tla-inspect">Inspect</span>
-                    </div>
-
-                    <div class="tla-transcript">
-                      <!-- Real Line.You (#78350F primaryContainer, right-aligned) -->
-                      <div class="tla-you-row">
-                        <div class="tla-you-bubble">
-                          <div class="ai-question-box">
-                            <span class="ai-question-sizer" aria-hidden="true">Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.</span>
-                            <span class="ai-question-text" data-ai-question>Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Real ToolTimelineCard (#27232F 70%, monospace) -->
-                      <div class="tla-tool-card is-done" data-ai-tools>
-                        <div class="tla-tool-head">
-                          <span class="tla-tool-dot" aria-hidden="true"></span>
-                          <span class="tla-tool-title" data-ai-tool-label>Used 2 tools &middot; 156ms</span>
-                        </div>
-                        <div class="tla-tool-steps">
-                          <span class="tla-tool-step" data-ai-tool-step="0">&#x2713; search_history &middot; 94ms</span>
-                          <span class="tla-tool-step" data-ai-tool-step="1">&#x2713; calendar_list &middot; 62ms</span>
-                        </div>
-                      </div>
-
-                      <!-- Real Line.Said (unboxed streaming MarkdownText) -->
-                      <div class="tla-said">
-                        <div class="ai-reply-box">
-                          <p class="ai-reply-sizer" aria-hidden="true">Here is your Lake House roundup from Lake House Crew: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.</p>
-                          <p class="ai-reply-text" data-ai-answer>Here is your Lake House roundup from Lake House Crew: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.</p>
-                        </div>
-                      </div>
-
-                      <!-- Real Glanceable AnswerCard + ConfirmCard Write Gate -->
-                      <div class="tla-confirm-card ai-actions is-visible" data-ai-actions>
-                        <div class="tla-ans-bar" aria-hidden="true"></div>
-                        <div class="tla-confirm-body">
-                          <div class="tla-confirm-k">Allow this action?</div>
-                          <div class="tla-confirm-chips">
-                            <span class="ai-action-chip cyan">&#x2713; Drafted Calendar: Sat 6:30 PM</span>
-                            <span class="ai-action-chip amber">&#x2713; Linked Lake Packing.md</span>
-                          </div>
-                        </div>
-                        <div class="tla-confirm-btns" aria-hidden="true">
-                          <span class="tla-allow-btn">Allow</span>
-                          <span class="tla-deny-btn">Deny</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Real Talon Assistant Composer Dock -->
-                    <div class="tla-dock" aria-hidden="true">
-                      <div class="tla-input-pill">
-                        <span>Ask or tell your assistant...</span>
-                        <span class="tla-dock-btns">
-                          <span class="tla-sec-btn">Voice</span>
-                          <span class="tla-sec-btn">Brief me</span>
-                          <span class="tla-send-btn">Send</span>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
-          <!-- ALWAYS-VISIBLE INTERACTIVE PREVIEW STRIP (CALENDAR, LATTICE, AI) -->
+          <!-- ALWAYS-VISIBLE INTERACTIVE PREVIEW STRIP (AI, CALENDAR, LATTICE) -->
           <div class="preview-strip" role="group" aria-label="Additional app previews">
+            <button class="preview-card" type="button" data-showcase-target="ai" aria-controls="panel-ai" aria-pressed="false" aria-label="Groundwire AI Assistant preview">
+              <span class="pv-head">
+                <span class="pv-label">AI Assistant</span>
+              </span>
+              <span class="pv-mini pv-ai" aria-hidden="true">
+                <span class="pv-ai-q">Summarize lake plans...</span>
+                <span class="pv-ai-a">
+                  <span class="pv-ai-spark"></span>
+                  <span class="pv-ai-lines">
+                    <span class="pv-line cyan w85"></span>
+                    <span class="pv-line w65"></span>
+                  </span>
+                </span>
+              </span>
+            </button>
             <button class="preview-card" type="button" data-showcase-target="calendar" aria-controls="panel-calendar" aria-pressed="false" aria-label="Calendar 4-Day View preview">
               <span class="pv-head">
                 <span class="pv-label">Calendar</span>
@@ -852,7 +867,6 @@
                 </span>
               </span>
             </button>
-
             <button class="preview-card" type="button" data-showcase-target="lattice" aria-controls="panel-lattice" aria-pressed="false" aria-label="Lattice Docs Markdown &amp; ODF Writer preview">
               <span class="pv-head">
                 <span class="pv-label">Lattice Docs</span>
@@ -870,22 +884,6 @@
                 </span>
               </span>
             </button>
-
-            <button class="preview-card" type="button" data-showcase-target="ai" aria-controls="panel-ai" aria-pressed="false" aria-label="Groundwire AI Assistant preview">
-              <span class="pv-head">
-                <span class="pv-label">AI Assistant</span>
-              </span>
-              <span class="pv-mini pv-ai" aria-hidden="true">
-                <span class="pv-ai-q">Summarize lake plans...</span>
-                <span class="pv-ai-a">
-                  <span class="pv-ai-spark"></span>
-                  <span class="pv-ai-lines">
-                    <span class="pv-line cyan w85"></span>
-                    <span class="pv-line w65"></span>
-                  </span>
-                </span>
-              </span>
-            </button>
           </div>
         </div>
       </div>
@@ -896,7 +894,7 @@
         <div class="sec-head">
           <div class="eyebrow">Apps</div>
           <h2>What&rsquo;s included</h2>
-          <p>Private by default, shareable with your group.</p>
+          <p>Private chat and built-in AI at the core, plus calendars, docs, mail, and files.</p>
         </div>
         <div class="apps-grid">
           <div class="app-card">

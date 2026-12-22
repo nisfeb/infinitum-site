@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Infinitum Systems &middot; Personal Virtual Machines</title>
+  <link rel="canonical" href="https://infinitum.systems/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="description" content="Private chat, built-in AI, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/light2.css" />
+</head>
+<body class="theme-light2">
+  <header class="topbar">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="/light2/">
+          <span class="brand-sigil">&infin;</span>
+          <span>Infinitum Systems</span>
+        </a>
+        <div class="nav-links">
+          <a class="hide-sm" href="#pricing">Pricing</a>
+          <a class="hide-sm" href="#faq">FAQ</a>
+          <a href="https://portal.infinitum.systems/portal">Portal</a>
+          <a class="nav-cta" href="https://join.infinitum.systems/join?variant=light2">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-section">
+      <div class="container">
+        <div class="hero-intro">
+          <div class="status-slot" role="status">
+            <span class="hud-pill" id="status-pill" data-status-url="https://join.infinitum.systems/api/public-status" hidden>
+              <span class="pulse" aria-hidden="true"></span>
+              <span id="status-pill-text"></span>
+            </span>
+          </div>
+          <h1>Your digital life, <span class="glow">under your control.</span></h1>
+          <p class="hero-lead">Private chat, built-in AI, video calls, calendars, docs, and peer-to-peer mail on your own personal virtual machine.</p>
+          <div class="cta-row">
+            <a class="btn btn-amber" href="https://join.infinitum.systems/join?plan=annual_72&amp;variant=light2" aria-label="Start 7-day free trial (Annual plan, $96/year after trial)">Start 7-Day Free Trial</a>
+            <a class="btn btn-cyan" href="#pricing">See Plans</a>
+          </div>
+          <div class="hero-platforms" role="group" aria-label="Cross-platform app downloads">
+            <div class="platforms-label">Mobile &amp; desktop apps</div>
+            <div class="store-badges">
+              <a class="store-badge-official" href="https://apps.apple.com/app/id6789777641" target="_blank" rel="noopener noreferrer" data-download-platform="ios">
+                <img class="store-badge-art" src="/assets/badge-app-store.svg" alt="Download Groundwire on the App Store" width="120" height="40" />
+              </a>
+              <a class="store-badge" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="android" data-store-badge-slot="google-play" title="Direct signed Android APK via GitHub Releases while Google Play review completes" aria-label="Direct Download Android APK from GitHub Releases (Google Play listing in review)">
+                <svg class="store-icon store-icon-emerald" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                  <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 10L6.4 7M16 10L17.6 7"/>
+                  <path fill="currentColor" fill-rule="evenodd" d="M3.5 17.5a8.5 8.5 0 0 1 17 0v.5H3.5v-.5zM8.6 13.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM15.4 13.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                </svg>
+                <span class="store-badge-text">
+                  <span class="store-badge-sub">Direct Download</span>
+                  <span class="store-badge-main">Android APK</span>
+                </span>
+              </a>
+              <a class="store-badge store-badge-desktop" href="#downloads" data-download-platform="desktop">
+                <svg class="store-icon store-icon-cyan" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                  <rect x="2.5" y="3.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.5 20.5h7M12 16.5v4"/>
+                </svg>
+                <span class="store-badge-text">
+                  <span class="store-badge-sub">macOS &middot; Win &middot; Linux</span>
+                  <span class="store-badge-main">Desktop App</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase" id="product-showcase">
+          <div class="showcase-controls">
+            <div class="showcase-tabs" role="tablist" aria-label="App previews">
+              <button class="showcase-tab active" type="button" role="tab" id="tab-talon" aria-selected="true" aria-controls="panel-talon" data-showcase-tab="talon">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h7A2.5 2.5 0 0 1 16 5.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3H6.5A2.5 2.5 0 0 1 4 10.5v-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span>Chat &amp; Calls</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" tabindex="-1" data-showcase-tab="ai">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c.9 4.2 3.3 6.6 7.5 7.5-4.2.9-6.6 3.3-7.5 7.5-.9-4.2-3.3-6.6-7.5-7.5 4.2-.9 6.6-3.3 7.5-7.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                <span>AI Assistant</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-calendar" aria-selected="false" aria-controls="panel-calendar" tabindex="-1" data-showcase-tab="calendar">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Calendar</span>
+              </button>
+              <button class="showcase-tab" type="button" role="tab" id="tab-lattice" aria-selected="false" aria-controls="panel-lattice" tabindex="-1" data-showcase-tab="lattice">
+                <svg class="tab-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h6l3 3v10.5A1.5 1.5 0 0 1 13 18H5.5A1.5 1.5 0 0 1 4 16.5v-12A1.5 1.5 0 0 1 5.5 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 9.5h5M7.5 12.5h5M7.5 15h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span>Lattice Docs</span>
+              </button>
+            </div>
+            <button class="showcase-pause-btn" type="button" aria-label="Pause animations" data-showcase-pause>
+              <span data-pause-label>Pause</span>
+            </button>
+          </div>
+
+          <div class="showcase-stage">
+            <!-- PANEL 1: REAL GROUNDWIRE / TALON DESKTOP + MOBILE UI -->
+            <div class="showcase-panel has-mobile active" id="panel-talon" role="tabpanel" aria-labelledby="tab-talon" data-showcase-panel="talon">
+              <div class="app-window app-window-talon">
+                <div class="win-bar win-bar-talon">
+                  <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="win-title">Groundwire &middot; Lake House Crew</div>
+                </div>
+
+                <div class="tl-shell">
+                  <!-- Actual Talon Left Navigation Rail (#27232F) -->
+                  <div class="tl-rail" aria-hidden="true">
+                    <span class="tl-rail-ico active">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/></svg>
+                    </span>
+                    <span class="tl-rail-ico">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2 8 5 8-5"/></svg>
+                    </span>
+                    <span class="tl-rail-ico">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 10h18M8 2v4M16 2v4"/></svg>
+                    </span>
+                    <span class="tl-rail-ico">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3c1.1 4.8 3.9 7.6 8.8 8.8-4.9 1.2-7.7 4-8.8 8.8-1.1-4.8-3.9-7.6-8.8-8.8 4.9-1.2 7.7-4 8.8-8.8Z"/></svg>
+                    </span>
+                    <span class="tl-rail-ico">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 19a6 6 0 0 1 12 0M19 8v6M16 11h6"/></svg>
+                    </span>
+                    <span class="tl-rail-ico tl-rail-foot">
+                      <span class="tl-ship-mark">&infin;</span>
+                    </span>
+                  </div>
+
+                  <!-- Actual Talon Conversation List Pane (#1A1625) -->
+                  <div class="tl-list">
+                    <div class="tl-list-top">
+                      <span class="tl-chip-all">All</span>
+                      <span class="tl-top-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 20h4l10.5-10.5-4-4L4 16v4Z"/></svg>
+                      </span>
+                      <span class="tl-top-spacer"></span>
+                      <span class="tl-top-ico" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m20 20-4.2-4.2"/></svg>
+                      </span>
+                    </div>
+
+                    <div class="tl-subtabs" aria-hidden="true">
+                      <span class="tl-subtab active">Groups</span>
+                      <span class="tl-subtab">DMs</span>
+                    </div>
+
+                    <div class="tl-convo-list">
+                      <div class="tl-group-card active">
+                        <span class="tl-mono-av tl-av-teal" aria-hidden="true">LH</span>
+                        <div class="tl-group-meta">
+                          <div class="tl-group-row">
+                            <strong>Lake House Crew</strong>
+                            <span class="tl-ch-count">2 channels &#x25BE;</span>
+                          </div>
+                          <span class="tl-group-prev">Dan: Got 4 chairs in the truck &middot; 6:46 PM</span>
+                        </div>
+                      </div>
+
+                      <div class="tl-group-card">
+                        <img class="tl-list-av" src="/assets/avatar-sarah.webp" alt="" width="34" height="34" />
+                        <div class="tl-group-meta">
+                          <div class="tl-group-row">
+                            <strong>Family Circle</strong>
+                            <span class="tl-badge">2</span>
+                          </div>
+                          <span class="tl-group-prev">Sarah: Peach cobbler is packed &middot; 6:12 PM</span>
+                        </div>
+                      </div>
+
+                      <div class="tl-group-card">
+                        <img class="tl-list-av" src="/assets/avatar-tyler.webp" alt="" width="34" height="34" />
+                        <div class="tl-group-meta">
+                          <div class="tl-group-row">
+                            <strong>Oak Street Block</strong>
+                            <span class="tl-time-sm">5:40 PM</span>
+                          </div>
+                          <span class="tl-group-prev">Tyler: Projector screen is ready!</span>
+                        </div>
+                      </div>
+
+                      <div class="tl-group-card">
+                        <span class="tl-mono-av tl-av-amber" aria-hidden="true">BC</span>
+                        <div class="tl-group-meta">
+                          <div class="tl-group-row">
+                            <strong>Thursday Book Club</strong>
+                            <span class="tl-time-sm">2:15 PM</span>
+                          </div>
+                          <span class="tl-group-prev">Katie: Chapter 9 call at 7:30 PM</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <span class="tl-fab" aria-hidden="true">+</span>
+                  </div>
+
+                  <!-- Actual Talon Chat Detail Pane (#1A1625) -->
+                  <div class="tl-chat">
+                    <div class="tl-chat-head">
+                      <div class="tl-chat-title">
+                        <span class="tl-back" aria-hidden="true">&larr;</span>
+                        <strong>Lake House Crew &middot; General</strong>
+                      </div>
+                      <div class="tl-head-icons" aria-hidden="true">
+                        <span class="tl-head-ico tl-head-party">
+                          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.5 4h3l1.3 3.6-1.8 1.4a11 11 0 0 0 5 5l1.4-1.8 3.6 1.3v3a1.8 1.8 0 0 1-1.9 1.8A13.5 13.5 0 0 1 4.7 5.9 1.8 1.8 0 0 1 6.5 4Z"/></svg>
+                          <span class="tl-party-ct">3</span>
+                        </span>
+                        <span class="tl-head-ico">
+                          <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 11v5M12 8h.01"/></svg>
+                        </span>
+                        <span class="tl-head-ico">
+                          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8ZM13.7 20a2 2 0 0 1-3.4 0"/></svg>
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Real Talon Indigo PartyLineBar / CallStrip (#3730A3) -->
+                    <div class="tl-call-strip" data-call-bar>
+                      <div class="tl-call-row">
+                        <div class="tl-call-info">
+                          <span class="live-dot" aria-hidden="true"></span>
+                          <span><strong>3 on the line</strong> &middot; <span class="tl-call-timer" id="mock-call-timer">12:08</span>: Sarah, Mike, Dan</span>
+                        </div>
+                        <div class="tl-call-ctrls" aria-hidden="true">
+                          <span class="tl-call-btn">Mic</span>
+                          <span class="tl-call-btn">Cam</span>
+                          <span class="tl-call-btn end">Leave</span>
+                        </div>
+                      </div>
+                      <!-- Inline PartyVideoGrid (#27232F tiles, 2px #FBBF24 speaking border) -->
+                      <div class="tl-video-grid">
+                        <div class="tl-vtile speaking" data-speaker="0">
+                          <img class="tl-vtile-av" src="/assets/avatar-sarah.webp" alt="" width="34" height="34" />
+                          <span class="tl-vtile-name">Sarah</span>
+                          <span class="mock-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="tl-vtile" data-speaker="1">
+                          <img class="tl-vtile-av" src="/assets/avatar-mike.webp" alt="" width="34" height="34" />
+                          <span class="tl-vtile-name">Mike</span>
+                          <span class="mock-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="tl-vtile" data-speaker="2">
+                          <img class="tl-vtile-av" src="/assets/avatar-dan.webp" alt="" width="34" height="34" />
+                          <span class="tl-vtile-name">Dan</span>
+                          <span class="mock-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Real Talon Tailed Message Bubbles -->
+                    <div class="tl-msg-feed" data-chat-feed>
+                      <div class="tl-date-div" aria-hidden="true"><span>Today</span></div>
+
+                      <!-- Outgoing (Mine: right-aligned amber tint #4C3B25) -->
+                      <div class="tl-msg mine">
+                        <div class="tl-msg-col">
+                          <div class="tl-bubble mine">
+                            <p>Grabbed ribs and propane at Costco. Heading up to the lake by 4 tomorrow.</p>
+                            <span class="tl-b-time">6:42 PM</span>
+                          </div>
+                          <div class="tl-reacts mine">
+                            <button class="react-pill active" type="button" aria-pressed="true" data-react-pill>
+                              <span class="react-em" role="img" aria-label="fire">&#x1F525;</span>
+                              <span class="react-ct">4</span>
+                            </button>
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="raising hands">&#x1F64C;</span>
+                              <span class="react-ct">2</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Incoming Contact (Sarah: left-aligned emerald tint #203F3E) -->
+                      <div class="tl-msg theirs">
+                        <img class="tl-av" src="/assets/avatar-sarah.webp" alt="" width="32" height="32" />
+                        <div class="tl-msg-col">
+                          <div class="tl-bubble contact">
+                            <span class="tl-b-author">Sarah</span>
+                            <p>Bringing peach cobbler and the big cooler. Anyone have extra lawn chairs?</p>
+                            <span class="tl-b-time">6:44 PM</span>
+                          </div>
+                          <div class="tl-reacts">
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="peach">&#x1F351;</span>
+                              <span class="react-ct">3</span>
+                            </button>
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="laughing">&#x1F602;</span>
+                              <span class="react-ct">1</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Incoming Contact (Dan) -->
+                      <div class="tl-msg theirs">
+                        <img class="tl-av" src="/assets/avatar-dan.webp" alt="" width="32" height="32" />
+                        <div class="tl-msg-col">
+                          <div class="tl-bubble contact">
+                            <span class="tl-b-author">Dan</span>
+                            <p>Got 4 chairs in the truck plus the cornhole boards. We are set.</p>
+                            <span class="tl-b-time">6:46 PM</span>
+                          </div>
+                          <div class="tl-reacts">
+                            <button class="react-pill" type="button" aria-pressed="false" data-react-pill>
+                              <span class="react-em" role="img" aria-label="bullseye">&#x1F3AF;</span>
+                              <span class="react-ct">3</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Animated incoming Katie bubble -->
+                      <div class="tl-live-slot" data-chat-live-slot>
+                        <div class="tl-msg theirs mock-msg-incoming is-visible" data-chat-incoming>
+                          <img class="tl-av" src="/assets/avatar-katie.webp" alt="" width="32" height="32" />
+                          <div class="tl-msg-col">
+                            <div class="tl-bubble contact">
+                              <span class="tl-b-author">Katie</span>
+                              <p>Hopping on the call in two minutes! Dropped the dock code in Lattice too.</p>
+                              <span class="tl-b-time">6:47 PM</span>
+                            </div>
+                            <div class="tl-reacts">
+                              <span class="react-pill react-pop is-popped" data-chat-react-pop>
+                                <span class="react-em" role="img" aria-label="party popper">&#x1F389;</span>
+                                <span class="react-ct">2</span>
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Real Talon TypingIndicator directly above Composer -->
+                    <div class="tl-typing-bar">
+                      <div class="tl-typing mock-typing" data-chat-typing aria-hidden="true">
+                        <span>Katie is typing</span>
+                        <span class="typing-dots"><i></i><i></i><i></i></span>
+                      </div>
+                    </div>
+
+                    <!-- Real Talon Rounded Pill Composer (#302A3B) -->
+                    <div class="tl-composer-wrap" aria-hidden="true">
+                      <div class="tl-composer-pill">
+                        <span class="tl-composer-ph">Message</span>
+                        <svg class="tl-clip-ico" viewBox="0 0 24 24" width="15" height="15"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m21 11.5-8.8 8.8a5 5 0 0 1-7.1-7.1l9.2-9.2a3.3 3.3 0 0 1 4.7 4.7l-9.2 9.2a1.7 1.7 0 0 1-2.4-2.4l8.1-8.1"/></svg>
+                        <span class="tl-send-disc">
+                          <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M3 20v-6l11-2-11-2V4l19 8-19 8Z"/></svg>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real Groundwire Mobile DM Frame (#1A1625) -->
+              <div class="phone-frame" role="group" aria-label="Groundwire mobile chat preview">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen phone-live tl-phone-screen">
+                  <div class="tl-phone-head">
+                    <span class="tl-back" aria-hidden="true">&larr;</span>
+                    <img class="phone-av" src="/assets/avatar-katie.webp" alt="" width="26" height="26" />
+                    <span class="phone-name">Katie</span>
+                    <svg class="tl-phone-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.5 4h3l1.3 3.6-1.8 1.4a11 11 0 0 0 5 5l1.4-1.8 3.6 1.3v3a1.8 1.8 0 0 1-1.9 1.8A13.5 13.5 0 0 1 4.7 5.9 1.8 1.8 0 0 1 6.5 4Z"/></svg>
+                    <svg class="tl-phone-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8ZM13.7 20a2 2 0 0 1-3.4 0"/></svg>
+                  </div>
+                  <div class="tl-phone-msgs">
+                    <div class="tl-date-div" aria-hidden="true"><span>Today</span></div>
+                    <div class="tl-p-bubble in">
+                      <span>Still stopping at Trader Joe&rsquo;s on the way up?</span>
+                      <span class="tl-p-time">6:41 PM</span>
+                    </div>
+                    <div class="tl-p-bubble out">
+                      <span>Yep! Leaving at 3:30 sharp</span>
+                      <span class="tl-p-time">6:43 PM</span>
+                    </div>
+                    <div class="tl-p-bubble in">
+                      <span>Grab the chili lime chips too pls</span>
+                      <span class="tl-p-time">6:45 PM</span>
+                    </div>
+                    <div class="tl-p-bubble out p-bubble-live is-visible" data-phone-live>
+                      <span>Already on the list &#x1F6D2;</span>
+                      <span class="tl-p-time">6:47 PM</span>
+                    </div>
+                  </div>
+                  <div class="tl-phone-composer" aria-hidden="true">
+                    <span class="tl-phone-pill">
+                      <span>Message</span>
+                      <span class="tl-phone-send">&gt;</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 4: REAL TALON BUILT-IN AI ASSISTANT UI -->
+            <div class="showcase-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" data-showcase-panel="ai" hidden>
+              <div class="app-window app-window-talon">
+                <div class="win-bar win-bar-talon">
+                  <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="win-title">Groundwire &middot; Assistant</div>
+                </div>
+
+                <div class="tla-shell" data-ai-stage>
+                  <!-- Same Talon Left Rail with Sparkle Assistant Active -->
+                  <div class="tl-rail" aria-hidden="true">
+                    <span class="tl-rail-ico">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/></svg>
+                    </span>
+                    <span class="tl-rail-ico">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2 8 5 8-5"/></svg>
+                    </span>
+                    <span class="tl-rail-ico">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 10h18M8 2v4M16 2v4"/></svg>
+                    </span>
+                    <span class="tl-rail-ico active">
+                      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 3c1.1 4.8 3.9 7.6 8.8 8.8-4.9 1.2-7.7 4-8.8 8.8-1.1-4.8-3.9-7.6-8.8-8.8 4.9-1.2 7.7-4 8.8-8.8Z"/></svg>
+                    </span>
+                    <span class="tl-rail-ico tl-rail-foot">
+                      <span class="tl-ship-mark">&infin;</span>
+                    </span>
+                  </div>
+
+                  <!-- Real Talon AssistantSidebar (Conversations | Jobs) -->
+                  <div class="tla-sidebar">
+                    <div class="tla-sb-head">
+                      <strong>Assistant</strong>
+                      <span class="tla-sb-new" aria-hidden="true">+ New</span>
+                    </div>
+                    <div class="tl-subtabs" aria-hidden="true">
+                      <span class="tl-subtab active">Conversations</span>
+                      <span class="tl-subtab">Jobs</span>
+                    </div>
+                    <div class="tla-convo-list" role="group" aria-label="Try another AI conversation">
+                      <button class="tla-convo-card active" type="button" aria-pressed="true" data-ai-prompt="0">
+                        <span class="tla-convo-title">Summarize lake weekend</span>
+                        <span class="tla-convo-meta">2m ago &middot; 2 turns</span>
+                      </button>
+                      <button class="tla-convo-card" type="button" aria-pressed="false" data-ai-prompt="1">
+                        <span class="tla-convo-title">Draft block party flyer</span>
+                        <span class="tla-convo-meta">18m ago &middot; 3 turns</span>
+                      </button>
+                      <button class="tla-convo-card" type="button" aria-pressed="false" data-ai-prompt="2">
+                        <span class="tla-convo-title">Check today&rsquo;s schedule</span>
+                        <span class="tla-convo-meta">1h ago &middot; 1 turn</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Real Talon Assistant Detail Pane -->
+                  <div class="tla-main">
+                    <div class="tla-topbar">
+                      <strong>Assistant</strong>
+                      <div class="tla-top-pills" aria-hidden="true">
+                        <span class="tla-model-pill">OpenRouter &middot; Claude &#x25BE;</span>
+                        <span class="tla-usage-pill">1.8k tok &middot; $0.002</span>
+                      </div>
+                    </div>
+                    <div class="tla-mcp-strip" aria-hidden="true">
+                      <span>Node tools: 14 available &middot; 3 resources</span>
+                      <span class="tla-inspect">Inspect</span>
+                    </div>
+
+                    <div class="tla-transcript">
+                      <!-- Real Line.You (#78350F primaryContainer, right-aligned) -->
+                      <div class="tla-you-row">
+                        <div class="tla-you-bubble">
+                          <div class="ai-question-box">
+                            <span class="ai-question-sizer" aria-hidden="true">Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.</span>
+                            <span class="ai-question-text" data-ai-question>Summarize our Lake House plans from chat and draft Saturday dinner on the calendar.</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Real ToolTimelineCard (#27232F 70%, monospace) -->
+                      <div class="tla-tool-card is-done" data-ai-tools>
+                        <div class="tla-tool-head">
+                          <span class="tla-tool-dot" aria-hidden="true"></span>
+                          <span class="tla-tool-title" data-ai-tool-label>Used 2 tools &middot; 156ms</span>
+                        </div>
+                        <div class="tla-tool-steps">
+                          <span class="tla-tool-step" data-ai-tool-step="0">&#x2713; search_history &middot; 94ms</span>
+                          <span class="tla-tool-step" data-ai-tool-step="1">&#x2713; calendar_list &middot; 62ms</span>
+                        </div>
+                      </div>
+
+                      <!-- Real Line.Said (unboxed streaming MarkdownText) -->
+                      <div class="tla-said">
+                        <div class="ai-reply-box">
+                          <p class="ai-reply-sizer" aria-hidden="true">Here is your Lake House roundup from Lake House Crew: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.</p>
+                          <p class="ai-reply-text" data-ai-answer>Here is your Lake House roundup from Lake House Crew: you are bringing ribs and propane by 4 PM Thursday, Sarah has peach cobbler and the cooler, and Dan packed 4 chairs plus cornhole. I drafted Saturday Lake Dinner (6:30 PM) for the crew.</p>
+                        </div>
+                      </div>
+
+                      <!-- Real Glanceable AnswerCard + ConfirmCard Write Gate -->
+                      <div class="tla-confirm-card ai-actions is-visible" data-ai-actions>
+                        <div class="tla-ans-bar" aria-hidden="true"></div>
+                        <div class="tla-confirm-body">
+                          <div class="tla-confirm-k">Allow this action?</div>
+                          <div class="tla-confirm-chips">
+                            <span class="ai-action-chip cyan">&#x2713; Drafted Calendar: Sat 6:30 PM</span>
+                            <span class="ai-action-chip amber">&#x2713; Linked Lake Packing.md</span>
+                          </div>
+                        </div>
+                        <div class="tla-confirm-btns" aria-hidden="true">
+                          <span class="tla-allow-btn">Allow</span>
+                          <span class="tla-deny-btn">Deny</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Real Talon Assistant Composer Dock -->
+                    <div class="tla-dock" aria-hidden="true">
+                      <div class="tla-input-pill">
+                        <span>Ask or tell your assistant...</span>
+                        <span class="tla-dock-btns">
+                          <span class="tla-sec-btn">Voice</span>
+                          <span class="tla-sec-btn">Brief me</span>
+                          <span class="tla-send-btn">Send</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- PANEL 2: REAL CALENDAR WEB APP + GOOGLE-CALENDAR-STYLE EVENT DIALOG -->
+            <div class="showcase-panel" id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" data-showcase-panel="calendar" hidden>
+              <div class="app-window app-window-cal">
+                <div class="win-bar win-bar-cal">
+                  <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="win-title">Calendar &middot; Oct 12 &ndash; 15, 2026</div>
+                </div>
+
+                <div class="rcal-shell" data-cal-stage>
+                  <!-- Real Calendar #header (2 compact rows) -->
+                  <div class="rcal-header">
+                    <div class="rcal-nav-row">
+                      <div class="rcal-btn-grp" aria-hidden="true">
+                        <span class="rcal-btn rcal-ico-btn">&lt;</span>
+                        <span class="rcal-btn">Today</span>
+                        <span class="rcal-btn rcal-ico-btn">&gt;</span>
+                      </div>
+                      <strong class="rcal-month">Oct 12 &ndash; 15, 2026</strong>
+                      <div class="rcal-right-ctrls" aria-hidden="true">
+                        <span class="rcal-select">America/Chicago &#x25BE;</span>
+                        <span class="rcal-select">All tags &#x25BE;</span>
+                        <span class="rcal-btn">Settings</span>
+                        <span class="rcal-btn">12h</span>
+                      </div>
+                    </div>
+                    <div class="rcal-views-row">
+                      <div class="rcal-views" aria-hidden="true">
+                        <span class="rcal-btn">Month</span>
+                        <span class="rcal-btn">Week</span>
+                        <span class="rcal-btn on">4 Days</span>
+                        <span class="rcal-btn">3 Days</span>
+                        <span class="rcal-btn">Day</span>
+                        <span class="rcal-btn">Tasks</span>
+                        <span class="rcal-btn">Export</span>
+                      </div>
+                      <button class="rcal-btn rcal-add-btn" type="button" aria-label="New event (replay event dialog)" data-cal-replay>
+                        <span aria-hidden="true">+</span>
+                        <span class="sr-only">New Event</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Real Calendar #tg-head + #tg-allday + Hourly Grid -->
+                  <div class="rcal-board">
+                    <div class="rcal-head-row">
+                      <span class="rcal-axis-spacer" aria-hidden="true"></span>
+                      <span class="rcal-day">Mon 12</span>
+                      <span class="rcal-day">Tue 13</span>
+                      <span class="rcal-day">Wed 14</span>
+                      <span class="rcal-day today">Thu 15</span>
+                    </div>
+
+                    <div class="rcal-allday-row" aria-hidden="true">
+                      <span class="rcal-axis-spacer"></span>
+                      <span class="rcal-ad-col"></span>
+                      <span class="rcal-ad-col"></span>
+                      <span class="rcal-ad-col"><span class="rcal-chip">Lake House Prep</span></span>
+                      <span class="rcal-ad-col"><span class="rcal-chip cont">&middot; Lake House Prep</span></span>
+                    </div>
+
+                    <div class="rcal-grid">
+                      <div class="rcal-axis" aria-hidden="true">
+                        <span>9 AM</span>
+                        <span>11 AM</span>
+                        <span>1 PM</span>
+                        <span>3 PM</span>
+                        <span>5 PM</span>
+                      </div>
+
+                      <div class="rcal-col">
+                        <div class="rcal-blk blue rcal-pos-930">
+                          <span class="rcal-blk-t">9:30 AM</span>
+                          <strong>Dentist Appt</strong>
+                        </div>
+                        <div class="rcal-blk teal rcal-pos-1330">
+                          <span class="rcal-blk-t">1:30 PM</span>
+                          <strong>Kitchen Reno Call</strong>
+                        </div>
+                      </div>
+
+                      <div class="rcal-col">
+                        <div class="rcal-blk amber rcal-pos-1200">
+                          <span class="rcal-blk-t">12:00 PM</span>
+                          <strong>Lunch w/ Dan</strong>
+                        </div>
+                        <div class="rcal-blk teal rcal-pos-1600">
+                          <span class="rcal-blk-t">4:00 PM</span>
+                          <strong>Kids Soccer</strong>
+                        </div>
+                      </div>
+
+                      <div class="rcal-col">
+                        <div class="rcal-blk blue rcal-pos-1030">
+                          <span class="rcal-blk-t">10:30 AM</span>
+                          <strong>Coffee w/ Sarah</strong>
+                        </div>
+                        <div class="rcal-blk amber rcal-pos-1500">
+                          <span class="rcal-blk-t">3:00 PM</span>
+                          <strong>Grocery Pickup</strong>
+                        </div>
+                      </div>
+
+                      <div class="rcal-col rcal-col-today">
+                        <div class="rcal-now-line" aria-hidden="true"></div>
+                        <div class="rcal-blk blue rcal-pos-1100">
+                          <span class="rcal-blk-t">11:00 AM</span>
+                          <strong>Book Club Prep</strong>
+                        </div>
+                        <div class="rcal-blk blue rcal-pos-1630 cal-evt-new is-created" data-cal-new-event>
+                          <span class="rcal-blk-t">4:30 PM</span>
+                          <strong>Lake House Kickoff</strong>
+                          <span class="cal-attendees" aria-hidden="true">
+                            <img src="/assets/avatar-mike.webp" alt="" width="16" height="16" />
+                            <img src="/assets/avatar-sarah.webp" alt="" width="16" height="16" />
+                            <img src="/assets/avatar-dan.webp" alt="" width="16" height="16" />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Real Calendar Centered #modal Dialog (#1c1d20) -->
+                  <div class="rcal-modal-back cal-popover" data-cal-popover aria-hidden="true">
+                    <div class="rcal-modal">
+                      <div class="rcal-modal-head">
+                        <span>New Event</span>
+                        <span class="rcal-modal-x">&times;</span>
+                      </div>
+                      <div class="rcal-modal-body">
+                        <div class="rcal-hero-inp">
+                          <span>Lake House Kickoff</span>
+                          <span class="cal-caret"></span>
+                        </div>
+                        <div class="rcal-seg-row">
+                          <span class="rcal-seg on">Event</span>
+                          <span class="rcal-seg">Task</span>
+                          <span class="rcal-seg">Birthday</span>
+                        </div>
+                        <div class="rcal-field-row">
+                          <svg class="rcal-f-ico" viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+                          <span class="rcal-dt-pill">Thu, Oct 15</span>
+                          <span class="rcal-dt-pill">4:30 PM &ndash; 5:30 PM</span>
+                          <span class="rcal-dur-tag">1h</span>
+                        </div>
+                        <div class="rcal-field-row">
+                          <svg class="rcal-f-ico" viewBox="0 0 24 24" width="14" height="14"><rect x="3" y="6" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m16 10 5-3v10l-5-3"/></svg>
+                          <span class="rcal-call-btn">Add Trunk call</span>
+                          <span class="rcal-guest-txt">Sarah, Dan, Katie</span>
+                        </div>
+                      </div>
+                      <div class="rcal-modal-foot">
+                        <span class="rcal-save-btn" data-cal-save>Save</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Real Calendar Bottom-Center #toast (#1f2937) -->
+                  <div class="rcal-toast cal-toast is-visible" data-cal-toast>
+                    <span class="toast-dot" aria-hidden="true"></span>
+                    <span>Saved &ldquo;Lake House Kickoff&rdquo;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 3: REAL LATTICE UI (MARKDOWN SPLIT <-> <lat-writer> ODF WRITER) -->
+            <div class="showcase-panel" id="panel-lattice" role="tabpanel" aria-labelledby="tab-lattice" data-showcase-panel="lattice" hidden>
+              <div class="app-window app-window-lattice">
+                <div class="win-bar win-bar-lattice">
+                  <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="win-title">Lattice &middot; Notes, ODF Writer &amp; Web</div>
+                </div>
+
+                <div class="lt-shell" data-lattice-stage data-mode="notes">
+                  <!-- Real Lattice Top .bar (#1a1a1a, #4a7c59 flat green accent) -->
+                  <div class="lt-bar">
+                    <div class="lt-bar-left">
+                      <span class="lt-ctl-btn" aria-hidden="true">&#x2630;</span>
+                      <span class="lt-ctl-btn" aria-hidden="true">&#x2302;</span>
+                      <span class="lt-ctl-btn" aria-hidden="true">&#x270E; pages</span>
+                      <span class="lt-path-inp" data-lattice-path>circle/lake-packing</span>
+                      <span class="lt-kind-sel" data-lattice-kind>md &#x25BE;</span>
+                      <span class="lt-ctl-btn" aria-hidden="true">save</span>
+                      <span class="lt-status-txt" data-lattice-status>md &middot; rev 12</span>
+                    </div>
+                    <div class="lt-bar-right">
+                      <div class="lt-mode-seg" role="group" aria-label="Document format preview">
+                        <button class="lt-seg-btn active" type="button" aria-pressed="true" data-lattice-mode="notes">Markdown (.md)</button>
+                        <button class="lt-seg-btn" type="button" aria-pressed="false" data-lattice-mode="odf">ODF Writer (.fodt)</button>
+                      </div>
+                      <span class="lt-view-seg" aria-hidden="true">
+                        <span>edit</span>
+                        <span class="on">split</span>
+                        <span>preview</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="lt-body">
+                    <!-- Real Lattice Left .tree Sidebar -->
+                    <div class="lt-tree">
+                      <div class="lt-newbtns" aria-hidden="true">
+                        <span>+ file</span>
+                        <span>+ folder</span>
+                        <span>+ template</span>
+                      </div>
+                      <div class="lt-newbtns lt-upbtns" aria-hidden="true">
+                        <span>&#x21A5; files</span>
+                        <span>&#x21A5; dir</span>
+                      </div>
+                      <div class="lt-sec-k">FILES</div>
+                      <div class="lt-folder" aria-hidden="true">&#x25BE; circle</div>
+                      <button class="lt-file-row active" type="button" aria-pressed="true" data-lattice-file="notes" data-lattice-mode="notes">
+                        <span class="lt-ic-md" aria-hidden="true">&#x25CF;</span>
+                        <span>Lake Packing.md</span>
+                      </button>
+                      <button class="lt-file-row" type="button" aria-pressed="false" data-lattice-file="odf" data-lattice-mode="odf">
+                        <span class="lt-ic-fodt" aria-hidden="true">&#x25CF;</span>
+                        <span>Block Party.fodt</span>
+                      </button>
+                      <div class="lt-file-row static" aria-hidden="true">
+                        <span class="lt-ic-md">&#x25CF;</span>
+                        <span>Chili Recipe.md</span>
+                      </div>
+                      <div class="lt-folder" aria-hidden="true">&#x25BE; public <span class="lt-globe">&#x1F310;</span></div>
+                      <div class="lt-file-row static" aria-hidden="true">
+                        <span class="lt-ic-md">&#x25CF;</span>
+                        <span>Field Notes.md <span class="lt-globe">&#x1F310;</span></span>
+                      </div>
+                    </div>
+
+                    <!-- Zero-Shift Stacked Views (Markdown Split <-> Real <lat-writer>) -->
+                    <div class="lattice-views">
+                      <!-- View A: Real Lattice Split Markdown Editor + Rendered Preview -->
+                      <div class="lattice-view lt-split-view is-active" data-lattice-view="notes">
+                        <div class="lt-ed-pane" aria-label="Markdown source editor">
+                          <div class="lt-md-line"><span class="tok-title"># Lake House Weekend</span></div>
+                          <div class="lt-md-line">Check-in starts <span class="tok-bold">**Thursday at 4:00 PM**</span>.</div>
+                          <div class="lt-md-line">Gate and dock codes sync offline.</div>
+                          <div class="lt-md-line lt-md-gap"><span class="tok-title">## Packing Checklist</span></div>
+                          <div class="lt-md-line"><span class="tok-list">- [x]</span> Mike: ribs, brisket &amp; propane</div>
+                          <div class="lt-md-line"><span class="tok-list">- [x]</span> Sarah: peach cobbler &amp; cooler</div>
+                          <div class="lt-md-line"><span class="tok-list">- [x]</span> Dan: 4 lawn chairs &amp; cornhole</div>
+                          <div class="lt-md-line"><span class="tok-list">- [ ]</span> Chili lime chips at Trader Joe&rsquo;s</div>
+                          <div class="lt-md-line lt-md-gap"><span class="tok-quote">&gt; Shared with Lake House Crew</span></div>
+                        </div>
+                        <div class="lt-prev-pane">
+                          <div class="lt-prev-h1">Lake House Weekend</div>
+                          <p class="lt-prev-p">Check-in starts <strong>Thursday at 4:00 PM</strong>. Gate and dock codes sync offline.</p>
+                          <div class="lt-prev-h2">Packing Checklist</div>
+                          <div class="lt-prev-checks">
+                            <div class="lt-pchk done"><span>&#x2611;</span><span>Mike: ribs, brisket &amp; propane</span></div>
+                            <div class="lt-pchk done"><span>&#x2611;</span><span>Sarah: peach cobbler &amp; cooler</span></div>
+                            <div class="lt-pchk done"><span>&#x2611;</span><span>Dan: 4 lawn chairs &amp; cornhole</span></div>
+                            <div class="lt-pchk"><span>&#x2610;</span><span>Chili lime chips at Trader Joe&rsquo;s</span></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- View B: Real Lattice <lat-writer> ODF Rich-Text Editor -->
+                      <div class="lattice-view lt-writer-view" data-lattice-view="odf">
+                        <div class="lw-bar" aria-hidden="true">
+                          <span class="lw-sel">Text body &#x25BE;</span>
+                          <span class="lw-sel">Heading 1 &#x25BE;</span>
+                          <span class="lw-sep"></span>
+                          <span class="lw-btn strong on">B</span>
+                          <span class="lw-btn italic">I</span>
+                          <span class="lw-btn under">U</span>
+                          <span class="lw-btn strike">S</span>
+                          <span class="lw-sep"></span>
+                          <span class="lw-btn">&bull;</span>
+                          <span class="lw-btn">1.</span>
+                          <span class="lw-btn">&#x275D;</span>
+                          <span class="lw-btn">&#x2913;</span>
+                          <span class="lw-sep"></span>
+                          <span class="lw-btn">&#x21B6;</span>
+                          <span class="lw-btn">&#x21B7;</span>
+                          <span class="lw-odt-btn">.odt</span>
+                        </div>
+                        <div class="lw-scroll">
+                          <div class="lw-sheet">
+                            <div class="lw-doc-h1">Annual Fall Block Party</div>
+                            <p class="lw-doc-p">Neighbors on Oak Street, join us Saturday afternoon for BBQ, lawn games, and an outdoor movie after dusk. OpenDocument format &ndash; editable in Lattice or LibreOffice.</p>
+                            <div class="lw-doc-table">
+                              <div class="lw-doc-tr"><strong>3:00 PM</strong><span>Kids chalk art &amp; cornhole bracket</span></div>
+                              <div class="lw-doc-tr"><strong>5:00 PM</strong><span>Grill opens (burgers, ribs &amp; potluck sides)</span></div>
+                              <div class="lw-doc-tr"><strong>7:30 PM</strong><span>Backyard projector movie on the lawn</span></div>
+                            </div>
+                            <div class="lw-doc-sign">Hosted by Sarah Jenkins &amp; Mike Callahan</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ALWAYS-VISIBLE INTERACTIVE PREVIEW STRIP (AI, CALENDAR, LATTICE) -->
+          <div class="preview-strip" role="group" aria-label="Additional app previews">
+            <button class="preview-card" type="button" data-showcase-target="ai" aria-controls="panel-ai" aria-pressed="false" aria-label="Groundwire AI Assistant preview">
+              <span class="pv-head">
+                <span class="pv-label">AI Assistant</span>
+              </span>
+              <span class="pv-mini pv-ai" aria-hidden="true">
+                <span class="pv-ai-q">Summarize lake plans...</span>
+                <span class="pv-ai-a">
+                  <span class="pv-ai-spark"></span>
+                  <span class="pv-ai-lines">
+                    <span class="pv-line cyan w85"></span>
+                    <span class="pv-line w65"></span>
+                  </span>
+                </span>
+              </span>
+            </button>
+            <button class="preview-card" type="button" data-showcase-target="calendar" aria-controls="panel-calendar" aria-pressed="false" aria-label="Calendar 4-Day View preview">
+              <span class="pv-head">
+                <span class="pv-label">Calendar</span>
+              </span>
+              <span class="pv-mini pv-cal" aria-hidden="true">
+                <span class="pv-cal-col">
+                  <span class="pv-bar b1"></span>
+                  <span class="pv-bar b3"></span>
+                </span>
+                <span class="pv-cal-col">
+                  <span class="pv-bar b2"></span>
+                </span>
+                <span class="pv-cal-col pv-cal-today">
+                  <span class="pv-now-bar"></span>
+                  <span class="pv-bar b1"></span>
+                  <span class="pv-bar b-pop">Lake Kickoff</span>
+                </span>
+              </span>
+            </button>
+            <button class="preview-card" type="button" data-showcase-target="lattice" aria-controls="panel-lattice" aria-pressed="false" aria-label="Lattice Docs Markdown &amp; ODF Writer preview">
+              <span class="pv-head">
+                <span class="pv-label">Lattice Docs</span>
+              </span>
+              <span class="pv-mini pv-lat" aria-hidden="true">
+                <span class="pv-lat-card pv-lat-md">
+                  <span class="pv-lat-tag">md &middot; split</span>
+                  <span class="pv-line green w80"></span>
+                  <span class="pv-line w60"></span>
+                </span>
+                <span class="pv-lat-card pv-lat-odf">
+                  <span class="pv-lat-tag odf">.fodt writer</span>
+                  <span class="pv-line dark w75"></span>
+                  <span class="pv-line dark w55"></span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="capabilities">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">Apps</div>
+          <h2>What&rsquo;s included</h2>
+          <p>Private chat and built-in AI at the core, plus calendars, docs, mail, and files.</p>
+        </div>
+        <div class="apps-grid">
+          <div class="app-card">
+            <h3>Chat &amp; Video</h3>
+            <p>DMs, group channels, calls, and invite links.</p>
+          </div>
+          <div class="app-card">
+            <h3>Mail &amp; Calendar</h3>
+            <p>Direct peer-to-peer mail and shared calendars.</p>
+          </div>
+          <div class="app-card">
+            <h3>Docs &amp; Web</h3>
+            <p>Markdown and ODF docs, local sync, and web publishing.</p>
+          </div>
+          <div class="app-card">
+            <h3>Photos, Files &amp; Keys</h3>
+            <p>Private albums, files, and portable Bitcoin identity.</p>
+          </div>
+        </div>
+
+        <div class="ai-category" id="ai">
+          <div class="ai-category-copy">
+            <div class="eyebrow">AI</div>
+            <h3>AI Assistant</h3>
+            <p>Optional pay-as-you-go assistant built into Groundwire for chat summaries, calendar checks, and Lattice drafts.</p>
+          </div>
+          <div class="ai-category-points">
+            <div class="ai-point">
+              <strong>Selective context</strong>
+              <span>Nothing leaves your VM unless you invoke it.</span>
+            </div>
+            <div class="ai-point">
+              <strong>Explicit approval</strong>
+              <span>Review every write before changes are saved.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="alt arch-section">
+      <canvas id="hero-gl" aria-hidden="true"></canvas>
+      <div class="arch-vignette" aria-hidden="true"></div>
+      <div class="container">
+        <div class="arch-grid">
+          <div class="arch-copy">
+            <div class="eyebrow">How it works</div>
+            <h2>One VM instead of four clouds</h2>
+            <p>Your apps run on a single always-on virtual machine.</p>
+            <div class="arch-points">
+              <div class="arch-point">
+                <strong>All in one place</strong>
+                <span>No ad-driven clouds or split accounts.</span>
+              </div>
+              <div class="arch-point">
+                <strong>Every device</strong>
+                <span>Phone, desktop, or browser. Always online.</span>
+              </div>
+              <div class="arch-point">
+                <strong>Peer-to-peer</strong>
+                <span>Connect directly to friends&rsquo; VMs.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="topo-stage">
+            <div class="topo-bar">
+              <div class="topo-phase" id="topo-phase">
+                <span class="topo-dot"></span>
+                <span id="topo-phase-text">1. Separate platforms</span>
+              </div>
+              <div class="topo-controls">
+                <div class="topo-track" aria-hidden="true"><div class="topo-fill" id="topo-fill"></div></div>
+                <button class="topo-btn" id="topo-replay" type="button">Replay</button>
+              </div>
+            </div>
+            <div class="topo-viewport">
+              <canvas id="core-gl" role="img" aria-label="Animated transition from siloed platforms to your unified personal virtual machine"></canvas>
+              <div class="topo-labels" id="topo-labels" aria-hidden="true"></div>
+            </div>
+            <div class="topo-caption">
+              <p class="topo-cap-text" id="topo-cap-text">Chat, mail, notes, and files split across clouds.</p>
+              <div class="topo-cap-meta">
+                <span id="topo-hint">Siloed</span>
+                <span>State: <strong id="topo-badge" class="warn">4 separate apps</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sovereignty" class="cipher-section">
+      <canvas id="cipher-gl" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">Portability</div>
+          <h2>Managed hosting, full portability</h2>
+          <p>We run the infrastructure. You keep your identity and data.</p>
+        </div>
+        <div class="story-grid">
+          <div class="story-card">
+            <h3>Bitcoin identity</h3>
+            <p>Permanent cryptographic identity created automatically. No external wallet needed.</p>
+          </div>
+          <div class="story-card amber">
+            <h3>Full export</h3>
+            <p>Download your archive and 12-word recovery key anytime to self-host.</p>
+          </div>
+          <div class="story-card">
+            <h3>Always on</h3>
+            <p>Dedicated HTTPS address, automatic updates, and nightly encrypted backups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="deploy" class="alt">
+      <div class="container">
+        <div class="downloads-panel" id="downloads">
+          <div class="downloads-head">
+            <div>
+              <div class="eyebrow">Downloads</div>
+              <h2>Get Groundwire</h2>
+              <p>QR sign-in on mobile, native desktop apps, or any browser.</p>
+            </div>
+            <a class="btn btn-ghost downloads-all" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer">All Releases &rarr;</a>
+          </div>
+
+          <div class="downloads-grid">
+            <div class="dl-card">
+              <div class="dl-card-k">Mobile</div>
+              <h3>iOS &amp; Android</h3>
+              <p>Push alerts, calls, chat, mail, and calendars.</p>
+              <div class="mobile-links">
+                <a class="platform-pill" href="https://apps.apple.com/app/id6789777641" target="_blank" rel="noopener noreferrer" data-download-platform="ios" aria-label="Download Groundwire for iOS (App Store)">
+                  <svg class="platform-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <rect x="7" y="2.5" width="10" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10.5 18.2h3"/>
+                  </svg>
+                  <span class="platform-pill-name">iOS (App Store)</span>
+                </a>
+                <a class="platform-pill" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="android" title="Direct signed Android APK via GitHub Releases while Google Play review completes" aria-label="Download Groundwire Android APK from GitHub Releases (Google Play listing in review)">
+                  <svg class="platform-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 10L6.4 7M16 10L17.6 7"/>
+                    <path fill="currentColor" fill-rule="evenodd" d="M3.5 17.5a8.5 8.5 0 0 1 17 0v.5H3.5v-.5zM8.6 13.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2zM15.4 13.3a1 1 0 1 0 0 2 1 1 0 1 0 0-2z"/>
+                  </svg>
+                  <span class="platform-pill-name">Android APK</span>
+                </a>
+              </div>
+              <p class="dl-note" id="mobile-dl-note">App Store for iOS. Signed APK for Android while Play review finishes.</p>
+            </div>
+
+            <div class="dl-card">
+              <div class="dl-card-k">Desktop</div>
+              <h3>macOS, Windows &amp; Linux</h3>
+              <p>Native desktop builds, or use any web browser.</p>
+              <div class="desktop-links">
+                <a class="platform-pill" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="macos" aria-label="Download Groundwire for macOS on GitHub Releases">
+                  <svg class="platform-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <rect x="2.5" y="3.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.5 20.5h7M12 16.5v4"/>
+                  </svg>
+                  <span class="platform-pill-name">macOS</span>
+                </a>
+                <a class="platform-pill" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="windows" aria-label="Download Groundwire for Windows on GitHub Releases">
+                  <svg class="platform-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <path fill="currentColor" d="M3 4.5l8-1.1v7.8H3V4.5zm9-1.2L21 2v9.2h-9V3.3zM3 12.8h8v7.8l-8-1.1v-6.7zm9 0h9V22l-9-1.3v-7.9z"/>
+                  </svg>
+                  <span class="platform-pill-name">Windows</span>
+                </a>
+                <a class="platform-pill" href="https://github.com/nisfeb/talon/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="linux" aria-label="Download Groundwire for Linux on GitHub Releases">
+                  <svg class="platform-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.5 9.5l3 2.5-3 2.5M12.5 14.5h4"/>
+                  </svg>
+                  <span class="platform-pill-name">Linux</span>
+                </a>
+              </div>
+              <p class="dl-note">
+                Sync notes locally with the
+                <a class="inline-link" href="https://github.com/nisfeb/lattice/releases/latest" target="_blank" rel="noopener noreferrer" data-download-platform="lattice-desktop">Lattice desktop app</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head center">
+          <div class="eyebrow">Pricing</div>
+          <h2>A personal virtual machine, hosting included</h2>
+          <div class="trial-badge">
+            <span class="trial-dot" aria-hidden="true"></span>
+            <span>7-Day Free Trial &middot; $0 Due Today</span>
+          </div>
+          <p>Start your 7-day free trial ($0 due today; card required) and cancel before your 7-day trial ends to pay nothing. Subscriptions renew automatically; after your trial ends, all payments are final and non-refundable. Export your VM anytime.</p>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card">
+            <div>
+              <span class="price-tag cyan">Month-to-Month</span>
+              <h3 class="price-name">Monthly</h3>
+              <div class="price-amount">$10 <span>/ month</span></div>
+              <p class="price-sub">$0 due today. 7-day free trial, then $10/month billed monthly.</p>
+            </div>
+            <a class="btn btn-cyan btn-block" href="https://join.infinitum.systems/join?plan=monthly_10&amp;variant=light2" aria-label="Start 7-day free trial on the Monthly plan ($10/month)">Start 7-Day Free Trial</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <span class="price-tag cyan">Save 20% &middot; $8/mo</span>
+              <h3 class="price-name">Quarterly</h3>
+              <div class="price-amount">$24 <span>/ quarter</span></div>
+              <p class="price-sub">$0 due today. 7-day free trial, then $24 every 3 months.</p>
+            </div>
+            <a class="btn btn-cyan btn-block" href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup&amp;variant=light2" aria-label="Start 7-day free trial on the Quarterly plan ($24/quarter)">Start 7-Day Free Trial</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="price-tag">Best Value &middot; 12-Mo Lock</span>
+              <h3 class="price-name">Annual</h3>
+              <div class="price-amount">$96 <span>/ year</span></div>
+              <p class="price-sub">$0 due today. 7-day free trial, then $96/year ($8/mo locked for 12 months).</p>
+            </div>
+            <a class="btn btn-amber btn-block" href="https://join.infinitum.systems/join?plan=annual_72&amp;variant=light2" aria-label="Start 7-day free trial on the Annual plan ($96/year)">Start 7-Day Free Trial</a>
+          </div>
+        </div>
+
+        <div class="compare-wrap" tabindex="0" role="region" aria-label="Hosting plan feature comparison">
+          <table class="compare-table">
+            <caption class="sr-only">Feature comparison across Monthly, Quarterly, and Annual hosting plans</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="compare-col-label">Included features</th>
+                <th scope="col">Monthly <span class="compare-col-price">$10/mo</span></th>
+                <th scope="col">Quarterly <span class="compare-col-price">$24/qtr</span></th>
+                <th scope="col" class="col-featured">Annual <span class="compare-col-price">$96/yr</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">7-day free trial</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Dedicated personal VM</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Permanent Bitcoin identity</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Chat, video &amp; mail apps</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Calendar, docs &amp; photos</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Mobile, desktop &amp; web login</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Nightly encrypted backups</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Full archive &amp; key export</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Group invite links</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Month-to-month billing</th>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td class="col-featured compare-blank"><span class="sr-only">Not included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">20% discount ($8/mo)</th>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td><svg class="chk-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">12-month rate lock</th>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td class="compare-blank"><span class="sr-only">Not included</span></td>
+                <td class="col-featured"><svg class="chk-ico chk-amber" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="circle-banner">
+          <div>
+            <div class="eyebrow">Groups</div>
+            <h3>Bringing a group?</h3>
+            <p>Share an invite link from your portal, or pre-fund annual seats at $96 each.</p>
+          </div>
+          <a class="btn btn-cyan" href="https://join.infinitum.systems/join?plan=annual_72&amp;variant=light2">Start a Group</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="container">
+        <div class="sec-head center">
+          <div class="eyebrow">FAQ</div>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item faq-lead">
+            <h3>What does Infinitum actually run?</h3>
+            <p>Infinitum provides a hosted personal computer (your dedicated personal virtual machine) running Groundwire, an open-source fork of Urbit. It stays online 24/7 and runs Groundwire chat and video calls, Lattice docs and web publishing, Auspex peer-to-peer mail, Calendar, photo storage, and an optional AI assistant as one portable personal virtual machine.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How does the 7-day free trial work?</h3>
+            <p>Every plan (monthly, quarterly, and annual) starts with a 7-day free trial with $0 due today. A payment card is required via Stripe. Cancel anytime in your Member Portal before your 7-day trial ends and you will not be billed. If you cancel, your virtual machine stays online for a 7-day grace window after the trial ends, then we hold your encrypted archive for 90 days.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I export and self-host later?</h3>
+            <p>Yes. Download your portable archive and 12-word Bitcoin recovery key from the Member Portal anytime to run on home hardware or your own VPS with your identity, apps, and history intact.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is this regular email like Gmail?</h3>
+            <p>No. Auspex mail is direct peer-to-peer messaging between personal virtual machines, not SMTP email. Keep your usual email for external accounts.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How private is managed hosting?</h3>
+            <p>We run no ads or trackers and never sell data. Because we host your virtual machine on dedicated Linux infrastructure, it is not zero-knowledge from us. Export and self-host anytime for full hardware custody.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens if I cancel?</h3>
+            <p>Cancel before your 7-day trial ends and you will not be charged. After your trial ends, processed payments are final and non-refundable, and you can cancel future renewals anytime. Paid virtual machines stay online through your paid period plus a 7-day grace window, and we hold your encrypted archive for 90 days.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-row">
+        <div>&copy; <span id="copy-year">2026</span> Infinitum Systems</div>
+        <div class="foot-links">
+          <a href="https://join.infinitum.systems/join?variant=light2">Get Started</a>
+          <a href="https://portal.infinitum.systems/portal">Member Portal</a>
+          <a href="#downloads">Downloads</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="/privacy.html?variant=light2">Privacy</a>
+          <a href="/terms.html?variant=light2">Terms</a>
+          <a href="mailto:support@infinitum.systems">Support</a>
+        </div>
+      </div>
+      <p class="foot-trademarks" id="store-trademarks">Apple, the Apple Logo, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Android is a trademark of Google LLC.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+  <!-- infinitum.systems -->
+</body>
+</html>
