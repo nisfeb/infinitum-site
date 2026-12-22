@@ -156,3 +156,20 @@ test('all marketing variants put private chat first and AI second', () => {
     assert.equal(targets[0], 'ai', `First preview card next to Chat must be AI in ${name}`);
   }
 });
+
+test('/light2 re-themes all 4 product showcase mockups, phone frame, and preview cards to light mode with identical content', () => {
+  for (const sel of [
+    'body.theme-light2 .tl-shell',
+    'body.theme-light2 .phone-screen',
+    'body.theme-light2 .tla-shell',
+    'body.theme-light2 .rcal-shell',
+    'body.theme-light2 .lt-shell',
+    'body.theme-light2 .pv-mini',
+  ]) {
+    assert.ok(light2Css.includes(sel), `Expected light-mode mockup override ${sel} in public/light2.css`);
+  }
+  const idxShow = indexHtml.match(/<div class="showcase" id="product-showcase">[\s\S]*?(?=<section id="capabilities">)/);
+  const l2Show = light2Html.match(/<div class="showcase" id="product-showcase">[\s\S]*?(?=<section id="capabilities">)/);
+  assert.ok(idxShow && l2Show, 'Expected #product-showcase in both / and /light2/');
+  assert.equal(l2Show[0], idxShow[0], '/light2/ showcase HTML content must be identical to /');
+});
