@@ -1057,11 +1057,11 @@
     const nodes = [
       { id: 'server', labelSilo: '', labelOrb: 'Your VM', clsSilo: 'core', clsOrb: 'core', silo: [0, 0, 0], orb: [0, 0, 0], role: 'core' },
       { id: 'chat', labelSilo: 'Chat Cloud', labelOrb: 'Chat', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[0], 0.56, 0], orb: [-0.88, 0.42, 0.36], role: 'mod' },
-      { id: 'mail', labelSilo: 'Mail Cloud', labelOrb: 'Mail & Cal', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[1], 0.56, 0], orb: [0.88, 0.44, -0.34], role: 'mod' },
+      { id: 'ai', labelSilo: 'AI Cloud', labelOrb: 'AI & Cal', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[1], 0.56, 0], orb: [0.88, 0.44, -0.34], role: 'mod' },
       { id: 'notes', labelSilo: 'Docs Cloud', labelOrb: 'Notes & Web', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[2], 0.56, 0], orb: [-0.82, -0.44, -0.42], role: 'mod' },
       { id: 'media', labelSilo: 'Cloud Drive', labelOrb: 'Photos & Files', clsSilo: 'silo', clsOrb: 'mod', silo: [siloX[3], 0.56, 0], orb: [0.84, -0.44, 0.38], role: 'mod' },
       { id: 'app1', labelSilo: 'Chat App', labelOrb: 'Phone', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[0], -0.56, 0], orb: [0.0, 1.26, 0.42], role: 'edge' },
-      { id: 'app2', labelSilo: 'Mail App', labelOrb: 'Browser', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[1], -0.56, 0], orb: [-1.42, -0.04, 0.48], role: 'edge' },
+      { id: 'app2', labelSilo: 'AI App', labelOrb: 'Browser', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[1], -0.56, 0], orb: [-1.42, -0.04, 0.48], role: 'edge' },
       { id: 'app3', labelSilo: 'Notes App', labelOrb: 'Friends', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[2], -0.56, 0], orb: [1.44, 0.06, 0.36], role: 'edge' },
       { id: 'app4', labelSilo: 'Photos App', labelOrb: 'Open Web', clsSilo: 'silo', clsOrb: 'edge', silo: [siloX[3], -0.56, 0], orb: [0.05, -1.22, -0.44], role: 'edge' },
     ];
@@ -1182,7 +1182,7 @@
       if (phase === 'silo') {
         if (phaseEl) phaseEl.className = 'topo-phase';
         if (phaseText) phaseText.textContent = '1. Separate platforms';
-        if (capText) capText.textContent = 'Chat, mail, notes, and files split across clouds.';
+        if (capText) capText.textContent = 'Chat, AI, docs, and files split across clouds.';
         if (topoBadge) {
           topoBadge.textContent = '4 separate apps';
           topoBadge.className = 'warn';

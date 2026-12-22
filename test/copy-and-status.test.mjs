@@ -247,3 +247,25 @@ test('AI is separated into its own product/feature category outside Docs & Web',
   assert.ok(aiCatMatch, 'Expected dedicated .ai-category container inside #capabilities');
   assert.match(aiCatMatch[0], /<h3>AI Assistant<\/h3>/, 'Dedicated AI category should feature AI Assistant heading');
 });
+
+test('marketing landing pages and app.js do not advertise mail, email, or Auspex', () => {
+  const lightHtml = readFileSync(join(pub, 'light/index.html'), 'utf8');
+  const light2Html = readFileSync(join(pub, 'light2/index.html'), 'utf8');
+  const appJs = readFileSync(join(pub, 'app.js'), 'utf8');
+  const MAIL_MARKETING_RE =
+    /\bauspex\b|\b(?:e-?|g|web|hot)?mail(?:s|box(?:es)?|ing|ed|ers?)?\b|\b(?:smtp|imap|jmap|pop3)\b/i;
+  for (const [name, pageHtml] of [
+    ['index.html', indexHtml],
+    ['light/index.html', lightHtml],
+    ['light2/index.html', light2Html],
+  ]) {
+    assert.match(pageHtml, /mailto:support@infinitum\.systems/, `Expected support mailto link in ${name}`);
+    const withoutMailto = pageHtml.replace(/mailto:[^"'\s<>]+/gi, '');
+    assert.doesNotMatch(
+      withoutMailto,
+      MAIL_MARKETING_RE,
+      `Marketing page ${name} must not advertise mail/email or Auspex`,
+    );
+  }
+  assert.doesNotMatch(appJs, MAIL_MARKETING_RE, 'public/app.js must not reference mail or Auspex');
+});
