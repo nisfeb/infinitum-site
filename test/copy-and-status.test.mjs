@@ -252,6 +252,8 @@ test('marketing landing pages and app.js do not advertise mail, email, or Auspex
   const lightHtml = readFileSync(join(pub, 'light/index.html'), 'utf8');
   const light2Html = readFileSync(join(pub, 'light2/index.html'), 'utf8');
   const appJs = readFileSync(join(pub, 'app.js'), 'utf8');
+  const MAIL_MARKETING_RE =
+    /\bauspex\b|\b(?:e-?|g|web|hot)?mail(?:s|box(?:es)?|ing|ed|ers?)?\b|\b(?:smtp|imap|jmap|pop3)\b/i;
   for (const [name, pageHtml] of [
     ['index.html', indexHtml],
     ['light/index.html', lightHtml],
@@ -261,13 +263,9 @@ test('marketing landing pages and app.js do not advertise mail, email, or Auspex
     const withoutMailto = pageHtml.replace(/mailto:[^"'\s<>]+/gi, '');
     assert.doesNotMatch(
       withoutMailto,
-      /\bauspex\b|\b(?:e-?|g)?mail(?:s|box|ing)?\b|\bsmtp\b/i,
+      MAIL_MARKETING_RE,
       `Marketing page ${name} must not advertise mail/email or Auspex`,
     );
   }
-  assert.doesNotMatch(
-    appJs,
-    /\bauspex\b|\b(?:e-?|g)?mail(?:s|box|ing)?\b|\bsmtp\b/i,
-    'public/app.js must not reference mail or Auspex',
-  );
+  assert.doesNotMatch(appJs, MAIL_MARKETING_RE, 'public/app.js must not reference mail or Auspex');
 });
