@@ -247,3 +247,22 @@ test('AI is separated into its own product/feature category outside Docs & Web',
   assert.ok(aiCatMatch, 'Expected dedicated .ai-category container inside #capabilities');
   assert.match(aiCatMatch[0], /<h3>AI Assistant<\/h3>/, 'Dedicated AI category should feature AI Assistant heading');
 });
+
+test('marketing landing pages and app.js do not advertise mail, email, or Auspex', () => {
+  const lightHtml = readFileSync(join(pub, 'light/index.html'), 'utf8');
+  const light2Html = readFileSync(join(pub, 'light2/index.html'), 'utf8');
+  const appJs = readFileSync(join(pub, 'app.js'), 'utf8');
+  for (const [name, pageHtml] of [
+    ['index.html', indexHtml],
+    ['light/index.html', lightHtml],
+    ['light2/index.html', light2Html],
+  ]) {
+    const withoutMailto = pageHtml.replace(/mailto:[^"]+/gi, '');
+    assert.doesNotMatch(
+      withoutMailto,
+      /\bauspex\b|\bmail\b|\be-?mail\b|\bgmail\b/i,
+      `Marketing page ${name} must not advertise mail/email or Auspex`,
+    );
+  }
+  assert.doesNotMatch(appJs, /\bauspex\b|\bmail\b/i, 'public/app.js must not reference mail or Auspex');
+});

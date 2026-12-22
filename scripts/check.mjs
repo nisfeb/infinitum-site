@@ -141,6 +141,15 @@ assert(html.includes('id="product-showcase"'), 'Missing hero product showcase co
 assert(!html.includes('data-showcase-tab="bitcoin"') && !html.includes('id="panel-bitcoin"'), 'Gevulot/Bitcoin wallet showcase must be removed');
 assert(!lightHtml.includes('data-showcase-tab="bitcoin"') && !lightHtml.includes('id="panel-bitcoin"'), 'Gevulot/Bitcoin wallet showcase must be removed from public/light/index.html');
 assert(!/\bgevolut\b|\bgevulot\b/i.test(js) && !/\bgevolut\b|\bgevulot\b/i.test(css) && !/\bgevolut\b|\bgevulot\b/i.test(lightCss) && !/\bgevolut\b|\bgevulot\b/i.test(light2Css), 'Gevulot/Gevolut code and styles must be removed from app.js, styles.css, light.css, and light2.css');
+for (const [name, pageHtml] of [
+  ['index.html', html],
+  ['light/index.html', lightHtml],
+  ['light2/index.html', light2Html],
+]) {
+  const withoutMailto = pageHtml.replace(/mailto:[^"]+/gi, '');
+  assert(!/\bauspex\b|\bmail\b|\be-?mail\b|\bgmail\b/i.test(withoutMailto), `Mail/Auspex marketing copy must be removed from public/${name}`);
+}
+assert(!/\bauspex\b|\bmail\b/i.test(js), 'Mail/Auspex references must be removed from public/app.js');
 assert(!light2Html.includes('data-showcase-tab="bitcoin"') && !light2Html.includes('id="panel-bitcoin"'), 'Gevulot/Bitcoin wallet showcase must be removed from public/light2/index.html');
 assert(light2Html.includes('class="ai-category"'), 'AI must be separated into its own product/feature category in public/light2/index.html');
 assert(html.includes('class="ai-category"'), 'AI must be separated into its own product/feature category');
