@@ -1182,7 +1182,7 @@
       if (phase === 'silo') {
         if (phaseEl) phaseEl.className = 'topo-phase';
         if (phaseText) phaseText.textContent = '1. Separate platforms';
-        if (capText) capText.textContent = 'Chat, AI, calendars, and docs split across clouds.';
+        if (capText) capText.textContent = 'Chat, AI, docs, and files split across clouds.';
         if (topoBadge) {
           topoBadge.textContent = '4 separate apps';
           topoBadge.className = 'warn';

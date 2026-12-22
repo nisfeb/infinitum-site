@@ -257,12 +257,17 @@ test('marketing landing pages and app.js do not advertise mail, email, or Auspex
     ['light/index.html', lightHtml],
     ['light2/index.html', light2Html],
   ]) {
-    const withoutMailto = pageHtml.replace(/mailto:[^"]+/gi, '');
+    assert.match(pageHtml, /mailto:support@infinitum\.systems/, `Expected support mailto link in ${name}`);
+    const withoutMailto = pageHtml.replace(/mailto:[^"'\s<>]+/gi, '');
     assert.doesNotMatch(
       withoutMailto,
-      /\bauspex\b|\bmail\b|\be-?mail\b|\bgmail\b/i,
+      /\bauspex\b|\b(?:e-?|g)?mail(?:s|box|ing)?\b|\bsmtp\b/i,
       `Marketing page ${name} must not advertise mail/email or Auspex`,
     );
   }
-  assert.doesNotMatch(appJs, /\bauspex\b|\bmail\b/i, 'public/app.js must not reference mail or Auspex');
+  assert.doesNotMatch(
+    appJs,
+    /\bauspex\b|\b(?:e-?|g)?mail(?:s|box|ing)?\b|\bsmtp\b/i,
+    'public/app.js must not reference mail or Auspex',
+  );
 });

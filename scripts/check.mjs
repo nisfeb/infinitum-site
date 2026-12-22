@@ -146,10 +146,16 @@ for (const [name, pageHtml] of [
   ['light/index.html', lightHtml],
   ['light2/index.html', light2Html],
 ]) {
-  const withoutMailto = pageHtml.replace(/mailto:[^"]+/gi, '');
-  assert(!/\bauspex\b|\bmail\b|\be-?mail\b|\bgmail\b/i.test(withoutMailto), `Mail/Auspex marketing copy must be removed from public/${name}`);
+  const withoutMailto = pageHtml.replace(/mailto:[^"'\s<>]+/gi, '');
+  assert(!/\bauspex\b|\b(?:e-?|g)?mail(?:s|box|ing)?\b|\bsmtp\b/i.test(withoutMailto), `Mail/Auspex marketing copy must be removed from public/${name}`);
 }
-assert(!/\bauspex\b|\bmail\b/i.test(js), 'Mail/Auspex references must be removed from public/app.js');
+assert(
+  !/\bauspex\b|\b(?:e-?|g)?mail(?:s|box|ing)?\b|\bsmtp\b/i.test(js) &&
+    !/\bauspex\b|\b(?:e-?|g)?mail(?:s|box|ing)?\b|\bsmtp\b/i.test(css) &&
+    !/\bauspex\b|\b(?:e-?|g)?mail(?:s|box|ing)?\b|\bsmtp\b/i.test(lightCss) &&
+    !/\bauspex\b|\b(?:e-?|g)?mail(?:s|box|ing)?\b|\bsmtp\b/i.test(light2Css),
+  'Mail/Auspex references must be removed from public/app.js, styles.css, light.css, and light2.css',
+);
 assert(!light2Html.includes('data-showcase-tab="bitcoin"') && !light2Html.includes('id="panel-bitcoin"'), 'Gevulot/Bitcoin wallet showcase must be removed from public/light2/index.html');
 assert(light2Html.includes('class="ai-category"'), 'AI must be separated into its own product/feature category in public/light2/index.html');
 assert(html.includes('class="ai-category"'), 'AI must be separated into its own product/feature category');
