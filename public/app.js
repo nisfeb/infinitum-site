@@ -836,7 +836,7 @@
             float dist = length(sf - off * 0.55);
             float twinkle = 0.55 + 0.45 * sin(u_time * (1.8 + rnd * 3.0) + rnd * 20.0);
             vec3 starCol = rnd > 0.95 ? vec3(0.706, 0.325, 0.035) : vec3(0.28, 0.33, 0.40);
-            col = mix(col, starCol, smoothstep(0.07, 0.0, dist) * twinkle * 0.35);
+            col = mix(col, starCol, (1.0 - smoothstep(0.0, 0.07, dist)) * twinkle * 0.35);
           }
         }
 
@@ -1256,7 +1256,7 @@
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.BLEND);
       if (isLight2Theme) {
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       } else {
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
       }

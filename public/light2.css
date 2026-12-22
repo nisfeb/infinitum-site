@@ -29,7 +29,7 @@ body.theme-light2 {
   --amber: #b45309;
   --amber-bright: #b45309;
   --amber-soft: rgba(180, 83, 9, 0.08);
-  --emerald: #059669;
+  --emerald: #047857;
   --emerald-soft: rgba(5, 150, 105, 0.08);
   --rose: #dc2626;
   background: #ffffff;
@@ -164,7 +164,7 @@ body.theme-light2 .store-icon-cyan {
   color: #0e7490;
 }
 body.theme-light2 .store-icon-emerald {
-  color: #059669;
+  color: #047857;
 }
 body.theme-light2 .store-badge-sub {
   color: var(--dim);
@@ -477,7 +477,7 @@ body.theme-light2 .trial-badge {
   color: #065f46;
 }
 body.theme-light2 .trial-dot {
-  background: #059669;
+  background: #047857;
   box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
 }
 body.theme-light2 .price-card {

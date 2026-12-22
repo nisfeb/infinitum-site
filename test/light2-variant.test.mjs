@@ -111,6 +111,18 @@ test('legal pages preserve variant=light2 round-trip via app.js', () => {
   assert.equal(links[1].getAttribute('href'), '/light2/#pricing');
   assert.equal(links[2].getAttribute('href'), '/terms.html?variant=light2');
   assert.equal(links[3].getAttribute('href'), 'https://join.infinitum.systems/join?variant=light2&ref=qa');
+
+  // Unknown variant values (e.g. light3) must not rewrite legal-page links
+  const untouched = [makeLink('/'), makeLink('/#pricing'), makeLink('/terms.html')];
+  const negSandbox = {
+    ...sandbox,
+    window: { ...sandbox.window, location: { search: '?variant=light3' } },
+    document: { ...sandbox.document, querySelectorAll: (sel) => (sel === 'a[href]' ? untouched : []) },
+  };
+  vm.runInNewContext(appJs, negSandbox);
+  assert.equal(untouched[0].getAttribute('href'), '/');
+  assert.equal(untouched[1].getAttribute('href'), '/#pricing');
+  assert.equal(untouched[2].getAttribute('href'), '/terms.html');
 });
 
 test('all marketing variants put private chat first and AI second', () => {
