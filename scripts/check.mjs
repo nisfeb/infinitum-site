@@ -15,10 +15,12 @@ function assert(cond, msg) {
 const requiredFiles = [
   'index.html',
   'light/index.html',
+  'light2/index.html',
   'privacy.html',
   'terms.html',
   'styles.css',
   'light.css',
+  'light2.css',
   'app.js',
   'favicon.svg',
   'assets/avatar-mike.webp',
@@ -57,10 +59,12 @@ for (const f of requiredFiles.filter((name) => name.startsWith('assets/') && nam
 
 const html = readFileSync(join(pub, 'index.html'), 'utf8');
 const lightHtml = readFileSync(join(pub, 'light/index.html'), 'utf8');
+const light2Html = readFileSync(join(pub, 'light2/index.html'), 'utf8');
 const privacyHtml = readFileSync(join(pub, 'privacy.html'), 'utf8');
 const termsHtml = readFileSync(join(pub, 'terms.html'), 'utf8');
 const css = readFileSync(join(pub, 'styles.css'), 'utf8');
 const lightCss = readFileSync(join(pub, 'light.css'), 'utf8');
+const light2Css = readFileSync(join(pub, 'light2.css'), 'utf8');
 const js = readFileSync(join(pub, 'app.js'), 'utf8');
 
 // 1. Validate JS syntax via `node --check`
@@ -79,9 +83,14 @@ const lightFaqMatch = lightHtml.match(/<section\b[^>]*\bid="faq"[^>]*>[\s\S]*?<\
 assert(lightFaqMatch, 'Missing #faq section in public/light/index.html');
 const lightHtmlOutsideFaq = lightFaqMatch ? lightHtml.replace(lightFaqMatch[0], '') : lightHtml;
 
+const light2FaqMatch = light2Html.match(/<section\b[^>]*\bid="faq"[^>]*>[\s\S]*?<\/section>/);
+assert(light2FaqMatch, 'Missing #faq section in public/light2/index.html');
+const light2HtmlOutsideFaq = light2FaqMatch ? light2Html.replace(light2FaqMatch[0], '') : light2Html;
+
 for (const [name, pageHtml] of [
   ['index.html', html],
   ['light/index.html', lightHtml],
+  ['light2/index.html', light2Html],
   ['privacy.html', privacyHtml],
   ['terms.html', termsHtml],
 ]) {
@@ -89,7 +98,13 @@ for (const [name, pageHtml] of [
   assert(!/\son[a-z]+\s*=/i.test(pageHtml), `Inline event handler attribute found in public/${name}`);
   assert(!/\sstyle\s*=/i.test(pageHtml), `Inline style attribute found in public/${name}`);
   const urbitScope =
-    name === 'index.html' ? htmlOutsideFaq : name === 'light/index.html' ? lightHtmlOutsideFaq : pageHtml;
+    name === 'index.html'
+      ? htmlOutsideFaq
+      : name === 'light/index.html'
+        ? lightHtmlOutsideFaq
+        : name === 'light2/index.html'
+          ? light2HtmlOutsideFaq
+          : pageHtml;
   assert(!/\burbit\b/i.test(urbitScope), `Unexpected "urbit" term outside #faq in public/${name}`);
   assert(!pageHtml.includes('&mdash;') && !pageHtml.includes('—'), `Em-dash found in public/${name}`);
   assert(!/\/\/\s*SYS\b/i.test(pageHtml), `Removed cyberpunk "// SYS" label found in public/${name}`);
@@ -125,7 +140,9 @@ assert(html.includes('under your control.'), 'Missing hero highlight text');
 assert(html.includes('id="product-showcase"'), 'Missing hero product showcase container');
 assert(!html.includes('data-showcase-tab="bitcoin"') && !html.includes('id="panel-bitcoin"'), 'Gevulot/Bitcoin wallet showcase must be removed');
 assert(!lightHtml.includes('data-showcase-tab="bitcoin"') && !lightHtml.includes('id="panel-bitcoin"'), 'Gevulot/Bitcoin wallet showcase must be removed from public/light/index.html');
-assert(!/\bgevolut\b|\bgevulot\b/i.test(js) && !/\bgevolut\b|\bgevulot\b/i.test(css) && !/\bgevolut\b|\bgevulot\b/i.test(lightCss), 'Gevulot/Gevolut code and styles must be removed from app.js, styles.css, and light.css');
+assert(!/\bgevolut\b|\bgevulot\b/i.test(js) && !/\bgevolut\b|\bgevulot\b/i.test(css) && !/\bgevolut\b|\bgevulot\b/i.test(lightCss) && !/\bgevolut\b|\bgevulot\b/i.test(light2Css), 'Gevulot/Gevolut code and styles must be removed from app.js, styles.css, light.css, and light2.css');
+assert(!light2Html.includes('data-showcase-tab="bitcoin"') && !light2Html.includes('id="panel-bitcoin"'), 'Gevulot/Bitcoin wallet showcase must be removed from public/light2/index.html');
+assert(light2Html.includes('class="ai-category"'), 'AI must be separated into its own product/feature category in public/light2/index.html');
 assert(html.includes('class="ai-category"'), 'AI must be separated into its own product/feature category');
 assert(lightHtml.includes('class="ai-category"'), 'AI must be separated into its own product/feature category in public/light/index.html');
 assert(html.includes('id="hero-gl"'), 'Missing #hero-gl canvas');
@@ -173,6 +190,7 @@ const allowedCheckoutPlans = new Set(['monthly_10', 'quarterly_18_plus_setup', '
 for (const [name, pageHtml] of [
   ['index.html', html],
   ['light/index.html', lightHtml],
+  ['light2/index.html', light2Html],
   ['privacy.html', privacyHtml],
   ['terms.html', termsHtml],
 ]) {
@@ -236,6 +254,7 @@ assert(
 for (const [name, pageHtml] of [
   ['index.html', html],
   ['light/index.html', lightHtml],
+  ['light2/index.html', light2Html],
 ]) {
   for (const m of pageHtml.matchAll(/<a\b[^>]*data-download-platform="[^"]+"[^>]*>/g)) {
     const tag = m[0];
@@ -327,6 +346,53 @@ for (const m of lightHtml.matchAll(/href="(\/[^"#?]+\.html(?:\?[^"]*)?)"/g)) {
   );
 }
 assert(lightHtml.includes('mailto:support@infinitum.systems'), 'Missing Support email link in public/light/index.html');
+
+// 3c. Verify /light2 black-and-white re-themed variant invariants
+assert(light2Html.includes('href="/styles.css"'), 'public/light2/index.html must load /styles.css');
+assert(light2Html.includes('href="/light2.css"'), 'public/light2/index.html must load /light2.css');
+assert(light2Html.includes('<body class="theme-light2">'), 'public/light2/index.html must set body.theme-light2');
+assert(light2Html.includes('src="/app.js"'), 'public/light2/index.html must load /app.js');
+assert(light2Html.includes('id="product-showcase"'), 'Missing #product-showcase in public/light2/index.html');
+assert(light2Html.includes('id="hero-gl"') && light2Html.includes('id="core-gl"') && light2Html.includes('id="cipher-gl"'), 'public/light2/index.html must retain the full / WebGL structure');
+assert(light2Html.includes('href="https://join.infinitum.systems/join?plan=monthly_10&amp;variant=light2"'), 'Missing monthly_10 checkout link with variant=light2 in public/light2/index.html');
+assert(light2Html.includes('href="https://join.infinitum.systems/join?plan=quarterly_18_plus_setup&amp;variant=light2"'), 'Missing quarterly_18_plus_setup checkout link with variant=light2 in public/light2/index.html');
+assert(light2Html.includes('href="https://join.infinitum.systems/join?plan=annual_72&amp;variant=light2"'), 'Missing annual_72 checkout link with variant=light2 in public/light2/index.html');
+for (const m of light2Html.matchAll(/href="(https:\/\/join\.infinitum\.systems\/join[^"]*)"/g)) {
+  assert(
+    /(?:\?|&(?:amp;)?)variant=light2\b/.test(m[1]),
+    `Join link missing variant=light2 attribution in public/light2/index.html: ${m[1]}`,
+  );
+}
+assert(
+  !/<a\b[^>]*\bhref="(?:https?:\/\/(?:www\.)?infinitum\.systems(?:\/(?:[?#][^"]*|index\.html[^"]*|light(?:\/(?:[?#][^"]*|index\.html[^"]*)?|[?#][^"]*)?)?|[?#][^"]*)?|\/(?:[?#][^"]*|index\.html[^"]*|light(?:\/(?:[?#][^"]*|index\.html[^"]*)?|[?#][^"]*)?)?)"/i.test(
+    light2Html,
+  ),
+  'public/light2/index.html should not leak variant-light2 visitors to / or /light mid-session',
+);
+assert(light2Html.includes('href="/privacy.html?variant=light2"'), 'public/light2/index.html Privacy link must preserve variant=light2 attribution');
+assert(light2Html.includes('href="/terms.html?variant=light2"'), 'public/light2/index.html Terms link must preserve variant=light2 attribution');
+for (const m of light2Html.matchAll(/href="(\/[^"#?]+\.html(?:\?[^"]*)?)"/g)) {
+  assert(
+    m[1].includes('variant=light2'),
+    `Internal HTML link from /light2 must carry variant=light2: ${m[1]}`,
+  );
+}
+assert(light2Css.length > 500, 'public/light2.css appears unexpectedly small');
+
+// 3d. Verify private chat #1 and AI #2 priority across all marketing variants
+for (const [name, pageHtml] of [
+  ['index.html', html],
+  ['light/index.html', lightHtml],
+  ['light2/index.html', light2Html],
+]) {
+  const lead = pageHtml.match(/<p class="hero-lead">([\s\S]*?)<\/p>/);
+  assert(lead && /private chat/i.test(lead[1]) && /\bAI\b/.test(lead[1]), `Hero lead must highlight private chat and AI in public/${name}`);
+  const tabOrder = [...pageHtml.matchAll(/data-showcase-tab="([^"]+)"/g)].map((m) => m[1]);
+  assert(
+    tabOrder[0] === 'talon' && tabOrder[1] === 'ai',
+    `Showcase tabs must list Chat (#1) and AI (#2) first in public/${name}, got: ${tabOrder.join(', ')}`,
+  );
+}
 assert(html.includes('href="/privacy.html"'), 'Missing Privacy link');
 assert(html.includes('href="/terms.html"'), 'Missing Terms link');
 assert(html.includes('mailto:support@infinitum.systems'), 'Missing Support email link');
@@ -351,6 +417,10 @@ const lightIds = new Set([...lightHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m
 for (const m of lightHtml.matchAll(/href="#([^"]+)"/g)) {
   assert(lightIds.has(m[1]), `Broken anchor link in public/light/index.html: #${m[1]}`);
 }
+const light2Ids = new Set([...light2Html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+for (const m of light2Html.matchAll(/href="#([^"]+)"/g)) {
+  assert(light2Ids.has(m[1]), `Broken anchor link in public/light2/index.html: #${m[1]}`);
+}
 for (const [name, pageHtml] of [
   ['privacy.html', privacyHtml],
   ['terms.html', termsHtml],
@@ -364,6 +434,7 @@ for (const [name, pageHtml] of [
 for (const [name, pageHtml] of [
   ['index.html', html],
   ['light/index.html', lightHtml],
+  ['light2/index.html', light2Html],
   ['privacy.html', privacyHtml],
   ['terms.html', termsHtml],
 ]) {

@@ -9,23 +9,25 @@
      ========================================================================= */
   function propagateLightVariant() {
     const incoming = new URLSearchParams(window.location.search);
-    if (incoming.get('variant') !== 'light') return;
+    const variant = incoming.get('variant');
+    if (variant !== 'light' && variant !== 'light2') return;
     if (!document.body || !document.body.classList || !document.body.classList.contains('legal-body')) return;
 
+    const variantBase = variant === 'light2' ? '/light2/' : '/light/';
     const links = document.querySelectorAll('a[href]');
     for (const link of links) {
       const rawHref = link.getAttribute('href') || '';
       if (rawHref === '/') {
-        link.setAttribute('href', '/light/');
+        link.setAttribute('href', variantBase);
       } else if (rawHref.startsWith('/#')) {
-        link.setAttribute('href', `/light/${rawHref.slice(1)}`);
+        link.setAttribute('href', `${variantBase}${rawHref.slice(1)}`);
       } else if (rawHref === '/privacy.html' || rawHref === '/terms.html') {
-        link.setAttribute('href', `${rawHref}?variant=light`);
+        link.setAttribute('href', `${rawHref}?variant=${variant}`);
       } else if (rawHref.startsWith('https://join.infinitum.systems/')) {
         try {
           const u = new URL(link.href || rawHref);
           if (!u.searchParams.has('variant')) {
-            u.searchParams.set('variant', 'light');
+            u.searchParams.set('variant', variant);
             link.href = u.toString();
           }
         } catch {
@@ -757,6 +759,10 @@
   /* =========================================================================
      1. HERO FULL-BLEED WEBGL SHADER: NETRUNNER ICE PERSPECTIVE GRID & SIGNALS
      ========================================================================= */
+  const isLight2Theme = Boolean(
+    document.body && document.body.classList && document.body.classList.contains('theme-light2'),
+  );
+
   function initHeroShader() {
     const canvas = document.getElementById('hero-gl');
     if (!canvas) return null;
@@ -772,7 +778,72 @@
       void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
     `;
 
-    const fs = `
+    const fs = isLight2Theme
+      ? `
+      precision highp float;
+      uniform vec2 u_res;
+      uniform float u_time;
+      uniform vec2 u_mouse;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float a = hash(i);
+        float b = hash(i + vec2(1.0, 0.0));
+        float c = hash(i + vec2(0.0, 1.0));
+        float d = hash(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+      }
+
+      void main() {
+        vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
+        vec2 m = u_mouse * 0.14;
+        vec3 col = vec3(0.968, 0.972, 0.980);
+
+        float horizon = -0.06 - m.y * 0.25;
+        float dH = abs(uv.y - horizon);
+        col = mix(col, vec3(0.88, 0.92, 0.94), exp(-dH * 7.0) * 0.45);
+
+        if (uv.y < horizon) {
+          float depth = 1.0 / max(horizon - uv.y, 0.015);
+          vec2 gp = vec2((uv.x + m.x * 0.6) * depth * 0.68, depth * 0.62 + u_time * 1.15);
+          float n = noise(gp * 0.45) * 0.5 + noise(gp * 1.1 - u_time * 0.2) * 0.25;
+          gp.y += n * 0.35;
+
+          vec2 cell = abs(fract(gp - 0.5) - 0.5) / max(vec2(0.018 * depth * 0.14), vec2(0.008));
+          float line = 1.0 - min(min(cell.x, cell.y), 1.0);
+          float fade = exp(-depth * 0.13);
+
+          vec2 id = floor(gp);
+          float lane = step(0.86, hash(vec2(id.x, 7.3)));
+          float pulse = pow(fract(gp.y * 0.14 - u_time * (0.45 + hash(vec2(id.x, 2.1)) * 0.6)), 8.0);
+
+          vec3 gridCol = mix(vec3(0.42, 0.46, 0.52), vec3(0.055, 0.455, 0.565), lane * 0.85);
+          col = mix(col, gridCol, clamp(line * fade * (0.34 + 0.45 * lane * pulse), 0.0, 0.65));
+          col = mix(col, vec3(0.706, 0.325, 0.035), clamp(lane * pulse * fade * 0.22, 0.0, 0.30));
+        } else {
+          vec2 sp = uv * 12.0 + vec2(u_time * 0.06, 0.0) + m * 2.0;
+          vec2 sid = floor(sp);
+          vec2 sf = fract(sp) - 0.5;
+          float rnd = hash(sid);
+          if (rnd > 0.88) {
+            vec2 off = vec2(hash(sid + 13.1), hash(sid + 29.7)) - 0.5;
+            float dist = length(sf - off * 0.55);
+            float twinkle = 0.55 + 0.45 * sin(u_time * (1.8 + rnd * 3.0) + rnd * 20.0);
+            vec3 starCol = rnd > 0.95 ? vec3(0.706, 0.325, 0.035) : vec3(0.28, 0.33, 0.40);
+            col = mix(col, starCol, smoothstep(0.07, 0.0, dist) * twinkle * 0.35);
+          }
+        }
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
+      : `
       precision highp float;
       uniform vec2 u_res;
       uniform float u_time;
@@ -1184,7 +1255,11 @@
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      if (isLight2Theme) {
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      } else {
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      }
 
       const aspect = canvas.width / Math.max(1, canvas.height);
       const proj = perspective(0.84, aspect, 0.1, 20.0);
@@ -1214,19 +1289,26 @@
         ptAlpha.push(a);
       }
 
+      const cWall = isLight2Theme ? [0.68, 0.16, 0.18] : [0.88, 0.34, 0.36];
+      const cSiloLine = isLight2Theme ? [0.55, 0.20, 0.20] : [0.92, 0.42, 0.34];
+      const cAmber = isLight2Theme ? [0.71, 0.33, 0.04] : [0.98, 0.72, 0.16];
+      const cCyan = isLight2Theme ? [0.055, 0.455, 0.565] : [0.13, 0.83, 0.93];
+      const cOct = isLight2Theme ? [0.09, 0.09, 0.11] : [0.96, 0.65, 0.08];
+      const cRing = isLight2Theme ? [0.32, 0.36, 0.42] : [0.13, 0.83, 0.93];
+      const cEdge = isLight2Theme ? [0.04, 0.46, 0.34] : [0.08, 0.78, 0.55];
+
       if (siloAmt > 0.02) {
         const boxHalfW = 0.43;
         const boxTop = 0.96;
         const boxBot = -0.96;
         for (let i = 0; i < 4; i++) {
           const cx = siloX[i];
-          const wallCol = [0.88, 0.34, 0.36];
-          const wa = 0.46 * siloAmt;
-          addLine([cx - boxHalfW, boxTop, 0], [cx + boxHalfW, boxTop, 0], wallCol, wa);
-          addLine([cx + boxHalfW, boxTop, 0], [cx + boxHalfW, boxBot, 0], wallCol, wa);
-          addLine([cx + boxHalfW, boxBot, 0], [cx - boxHalfW, boxBot, 0], wallCol, wa);
-          addLine([cx - boxHalfW, boxBot, 0], [cx - boxHalfW, boxTop, 0], wallCol, wa);
-          addLine(pos[i + 1], pos[i + 5], [0.92, 0.42, 0.34], 0.65 * siloAmt);
+          const wa = (isLight2Theme ? 0.55 : 0.46) * siloAmt;
+          addLine([cx - boxHalfW, boxTop, 0], [cx + boxHalfW, boxTop, 0], cWall, wa);
+          addLine([cx + boxHalfW, boxTop, 0], [cx + boxHalfW, boxBot, 0], cWall, wa);
+          addLine([cx + boxHalfW, boxBot, 0], [cx - boxHalfW, boxBot, 0], cWall, wa);
+          addLine([cx - boxHalfW, boxBot, 0], [cx - boxHalfW, boxTop, 0], cWall, wa);
+          addLine(pos[i + 1], pos[i + 5], cSiloLine, 0.65 * siloAmt);
         }
       }
 
@@ -1234,12 +1316,12 @@
         const migAlpha = Math.sin(migrationProgress * Math.PI);
         for (let i = 0; i < 4; i++) {
           const originSilo = nodes[i + 1].silo;
-          addLine(originSilo, [0, 0, 0], [0.98, 0.72, 0.16], 0.55 * migAlpha);
+          addLine(originSilo, [0, 0, 0], cAmber, 0.55 * migAlpha);
           for (let k = 0; k < 3; k++) {
             const u = (migrationProgress * 1.6 + k * 0.28 + i * 0.09) % 1;
             const p = lerp3(originSilo, [0, 0, 0], u);
             p[1] += Math.sin(u * Math.PI) * 0.25;
-            addPt(p, k % 2 === 0 ? [0.98, 0.76, 0.22] : [0.2, 0.88, 0.96], 0.98 * migAlpha);
+            addPt(p, k % 2 === 0 ? cAmber : cCyan, 0.98 * migAlpha);
           }
         }
       }
@@ -1249,7 +1331,7 @@
           addLine(
             [e1[0] * unified, e1[1] * unified, e1[2] * unified],
             [e2[0] * unified, e2[1] * unified, e2[2] * unified],
-            [0.96, 0.65, 0.08],
+            cOct,
             0.92 * unified,
           );
         }
@@ -1257,19 +1339,19 @@
           addLine(
             [ringPts[i][0] * unified, ringPts[i][1] * unified, ringPts[i][2] * unified],
             [ringPts[i + 1][0] * unified, ringPts[i + 1][1] * unified, ringPts[i + 1][2] * unified],
-            [0.13, 0.83, 0.93],
-            0.36 * unified,
+            cRing,
+            (isLight2Theme ? 0.42 : 0.36) * unified,
           );
         }
         for (let i = 1; i <= 4; i++) {
-          addLine(pos[0], pos[i], [0.13, 0.83, 0.93], 0.72 * unified);
+          addLine(pos[0], pos[i], cCyan, 0.72 * unified);
           const u = (t * 0.55 + i * 0.25) % 1;
-          addPt(lerp3(pos[0], pos[i], u), [0.98, 0.78, 0.22], 0.95 * unified);
+          addPt(lerp3(pos[0], pos[i], u), cAmber, 0.95 * unified);
         }
         for (let i = 5; i <= 8; i++) {
-          addLine(pos[0], pos[i], [0.08, 0.78, 0.55], 0.62 * unified);
+          addLine(pos[0], pos[i], cEdge, 0.62 * unified);
           const u = (t * 0.44 + i * 0.23) % 1;
-          addPt(lerp3(pos[i], pos[0], u), [0.2, 0.94, 0.72], 0.95 * unified);
+          addPt(lerp3(pos[i], pos[0], u), cEdge, 0.95 * unified);
         }
       }
 
@@ -1371,7 +1453,39 @@
     if (!gl) return null;
 
     const vs = `attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }`;
-    const fs = `
+    const fs = isLight2Theme
+      ? `
+      precision mediump float;
+      uniform vec2 u_res;
+      uniform float u_time;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(41.1, 289.7))) * 43758.5453);
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / u_res;
+        vec3 col = vec3(0.985, 0.987, 0.991);
+
+        for (int i = 0; i < 4; i++) {
+          float fi = float(i);
+          float y = 0.24 + fi * 0.17
+            + sin(uv.x * (5.0 + fi * 2.1) + u_time * (0.55 + fi * 0.18)) * 0.045
+            + cos(uv.x * (11.0 - fi * 1.4) - u_time * 0.35) * 0.02;
+          float d = abs(uv.y - y);
+          vec3 c = mod(fi, 2.0) < 0.5 ? vec3(0.28, 0.32, 0.38) : vec3(0.055, 0.455, 0.565);
+          col = mix(col, c, exp(-d * 68.0) * 0.28);
+        }
+
+        vec2 grid = floor(uv * vec2(48.0, 22.0));
+        float stepT = floor(u_time * 2.2);
+        float bit = step(0.96, hash(grid + stepT * 0.13));
+        col = mix(col, vec3(0.18, 0.22, 0.28), bit * 0.16);
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
+      : `
       precision mediump float;
       uniform vec2 u_res;
       uniform float u_time;
