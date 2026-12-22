@@ -160,6 +160,7 @@ test('all marketing variants put private chat first and AI second', () => {
 test('/light2 re-themes all 4 product showcase mockups, phone frame, and preview cards to light mode with identical content', () => {
   for (const sel of [
     'body.theme-light2 .tl-shell',
+    'body.theme-light2 .phone-frame',
     'body.theme-light2 .phone-screen',
     'body.theme-light2 .tla-shell',
     'body.theme-light2 .rcal-shell',

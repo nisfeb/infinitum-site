@@ -764,7 +764,7 @@ body.theme-light2 .tl-b-author {
   color: #3f3f46;
 }
 body.theme-light2 .tl-b-time {
-  color: #6b7280;
+  color: #52525b;
 }
 body.theme-light2 .react-pill {
   background: #ffffff;
@@ -830,7 +830,7 @@ body.theme-light2 .tl-p-bubble.out {
   border: 1px solid #d5e4e8;
 }
 body.theme-light2 .tl-p-time {
-  color: #6b7280;
+  color: #52525b;
 }
 body.theme-light2 .tl-phone-composer {
   background: #ffffff;
@@ -1188,7 +1188,8 @@ body.theme-light2 .lt-file-row.static {
 body.theme-light2 .lt-file-row:not(.static):hover {
   background: #f1f2f5;
 }
-body.theme-light2 .lt-file-row.active {
+body.theme-light2 .lt-file-row.active,
+body.theme-light2 .lt-file-row.active:not(.static):hover {
   background: rgba(4, 120, 87, 0.10);
   color: #047857;
 }
@@ -1316,7 +1317,7 @@ body.theme-light2 .pv-line.cyan {
 }
 
 /* Mobile border collapse for stacked AI & Lattice panes */
-@media (max-width: 780px) {
+@media (max-width: 760px) {
   body.theme-light2 .tla-sidebar,
   body.theme-light2 .lt-ed-pane {
     border-right: 0;
