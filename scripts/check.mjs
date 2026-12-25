@@ -362,13 +362,20 @@ for (const m of lightHtml.matchAll(/href="(\/[^"#?]+\.html(?:\?[^"]*)?)"/g)) {
     `Internal HTML link from /light must carry variant=light: ${m[1]}`,
   );
   assert(
-    linkedHtml.includes('class="legal-body"') && linkedHtml.includes('src="/app.js"'),
+    linkedHtml.includes('class="legal-body ') && linkedHtml.includes('src="/app.js"'),
     `Page linked from /light (public/${relPath}) must support returning to /light/ via app.js`,
   );
 }
 assert(lightHtml.includes('mailto:support@infinitum.systems'), 'Missing Support email link in public/light/index.html');
 
-// 3c. Verify /light2 black-and-white re-themed variant invariants
+// 3c. Verify the default page and legal pages use the light2 theme
+for (const name of ['index.html', 'privacy.html', 'terms.html']) {
+  const page = readFileSync(join(pub, name), 'utf8');
+  assert(page.includes('href="/light2.css"'), `public/${name} must load /light2.css`);
+  assert(/<body class="(?:legal-body )?theme-light2">/.test(page), `public/${name} must set body.theme-light2`);
+}
+
+// 3d. Verify /light2 black-and-white re-themed variant invariants
 assert(light2Html.includes('href="/styles.css"'), 'public/light2/index.html must load /styles.css');
 assert(light2Html.includes('href="/light2.css"'), 'public/light2/index.html must load /light2.css');
 assert(light2Html.includes('<body class="theme-light2">'), 'public/light2/index.html must set body.theme-light2');
@@ -400,7 +407,7 @@ for (const m of light2Html.matchAll(/href="(\/[^"#?]+\.html(?:\?[^"]*)?)"/g)) {
 }
 assert(light2Css.length > 500, 'public/light2.css appears unexpectedly small');
 
-// 3d. Verify private chat #1 and AI #2 priority across all marketing variants
+// 3e. Verify private chat #1 and AI #2 priority across all marketing variants
 for (const [name, pageHtml] of [
   ['index.html', html],
   ['light/index.html', lightHtml],
