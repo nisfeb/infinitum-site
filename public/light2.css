@@ -1,7 +1,7 @@
 /* ============================================================================
-   INFINITUM SYSTEMS · /light2 THEME OVERRIDE
+   INFINITUM SYSTEMS · DEFAULT LIGHT THEME (/, /light2, legal pages)
    Black-and-white / light-grayscale re-theming of public/styles.css with
-   very minor color accents, preserving the exact layout and showcase of /.
+   very minor color accents, preserving its exact layout and showcase.
    ============================================================================ */
 
 html:has(body.theme-light2) {
@@ -1323,4 +1323,10 @@ body.theme-light2 .pv-line.cyan {
     border-right: 0;
     border-bottom: 1px solid #e4e4e7;
   }
+}
+
+/* Legal pages */
+body.theme-light2 .legal-card h1,
+body.theme-light2 .legal-card h2 {
+  color: #09090b;
 }
